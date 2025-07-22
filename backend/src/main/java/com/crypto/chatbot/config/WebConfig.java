@@ -30,5 +30,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
         // 루트 경로를 index.html로 리다이렉트
         registry.addViewController("/").setViewName("forward:/index.html");
+        // 채팅 경로도 index.html로 리다이렉트
+        registry.addViewController("/chat").setViewName("forward:/index.html");
     }
 }

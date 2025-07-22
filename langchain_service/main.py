@@ -14,9 +14,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List
 import os
+import sys
+from pathlib import Path
 import logging
 from datetime import datetime
 import asyncio
+
+# 프로젝트 루트를 Python path에 추가
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
 
 # 로깅 설정
 logging.basicConfig(
@@ -81,14 +87,14 @@ async def startup_event():
         
         # 벡터 DB 초기화
         logger.info("🔧 벡터 서비스 초기화 중...")
-        from services.vector_service import VectorService
+        from langchain_service.services.vector_service import VectorService
         vector_db = VectorService()
         await vector_db.initialize()
         logger.info("✅ 벡터 서비스 초기화 완료")
         
         # 챗봇 에이전트 초기화
         logger.info("🤖 챗봇 에이전트 초기화 중...")
-        from services.chatbot_agent import CryptoChatbotAgent
+        from langchain_service.services.chatbot_agent import CryptoChatbotAgent
         chatbot_agent = CryptoChatbotAgent(vector_db)
         await chatbot_agent.initialize()
         logger.info("✅ 챗봇 에이전트 초기화 완료")

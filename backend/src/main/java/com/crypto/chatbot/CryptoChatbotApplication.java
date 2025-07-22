@@ -2,6 +2,7 @@ package com.crypto.chatbot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.ComponentScan;
 
 /**
  * 비트코인 챗봇 Spring Boot 메인 애플리케이션
@@ -13,8 +14,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * - PostgreSQL + pgvector 데이터베이스 연결
  */
 @SpringBootApplication
+@ComponentScan(basePackages = {"com.crypto.chatbot", "com.kdt.backend", "com.kdt.coin"})
 public class CryptoChatbotApplication {
-    
+
     public static void main(String[] args) {
         System.out.println("🚀 비트코인 챗봇 서버 시작 중...");
         SpringApplication.run(CryptoChatbotApplication.class, args);
