@@ -33,6 +33,6 @@ out/
 /nbdist/
 /.nb-gradle/
 
-### VS Code ### aaaa
+### VS Code ###
 .vscode/
 .env
