@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   postgres-pgvector:
-    build: .
+    build: ..
     container_name: postgres-pgvector
     restart: unless-stopped
     environment:
@@ -35,7 +35,7 @@ services:
 
   redis:
     build:
-      context: .
+      context: ..
       dockerfile: Dockerfile.redis
     container_name: redis-cache
     restart: unless-stopped

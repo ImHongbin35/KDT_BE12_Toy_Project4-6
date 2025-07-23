@@ -14,7 +14,6 @@ import org.springframework.context.annotation.ComponentScan;
  * - PostgreSQL + pgvector 데이터베이스 연결
  */
 @SpringBootApplication
-@ComponentScan(basePackages = {"com.crypto.chatbot", "com.kdt.backend", "com.kdt.coin"})
 public class CryptoChatbotApplication {
 
     public static void main(String[] args) {
