@@ -1,6 +1,8 @@
 package com.crypto.chatbot.config;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.filter.CharacterEncodingFilter;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
@@ -32,5 +34,17 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addViewController("/").setViewName("forward:/index.html");
         // 채팅 경로도 index.html로 리다이렉트
         registry.addViewController("/chat").setViewName("forward:/index.html");
+    }
+
+    /**
+     * 한글 인코딩 필터 설정
+     * 모든 HTTP 요청과 응답에 UTF-8 인코딩을 강제로 적용
+     */
+    @Bean
+    public CharacterEncodingFilter characterEncodingFilter() {
+        CharacterEncodingFilter filter = new CharacterEncodingFilter();
+        filter.setEncoding("UTF-8");
+        filter.setForceEncoding(true);
+        return filter;
     }
 }

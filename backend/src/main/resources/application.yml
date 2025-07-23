@@ -2,24 +2,28 @@ server:
   port: 8080
   servlet:
     context-path: /
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
 
 spring:
   application:
     name: crypto-chatbot
-  
+
   # JPA 비활성화 (데이터베이스 연결 없이 실행)
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
       - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
-  
+
   # 정적 리소스 설정
   web:
     resources:
       static-locations: classpath:/static/
       cache:
         period: 0  # 개발 중에는 캐싱 비활성화
-  
+
   # JSON 설정
   jackson:
     property-naming-strategy: SNAKE_CASE
