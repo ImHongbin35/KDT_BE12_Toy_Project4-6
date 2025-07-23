@@ -48,6 +48,15 @@ dependencies {
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
+    // Redis
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // WebSocket Client (Upbit 연결용)
+    implementation 'org.java-websocket:Java-WebSocket:1.5.3'
+
+    // JSON 처리 강화
+    implementation 'org.json:json:20230618'
+
     // 테스트
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
