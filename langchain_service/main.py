@@ -62,14 +62,24 @@ class ChatResponse(BaseModel):
     confidence_score: Optional[float] = None
     error: Optional[str] = None
 
+class PipelineRequest(BaseModel):
+    """파이프라인 요청 모델"""
+    hours_back: int = 24
+
+class SearchRequest(BaseModel):
+    """뉴스 검색 요청 모델"""
+    query: str
+    limit: int = 10
+
 # 전역 변수들
 chatbot_agent = None
 vector_db = None
+news_pipeline = None
 
 @app.on_event("startup")
 async def startup_event():
     """서비스 시작 시 초기화"""
-    global chatbot_agent, vector_db
+    global chatbot_agent, vector_db, news_pipeline
     
     logger.info("🚀 LangChain 서비스 초기화 중...")
     
@@ -98,6 +108,15 @@ async def startup_event():
         chatbot_agent = CryptoChatbotAgent(vector_db)
         await chatbot_agent.initialize()
         logger.info("✅ 챗봇 에이전트 초기화 완료")
+        
+        # 뉴스 파이프라인 초기화
+        try:
+            logger.info("📰 뉴스 파이프라인 초기화 중...")
+            from news_pipeline import NewsPipeline
+            news_pipeline = NewsPipeline()
+            logger.info("✅ 뉴스 파이프라인 초기화 완료")
+        except Exception as pipeline_error:
+            logger.warning(f"⚠️ 뉴스 파이프라인 초기화 실패 (일부 기능 제한): {pipeline_error}")
         
         logger.info("🎉 LangChain 서비스 초기화 완료!")
         
@@ -292,6 +311,145 @@ async def get_available_tools():
     except Exception as e:
         logger.error(f"❌ 도구 목록 조회 실패: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+# ===== 뉴스 파이프라인 관련 엔드포인트 =====
+
+@app.post("/pipeline/run")
+async def run_news_pipeline(request: PipelineRequest):
+    """뉴스 파이프라인 실행"""
+    try:
+        if not news_pipeline:
+            raise HTTPException(status_code=503, detail="뉴스 파이프라인이 초기화되지 않았습니다.")
+        
+        logger.info(f"📰 뉴스 파이프라인 실행 시작 (최근 {request.hours_back}시간)")
+        
+        result = news_pipeline.run_pipeline(hours_back=request.hours_back, use_cache=False)
+        
+        logger.info(f"✅ 뉴스 파이프라인 실행 완료: 수집={result.get('collected_count', 0)}, 처리={result.get('processed_count', 0)}, 저장={result.get('saved_count', 0)}")
+        
+        return {
+            "success": True,
+            "message": "뉴스 파이프라인 실행 완료",
+            **result
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 뉴스 파이프라인 실행 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"파이프라인 실행 실패: {str(e)}")
+
+@app.post("/pipeline/incremental")
+async def run_incremental_update(request: PipelineRequest):
+    """증분 뉴스 업데이트"""
+    try:
+        if not news_pipeline:
+            raise HTTPException(status_code=503, detail="뉴스 파이프라인이 초기화되지 않았습니다.")
+        
+        logger.info(f"🔄 증분 뉴스 업데이트 시작 (최근 {request.hours_back}시간)")
+        
+        result = news_pipeline.run_incremental_update(hours_back=request.hours_back)
+        
+        logger.info(f"✅ 증분 업데이트 완료: 수집={result.get('collected_count', 0)}, 처리={result.get('processed_count', 0)}, 저장={result.get('saved_count', 0)}")
+        
+        return {
+            "success": True,
+            "message": "증분 업데이트 완료",
+            **result
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 증분 업데이트 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"증분 업데이트 실패: {str(e)}")
+
+@app.get("/pipeline/status")
+async def get_pipeline_status():
+    """뉴스 파이프라인 상태 조회"""
+    try:
+        if not news_pipeline:
+            return {
+                "success": False,
+                "message": "뉴스 파이프라인이 초기화되지 않았습니다.",
+                "services_initialized": False
+            }
+        
+        status = news_pipeline.get_pipeline_status()
+        
+        return {
+            "success": True,
+            "message": "파이프라인 상태 조회 완료",
+            **status
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 파이프라인 상태 조회 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"상태 조회 실패: {str(e)}")
+
+@app.post("/news/search")
+async def search_news(request: SearchRequest):
+    """뉴스 검색 (벡터 유사도 기반)"""
+    try:
+        if not news_pipeline:
+            raise HTTPException(status_code=503, detail="뉴스 파이프라인이 초기화되지 않았습니다.")
+        
+        logger.info(f"🔍 뉴스 검색: '{request.query}' (limit={request.limit})")
+        
+        results = news_pipeline.pgvector_service.search_similar_articles(
+            query=request.query,
+            limit=request.limit,
+            similarity_threshold=0.2
+        )
+        
+        logger.info(f"✅ 뉴스 검색 완료: {len(results)}개 결과")
+        
+        return {
+            "success": True,
+            "message": f"'{request.query}' 검색 완료",
+            "query": request.query,
+            "count": len(results),
+            "results": results
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 뉴스 검색 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"뉴스 검색 실패: {str(e)}")
+
+@app.get("/news/statistics")
+async def get_news_statistics():
+    """뉴스 통계 조회"""
+    try:
+        if not news_pipeline:
+            raise HTTPException(status_code=503, detail="뉴스 파이프라인이 초기화되지 않았습니다.")
+        
+        stats = news_pipeline.pgvector_service.get_statistics()
+        
+        return {
+            "success": True,
+            "message": "뉴스 통계 조회 완료",
+            **stats
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 뉴스 통계 조회 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"통계 조회 실패: {str(e)}")
+
+@app.get("/news/recent")
+async def get_recent_news(hours: int = 24, limit: int = 50):
+    """최근 뉴스 조회"""
+    try:
+        if not news_pipeline:
+            raise HTTPException(status_code=503, detail="뉴스 파이프라인이 초기화되지 않았습니다.")
+        
+        results = news_pipeline.pgvector_service.get_recent_articles(hours=hours, limit=limit)
+        
+        return {
+            "success": True,
+            "message": f"최근 {hours}시간 뉴스 조회 완료",
+            "count": len(results),
+            "results": results
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ 최근 뉴스 조회 실패: {e}")
+        raise HTTPException(status_code=500, detail=f"최근 뉴스 조회 실패: {str(e)}")
 
 if __name__ == "__main__":
     import uvicorn
