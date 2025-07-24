@@ -34,17 +34,29 @@ class CryptoNewsSearchTool(BaseTool):
         try:
             logger.info(f"📰 뉴스 검색 실행: {query}")
             
-            # 비동기 함수를 동기적으로 실행
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            
+            # PgVector 서비스를 통한 검색
             try:
-                # 벡터 검색 실행
-                results = loop.run_until_complete(
-                    self.vector_service.vector_search(query, limit=3)
+                from services.pgvector_service import PgVectorService
+                pgvector_service = PgVectorService()
+                results = pgvector_service.search_similar_articles(
+                    query=query, 
+                    limit=3,
+                    similarity_threshold=0.1
                 )
-            finally:
-                loop.close()
+            except Exception as import_error:
+                logger.error(f"PgVector 서비스 import 실패: {import_error}")
+                # 기존 벡터 서비스 사용 (백업)
+                if hasattr(self.vector_service, 'vector_search'):
+                    loop = asyncio.new_event_loop()
+                    asyncio.set_event_loop(loop)
+                    try:
+                        results = loop.run_until_complete(
+                            self.vector_service.vector_search(query, limit=3)
+                        )
+                    finally:
+                        loop.close()
+                else:
+                    results = []
             
             if not results:
                 return f"'{query}'와 관련된 뉴스를 찾을 수 없습니다. 다른 키워드로 검색해보세요."
@@ -53,9 +65,10 @@ class CryptoNewsSearchTool(BaseTool):
             formatted_results = "📰 관련 뉴스 검색 결과:\n\n"
             
             for i, result in enumerate(results, 1):
+                # PgVector 서비스의 결과 형식에 맞춤
                 similarity_score = result.get('similarity', 0)
                 title = result.get('title', '제목 없음')
-                content = result.get('content', '')
+                summary = result.get('summary') or result.get('content', '')
                 source = result.get('source', '출처 미상')
                 published_date = result.get('published_date', '')
                 
@@ -63,18 +76,30 @@ class CryptoNewsSearchTool(BaseTool):
                 if len(title) > 80:
                     title = title[:80] + "..."
                 
-                # 내용 요약 (첫 100자)
-                if content:
-                    summary = content[:100] + "..." if len(content) > 100 else content
+                # 요약 내용 정리
+                if summary:
+                    if len(summary) > 150:
+                        summary = summary[:150] + "..."
                 else:
                     summary = "내용을 확인할 수 없습니다."
                 
                 # 유사도를 별점으로 표현
-                star_rating = "⭐" * min(int(similarity_score * 5), 5)
+                star_rating = "⭐" * min(max(int(similarity_score * 5), 1), 5)
+                
+                # 날짜 포맷팅
+                if published_date and isinstance(published_date, str):
+                    try:
+                        # ISO 형식 날짜를 간단하게 변환
+                        if 'T' in published_date:
+                            date_part = published_date.split('T')[0]
+                            published_date = date_part
+                    except:
+                        pass
                 
                 formatted_results += f"{i}. **{title}**\n"
-                formatted_results += f"   {star_rating} 유사도: {similarity_score:.3f}\n"
-                formatted_results += f"   📅 {published_date}\n"
+                formatted_results += f"   {star_rating} 관련도: {similarity_score:.2f}\n"
+                if published_date:
+                    formatted_results += f"   📅 {published_date}\n"
                 formatted_results += f"   📖 {summary}\n"
                 formatted_results += f"   🔗 출처: {source}\n\n"
             
@@ -115,64 +140,72 @@ class LatestNewsLookupTool(BaseTool):
         try:
             logger.info(f"📅 최신 뉴스 조회 실행: {query}")
             
-            # 비동기 함수를 동기적으로 실행
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            
+            # PgVector 서비스를 통한 최신 뉴스 조회
             try:
-                # 최신 뉴스 조회
-                results = loop.run_until_complete(
-                    self.vector_service.get_latest_news(limit=5)
-                )
-            finally:
-                loop.close()
+                from services.pgvector_service import PgVectorService
+                pgvector_service = PgVectorService()
+                results = pgvector_service.get_recent_articles(hours=24, limit=5)
+            except Exception as import_error:
+                logger.error(f"PgVector 서비스 import 실패: {import_error}")
+                # 기존 벡터 서비스 사용 (백업)
+                if hasattr(self.vector_service, 'get_latest_news'):
+                    loop = asyncio.new_event_loop()
+                    asyncio.set_event_loop(loop)
+                    try:
+                        results = loop.run_until_complete(
+                            self.vector_service.get_latest_news(limit=5)
+                        )
+                    finally:
+                        loop.close()
+                else:
+                    results = []
             
             if not results:
                 return "최신 뉴스를 찾을 수 없습니다. 데이터베이스에 뉴스가 없거나 연결에 문제가 있을 수 있습니다."
             
             # 결과 포맷팅
-            formatted_results = "📅 최신 암호화폐 뉴스:\n\n"
+            formatted_results = "📅 최신 암호화폐 뉴스 (최근 24시간):\n\n"
             
             for i, result in enumerate(results, 1):
                 title = result.get('title', '제목 없음')
-                content = result.get('content', '')
+                summary = result.get('summary') or result.get('content', '')
                 source = result.get('source', '출처 미상')
-                created_at = result.get('created_at', '')
+                published_date = result.get('published_date', '')
                 
                 # 제목 정리
                 if len(title) > 70:
                     title = title[:70] + "..."
                 
-                # 내용 요약 (첫 80자)
-                if content:
-                    summary = content[:80] + "..." if len(content) > 80 else content
+                # 요약 내용 정리
+                if summary:
+                    if len(summary) > 120:
+                        summary = summary[:120] + "..."
                 else:
                     summary = "내용을 확인할 수 없습니다."
                 
-                # 시간 포맷팅
-                if created_at:
+                # 날짜 포맷팅
+                if published_date and isinstance(published_date, str):
                     try:
-                        from datetime import datetime
-                        dt = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
-                        time_str = dt.strftime("%m월 %d일 %H:%M")
+                        if 'T' in published_date:
+                            date_part = published_date.split('T')[0]
+                            published_date = date_part
                     except:
-                        time_str = created_at[:16]  # 앞의 16자만 사용
-                else:
-                    time_str = "시간 정보 없음"
+                        pass
                 
                 formatted_results += f"{i}. **{title}**\n"
-                formatted_results += f"   🕒 {time_str}\n"
-                formatted_results += f"   📄 {summary}\n"
-                formatted_results += f"   📡 {source}\n\n"
+                if published_date:
+                    formatted_results += f"   📅 {published_date}\n"
+                formatted_results += f"   📖 {summary}\n"
+                formatted_results += f"   🔗 출처: {source}\n\n"
             
-            formatted_results += f"🔄 총 {len(results)}개의 최신 뉴스입니다."
+            formatted_results += f"💡 총 {len(results)}개의 최신 뉴스를 찾았습니다."
             
             logger.info(f"✅ 최신 뉴스 조회 완료: {len(results)}개 결과")
             return formatted_results
             
         except Exception as e:
             logger.error(f"❌ 최신 뉴스 조회 실패: {e}")
-            return f"최신 뉴스 조회 중 오류가 발생했습니다: {str(e)}"
+            return f"최신 뉴스 조회 중 오류가 발생했습니다: {str(e)}. 데이터베이스에 뉴스 데이터가 있는지 확인해주세요."
     
     async def _arun(self, query: str = "최신") -> str:
         """비동기 최신 뉴스 조회 실행"""

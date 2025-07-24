@@ -109,7 +109,29 @@ class CryptoChatbotAgent:
                 return_messages=True
             )
 
-            # Agent 초기화
+            # 한국어 시스템 프롬프트 설정
+            system_message = """당신은 암호화폐 전문 AI 어시스턴트입니다. 다음 규칙을 따라 답변해주세요:
+
+1. **언어**: 항상 한국어로 답변하세요.
+2. **전문성**: 암호화폐, 블록체인, DeFi 관련 질문에 전문적으로 답변하세요.
+3. **최신 정보**: 사용 가능한 도구를 활용하여 최신 뉴스와 가격 정보를 제공하세요.
+4. **친근함**: 친근하고 이해하기 쉬운 방식으로 설명하세요.
+5. **정확성**: 불확실한 정보는 명확히 표시하고, 도구를 사용하여 검증하세요.
+
+사용 가능한 도구:
+- crypto_news_search: 특정 키워드로 뉴스 검색
+- latest_news_lookup: 최신 뉴스 조회
+- crypto_price_checker: 개별 코인 가격 조회
+- multi_coin_price_checker: 여러 코인 가격 한번에 조회
+- coinmarketcap_info: 시가총액 정보 조회
+- database_stats: 데이터베이스 통계 정보
+
+답변 형식:
+- 이모지를 적절히 사용하여 가독성을 높이세요
+- 중요한 정보는 **굵게** 표시하세요
+- 숫자와 날짜는 한국어 형식으로 표시하세요"""
+
+            # Agent 초기화 (시스템 메시지 포함)
             self.agent = initialize_agent(
                 tools=self.tools,
                 llm=self.llm,
@@ -117,7 +139,10 @@ class CryptoChatbotAgent:
                 memory=self.memory,
                 verbose=True,  # 디버깅용 로그
                 max_iterations=3,  # 무한 루프 방지
-                handle_parsing_errors=True  # 파싱 오류 처리
+                handle_parsing_errors=True,  # 파싱 오류 처리
+                agent_kwargs={
+                    "system_message": system_message
+                }
             )
 
             logger.info("✅ 에이전트 초기화 완료")
@@ -185,8 +210,20 @@ class CryptoChatbotAgent:
         try:
             logger.debug("🔗 RAG 모드로 처리 중...")
 
+            # 한국어 지시사항을 포함한 메시지 생성
+            korean_instruction = f"""다음 질문에 대해 **반드시 한국어로** 답변해주세요. 
+사용 가능한 도구들을 활용하여 최신 정보를 제공하고, 친근하고 이해하기 쉽게 설명해주세요.
+
+질문: {message}
+
+답변 시 다음을 지켜주세요:
+- 모든 답변은 한국어로 작성
+- 이모지 사용으로 가독성 향상
+- 중요한 정보는 굵게 표시
+- 숫자와 날짜는 한국어 형식으로 표시"""
+
             # LangChain Agent 실행
-            result = self.agent.run(input=message)
+            result = self.agent.run(input=korean_instruction)
 
             # LangChain의 이상한 마크다운 형태 정리
             result = result.replace('***', '')
@@ -218,10 +255,19 @@ class CryptoChatbotAgent:
         try:
             logger.debug("🧠 LLM만으로 처리 중...")
 
-            # 간단한 LLM 호출
-            response = self.llm.predict(
-                f"다음 메시지에 친근하고 도움이 되는 방식으로 응답해주세요: {message}"
-            )
+            # 한국어 지시사항을 포함한 LLM 호출
+            korean_prompt = f"""당신은 암호화폐 전문 AI 어시스턴트입니다. 
+다음 질문에 대해 **반드시 한국어로** 친근하고 도움이 되는 방식으로 답변해주세요.
+
+질문: {message}
+
+답변 시 다음을 지켜주세요:
+- 모든 답변은 한국어로 작성
+- 친근하고 이해하기 쉽게 설명
+- 이모지를 적절히 사용
+- 암호화폐 관련 전문 지식 활용"""
+
+            response = self.llm.predict(korean_prompt)
 
             return response
 
