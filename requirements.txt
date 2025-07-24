@@ -33,6 +33,11 @@ redis>=5.0.0  # 캐싱용
 schedule>=1.2.0  # 스케줄링용
 pydantic>=2.5.0  # 데이터 검증용
 
+# 뉴스 수집 & 전처리용
+feedparser>=6.0.10  # RSS 피드 파싱
+sentence-transformers>=2.2.2  # 텍스트 임베딩
+lxml>=4.9.3  # XML/HTML 파싱
+
 # 멀티모달 기능 (간소화 버전)
 Pillow>=10.0.0  # 이미지 처리
 pytesseract>=0.3.10  # OCR

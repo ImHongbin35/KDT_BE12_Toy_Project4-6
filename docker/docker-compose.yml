@@ -1,13 +1,13 @@
 version: '3.8'
 services:
   postgres-pgvector:
-    build: ..
+    build: .
     container_name: postgres-pgvector
     restart: unless-stopped
     environment:
-      POSTGRES_DB: xxxx
-      POSTGRES_USER: xxxx
-      POSTGRES_PASSWORD: xxxx
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
       POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --locale=C"
       TZ: Asia/Seoul
     ports:
@@ -35,7 +35,7 @@ services:
 
   redis:
     build:
-      context: ..
+      context: .
       dockerfile: Dockerfile.redis
     container_name: redis-cache
     restart: unless-stopped
