@@ -24,6 +24,15 @@ spring:
       cache:
         period: 0  # 개발 중에는 캐싱 비활성화
 
+  # Thymeleaf 설정
+  thymeleaf:
+    cache: false
+    check-template-location: true
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
   # JSON 설정
   jackson:
     property-naming-strategy: SNAKE_CASE

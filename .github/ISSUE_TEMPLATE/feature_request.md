@@ -1,9 +1,18 @@
+---
+name: Feature request
+about: Suggest an idea for this project
+title: ''
+labels: ''
+assignees: ''
+
+---
+
 ##이슈 내용
 
 ###현재 상황
 - 현재 발생한 문제나 개선이 필요한 상황을 설명해주세요.
 
-###목표
+###목표 
 - 이슈를 통해 달성하고자 하는 목표를 설명해주세요.
 
 ##작업 내용

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스 파이프라인 로깅 모니터</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .log-entry {
+            border-left: 4px solid #6c757d;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            background: #f8f9fa;
+        }
+        .log-entry.INFO { border-left-color: #0dcaf0; }
+        .log-entry.WARN { border-left-color: #ffc107; background: #fff3cd; }
+        .log-entry.ERROR { border-left-color: #dc3545; background: #f8d7da; }
+        .log-entry.DEBUG { border-left-color: #6f42c1; }
+        
+        .category-badge {
+            font-size: 0.75em;
+            margin-right: 8px;
+        }
+        
+        .timestamp {
+            color: #6c757d;
+            font-size: 0.8em;
+        }
+        
+        .log-container {
+            height: 500px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            background: white;
+        }
+        
+        .stats-card {
+            transition: transform 0.2s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .realtime-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #28a745;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2><i class="fas fa-chart-line me-2"></i>뉴스 파이프라인 로깅 모니터</h2>
+                        <div class="d-flex align-items-center">
+                            <span class="realtime-indicator me-2"></span>
+                            <small class="text-muted">실시간 모니터링 중</small>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="/chat" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-comments"></i> 챗봇으로 돌아가기
+                        </a>
+                        <button class="btn btn-success me-2" onclick="triggerPipeline()">
+                            <i class="fas fa-play"></i> 파이프라인 실행
+                        </button>
+                        <button class="btn btn-warning" onclick="clearLogs()">
+                            <i class="fas fa-trash"></i> 로그 초기화
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 통계 카드 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stats-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-2x text-primary mb-2"></i>
+                        <h4 id="totalLogs" class="mb-1">0</h4>
+                        <small class="text-muted">총 로그 수</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                        <h4 id="errorCount" class="mb-1">0</h4>
+                        <small class="text-muted">에러 수</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-newspaper fa-2x text-info mb-2"></i>
+                        <h4 id="newsCount" class="mb-1">0</h4>
+                        <small class="text-muted">뉴스 관련</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-robot fa-2x text-success mb-2"></i>
+                        <h4 id="chatCount" class="mb-1">0</h4>
+                        <small class="text-muted">챗봇 상호작용</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 필터 섹션 -->
+        <div class="filter-section">
+            <div class="row align-items-end">
+                <div class="col-md-3">
+                    <label for="categoryFilter" class="form-label">카테고리 필터</label>
+                    <select id="categoryFilter" class="form-select" onchange="applyFilters()">
+                        <option value="">모든 카테고리</option>
+                        <option value="NEWS_COLLECTION">뉴스 수집</option>
+                        <option value="NEWS_PREPROCESSING">뉴스 전처리</option>
+                        <option value="VECTOR_STORAGE">벡터 저장</option>
+                        <option value="CHAT_INTERACTION">챗봇 상호작용</option>
+                        <option value="LLM_RESPONSE">LLM 응답</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="levelFilter" class="form-label">레벨 필터</label>
+                    <select id="levelFilter" class="form-select" onchange="applyFilters()">
+                        <option value="">모든 레벨</option>
+                        <option value="DEBUG">DEBUG</option>
+                        <option value="INFO">INFO</option>
+                        <option value="WARN">WARN</option>
+                        <option value="ERROR">ERROR</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="logCount" class="form-label">표시 개수</label>
+                    <select id="logCount" class="form-select" onchange="loadLogs()">
+                        <option value="50">최근 50개</option>
+                        <option value="100">최근 100개</option>
+                        <option value="200">최근 200개</option>
+                        <option value="all">모든 로그</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="autoScroll" checked>
+                        <label class="form-check-label" for="autoScroll">
+                            자동 스크롤
+                        </label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="realtimeMode" checked>
+                        <label class="form-check-label" for="realtimeMode">
+                            실시간 모드
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 로그 표시 영역 -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-terminal me-2"></i>실시간 로그
+                        </h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="loadLogs()">
+                                <i class="fas fa-sync-alt"></i> 새로고침
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="createTestLog()">
+                                <i class="fas fa-plus"></i> 테스트 로그
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="logContainer" class="log-container">
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-spinner fa-spin"></i> 로그를 불러오는 중...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 테스트 로그 모달 -->
+    <div class="modal fade" id="testLogModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">테스트 로그 생성</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="testLevel" class="form-label">레벨</label>
+                        <select id="testLevel" class="form-select">
+                            <option value="INFO">INFO</option>
+                            <option value="WARN">WARN</option>
+                            <option value="ERROR">ERROR</option>
+                            <option value="DEBUG">DEBUG</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="testCategory" class="form-label">카테고리</label>
+                        <select id="testCategory" class="form-select">
+                            <option value="NEWS_COLLECTION">뉴스 수집</option>
+                            <option value="NEWS_PREPROCESSING">뉴스 전처리</option>
+                            <option value="VECTOR_STORAGE">벡터 저장</option>
+                            <option value="CHAT_INTERACTION">챗봇 상호작용</option>
+                            <option value="LLM_RESPONSE">LLM 응답</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="testMessage" class="form-label">메시지</label>
+                        <input type="text" id="testMessage" class="form-control" placeholder="테스트 메시지를 입력하세요">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+                    <button type="button" class="btn btn-primary" onclick="submitTestLog()">생성</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let eventSource = null;
+        let allLogs = [];
+
+        // 페이지 로드 시 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatistics();
+            loadLogs();
+            startRealtimeUpdates();
+        });
+
+        // 통계 로드
+        function loadStatistics() {
+            fetch('/logs/api/statistics')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('totalLogs').textContent = data.totalLogs || 0;
+                    document.getElementById('errorCount').textContent = data.levelStats?.ERROR || 0;
+                    document.getElementById('newsCount').textContent = 
+                        (data.categoryStats?.NEWS_COLLECTION || 0) + 
+                        (data.categoryStats?.NEWS_PREPROCESSING || 0) + 
+                        (data.categoryStats?.VECTOR_STORAGE || 0);
+                    document.getElementById('chatCount').textContent = 
+                        (data.categoryStats?.CHAT_INTERACTION || 0) + 
+                        (data.categoryStats?.LLM_RESPONSE || 0);
+                })
+                .catch(error => console.error('통계 로드 실패:', error));
+        }
+
+        // 로그 로드
+        function loadLogs() {
+            const count = document.getElementById('logCount').value;
+            const url = count === 'all' ? '/logs/api/all' : `/logs/api/recent?count=${count}`;
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    allLogs = data;
+                    applyFilters();
+                    loadStatistics();
+                })
+                .catch(error => {
+                    console.error('로그 로드 실패:', error);
+                    document.getElementById('logContainer').innerHTML = 
+                        '<div class="text-center text-danger py-4"><i class="fas fa-exclamation-triangle"></i> 로그 로드에 실패했습니다.</div>';
+                });
+        }
+
+        // 필터 적용
+        function applyFilters() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const levelFilter = document.getElementById('levelFilter').value;
+            
+            let filteredLogs = allLogs;
+            
+            if (categoryFilter) {
+                filteredLogs = filteredLogs.filter(log => log.category === categoryFilter);
+            }
+            
+            if (levelFilter) {
+                filteredLogs = filteredLogs.filter(log => log.level === levelFilter);
+            }
+            
+            displayLogs(filteredLogs);
+        }
+
+        // 로그 표시
+        function displayLogs(logs) {
+            const container = document.getElementById('logContainer');
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">표시할 로그가 없습니다.</div>';
+                return;
+            }
+            
+            const html = logs.map(log => `
+                <div class="log-entry ${log.level}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <span class="badge category-badge bg-secondary">${log.category}</span>
+                            <span class="badge bg-${getLevelColor(log.level)}">${log.level}</span>
+                            <div class="mt-1">
+                                <strong>${escapeHtml(log.message)}</strong>
+                                ${log.details ? `<div class="text-muted mt-1">${escapeHtml(log.details)}</div>` : ''}
+                                ${log.metadata && Object.keys(log.metadata).length > 0 ? 
+                                    `<div class="mt-1"><small class="text-info">메타데이터: ${JSON.stringify(log.metadata)}</small></div>` : ''}
+                            </div>
+                        </div>
+                        <div class="timestamp">${log.timestamp}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = html;
+            
+            // 자동 스크롤
+            if (document.getElementById('autoScroll').checked) {
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        // 실시간 업데이트 시작
+        function startRealtimeUpdates() {
+            if (!document.getElementById('realtimeMode').checked) return;
+            
+            if (eventSource) {
+                eventSource.close();
+            }
+            
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const levelFilter = document.getElementById('levelFilter').value;
+            
+            let url = '/logs/api/stream';
+            const params = new URLSearchParams();
+            if (categoryFilter) params.append('category', categoryFilter);
+            if (levelFilter) params.append('level', levelFilter);
+            
+            if (params.toString()) {
+                url += '?' + params.toString();
+            }
+            
+            eventSource = new EventSource(url);
+            
+            eventSource.onmessage = function(event) {
+                const logEntry = JSON.parse(event.data);
+                addNewLog(logEntry);
+                loadStatistics();
+            };
+            
+            eventSource.onerror = function(event) {
+                console.error('SSE 연결 오류:', event);
+            };
+        }
+
+        // 새 로그 추가
+        function addNewLog(logEntry) {
+            allLogs.push(logEntry);
+            
+            // 최대 개수 제한
+            const maxLogs = parseInt(document.getElementById('logCount').value) || 1000;
+            if (allLogs.length > maxLogs) {
+                allLogs = allLogs.slice(-maxLogs);
+            }
+            
+            applyFilters();
+        }
+
+        // 유틸리티 함수들
+        function getLevelColor(level) {
+            switch(level) {
+                case 'ERROR': return 'danger';
+                case 'WARN': return 'warning';
+                case 'INFO': return 'info';
+                case 'DEBUG': return 'secondary';
+                default: return 'primary';
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 버튼 이벤트 핸들러들
+        function clearLogs() {
+            if (confirm('모든 로그를 삭제하시겠습니까?')) {
+                fetch('/logs/api/clear', { method: 'POST' })
+                    .then(response => response.text())
+                    .then(message => {
+                        alert(message);
+                        loadLogs();
+                    })
+                    .catch(error => {
+                        console.error('로그 삭제 실패:', error);
+                        alert('로그 삭제에 실패했습니다.');
+                    });
+            }
+        }
+
+        function triggerPipeline() {
+            fetch('/logs/api/trigger-pipeline', { method: 'POST' })
+                .then(response => response.text())
+                .then(message => {
+                    alert(message);
+                })
+                .catch(error => {
+                    console.error('파이프라인 실행 실패:', error);
+                    alert('파이프라인 실행에 실패했습니다.');
+                });
+        }
+
+        function createTestLog() {
+            const modal = new bootstrap.Modal(document.getElementById('testLogModal'));
+            modal.show();
+        }
+
+        function submitTestLog() {
+            const level = document.getElementById('testLevel').value;
+            const category = document.getElementById('testCategory').value;
+            const message = document.getElementById('testMessage').value;
+            
+            if (!message.trim()) {
+                alert('메시지를 입력해주세요.');
+                return;
+            }
+            
+            const params = new URLSearchParams({
+                level: level,
+                category: category,
+                message: message
+            });
+            
+            fetch('/logs/api/test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params
+            })
+            .then(response => response.text())
+            .then(message => {
+                bootstrap.Modal.getInstance(document.getElementById('testLogModal')).hide();
+                document.getElementById('testMessage').value = '';
+            })
+            .catch(error => {
+                console.error('테스트 로그 생성 실패:', error);
+                alert('테스트 로그 생성에 실패했습니다.');
+            });
+        }
+
+        // 실시간 모드 토글
+        document.getElementById('realtimeMode').addEventListener('change', function() {
+            if (this.checked) {
+                startRealtimeUpdates();
+            } else if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+        });
+
+        // 페이지 언로드 시 정리
+        window.addEventListener('beforeunload', function() {
+            if (eventSource) {
+                eventSource.close();
+            }
+        });
+    </script>
+</body>
+</html>

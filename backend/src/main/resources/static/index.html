@@ -222,7 +222,16 @@
 <body>
     <div class="chat-container">
         <div class="chat-header">
-            🤖 크립토 챗봇 - Spring Boot + LangChain
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>🤖 크립토 챗봇 - Spring Boot + LangChain</div>
+                <div>
+                    <a href="/logs" style="color: white; text-decoration: none; font-size: 0.9em; margin-left: 20px; padding: 5px 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; transition: background-color 0.3s;" 
+                       onmouseover="this.style.backgroundColor='rgba(255,255,255,0.2)'" 
+                       onmouseout="this.style.backgroundColor='transparent'">
+                        📊 로깅 모니터
+                    </a>
+                </div>
+            </div>
         </div>
 
         <div class="chat-messages" id="chatMessages">
