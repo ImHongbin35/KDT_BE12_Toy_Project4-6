@@ -423,7 +423,7 @@ class CryptoChatbotAgent:
             detailed_logger.complete_step(
                 session_id, "llm_processing", 
                 LogStatus.PASS,
-                {"model": "gpt-3.5-turbo", "temperature": 0.3}
+                {"model": "gemini-pro", "temperature": 0.3}
             )
 
             # 8. 응답 포맷팅

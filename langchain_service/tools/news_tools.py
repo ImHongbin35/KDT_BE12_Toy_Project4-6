@@ -118,7 +118,7 @@ class CryptoNewsSearchTool(BaseTool):
             # 결과 포맷팅 (새로운 이모지 형식)
             formatted_results = f"🌍 **뉴스 수집**\n"
             formatted_results += f"↓\n"
-            formatted_results += f"📝 **전처리 & 요약 생성** (OpenAI GPT-3.5)\n"
+            formatted_results += f"📝 **전처리 & 요약 생성** (Google Gemini)\n"
             formatted_results += f"↓\n"
             formatted_results += f"🔄 **이중 저장**\n"
             formatted_results += f"├── 📖 본문 → 로컬 PostgreSQL (5432)\n"
@@ -241,7 +241,7 @@ class LatestNewsLookupTool(BaseTool):
             # 결과 포맷팅 (새로운 이모지 형식)
             formatted_results = f"🌍 **뉴스 수집**\n"
             formatted_results += f"↓\n"
-            formatted_results += f"📝 **전처리 & 요약 생성** (OpenAI GPT-3.5)\n"
+            formatted_results += f"📝 **전처리 & 요약 생성** (Google Gemini)\n"
             formatted_results += f"↓\n"
             formatted_results += f"🔄 **이중 저장**\n"
             formatted_results += f"├── 📖 본문 → 로컬 PostgreSQL (5432)\n"

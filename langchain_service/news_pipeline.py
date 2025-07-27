@@ -40,7 +40,7 @@ class NewsPipeline:
                  redis_port: int = 6379,
                  pg_host: str = "localhost",
                  pg_port: int = 5433,
-                 openai_api_key: str = None):
+                 gemini_api_key: str = None):
         """뉴스 파이프라인 초기화"""
         
         # 로깅 설정
@@ -67,7 +67,7 @@ class NewsPipeline:
         # 서비스 초기화
         try:
             self.collector = NewsCollector(redis_host=redis_host, redis_port=redis_port)
-            self.preprocessor = NewsPreprocessor(openai_api_key=openai_api_key)
+            self.preprocessor = NewsPreprocessor(gemini_api_key=gemini_api_key)
             # 이중 데이터베이스 서비스 사용 (로컬 + Docker)
             self.dual_db_service = DualDatabaseService()
             # 기존 pgvector 서비스도 유지 (호환성용)
@@ -293,13 +293,13 @@ def main():
     parser.add_argument('--incremental', action='store_true', help='증분 업데이트 모드')
     parser.add_argument('--status', action='store_true', help='파이프라인 상태 확인')
     parser.add_argument('--cleanup', type=int, help='N일 이전 데이터 정리')
-    parser.add_argument('--openai-key', type=str, help='OpenAI API 키')
+    parser.add_argument('--gemini-key', type=str, help='Google Gemini API 키')
     
     args = parser.parse_args()
     
     try:
         # 파이프라인 초기화
-        pipeline = NewsPipeline(openai_api_key=args.openai_key)
+        pipeline = NewsPipeline(gemini_api_key=args.gemini_key)
         
         if args.status:
             # 상태 확인
