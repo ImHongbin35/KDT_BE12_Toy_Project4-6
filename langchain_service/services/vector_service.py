@@ -24,7 +24,8 @@ class VectorService:
             'user': os.getenv('DB_USER', 'myuser'),
             'password': os.getenv('DB_PASSWORD', 'mypassword'),
             'dbname': os.getenv('DB_NAME', 'mydb'),
-            'client_encoding': 'utf8'
+            'client_encoding': 'UTF8',
+            'options': '-c client_encoding=UTF8'
         }
         
         # Google Gemini 클라이언트 초기화
@@ -60,12 +61,12 @@ class VectorService:
             conn = psycopg2.connect(**self.db_config)
             conn.set_client_encoding('UTF8')
             cur = conn.cursor()
-            cur.execute("SELECT version();")
-            version = cur.fetchone()[0]
+            cur.execute("SELECT 1;")  # 간단한 쿼리로 변경
+            result = cur.fetchone()[0]
             cur.close()
             conn.close()
             
-            logger.info(f"🐘 PostgreSQL 연결 성공: {version.split(',')[0]}")
+            logger.info(f"🐘 PostgreSQL 연결 성공: DB 응답 {result}")
             
         except Exception as e:
             logger.error(f"❌ 데이터베이스 연결 실패: {e}")

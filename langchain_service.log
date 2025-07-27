@@ -2239,3 +2239,17 @@ LINE 2:                     SELECT id, title, content, summary, url,...
 2025-07-27 17:54:28,499 - langchain_service.services.vector_service - ERROR - 22556 - 4060 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
 2025-07-27 17:54:28,499 - main - ERROR - 22556 - 4060 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
 2025-07-27 17:54:28,499 - main - ERROR - 22556 - 4060 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:54:52,137 - main - INFO - 5020 - 30168 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:54:52,145 - main - INFO - 5020 - 30168 - ✅ 환경변수 확인 완료
+2025-07-27 17:54:52,146 - main - INFO - 5020 - 30168 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:54:52,200 - langchain_service.services.vector_service - ERROR - 5020 - 30168 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:52,201 - langchain_service.services.vector_service - ERROR - 5020 - 30168 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:52,201 - main - ERROR - 5020 - 30168 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:52,201 - main - ERROR - 5020 - 30168 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:56:15,432 - main - INFO - 24740 - 23268 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:56:15,440 - main - INFO - 24740 - 23268 - ✅ 환경변수 확인 완료
+2025-07-27 17:56:15,440 - main - INFO - 24740 - 23268 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:56:15,486 - langchain_service.services.vector_service - ERROR - 24740 - 23268 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:56:15,486 - langchain_service.services.vector_service - ERROR - 24740 - 23268 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:56:15,486 - main - ERROR - 24740 - 23268 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:56:15,487 - main - ERROR - 24740 - 23268 - 서비스가 정상적으로 작동하지 않을 수 있습니다.

@@ -154,8 +154,12 @@ async def startup_event():
         logger.info("🔧 벡터 서비스 초기화 중...")
         from langchain_service.services.vector_service import VectorService
         vector_db = VectorService()
-        await vector_db.initialize()
-        logger.info("✅ 벡터 서비스 초기화 완료")
+        try:
+            await vector_db.initialize()
+            logger.info("✅ 벡터 서비스 초기화 완료")
+        except Exception as e:
+            logger.warning(f"⚠️ 벡터 서비스 초기화 실패하지만 계속 진행: {e}")
+            vector_db = None
         
         # 챗봇 에이전트 초기화
         logger.info("🤖 챗봇 에이전트 초기화 중...")
