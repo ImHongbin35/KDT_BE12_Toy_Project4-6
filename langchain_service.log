@@ -2211,3 +2211,31 @@ LINE 2:                     SELECT id, title, content, summary, url,...
 2025-07-27 17:46:11,157 - langchain_service.services.vector_service - ERROR - 25664 - 24712 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
 2025-07-27 17:46:11,157 - main - ERROR - 25664 - 24712 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
 2025-07-27 17:46:11,157 - main - ERROR - 25664 - 24712 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:48:07,488 - main - INFO - 29448 - 25148 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:48:07,493 - main - INFO - 29448 - 25148 - ✅ 환경변수 확인 완료
+2025-07-27 17:48:07,494 - main - INFO - 29448 - 25148 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:48:07,532 - langchain_service.services.vector_service - ERROR - 29448 - 25148 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:48:07,533 - langchain_service.services.vector_service - ERROR - 29448 - 25148 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:48:07,533 - main - ERROR - 29448 - 25148 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:48:07,533 - main - ERROR - 29448 - 25148 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:49:01,202 - main - INFO - 2252 - 5524 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:49:01,210 - main - INFO - 2252 - 5524 - ✅ 환경변수 확인 완료
+2025-07-27 17:49:01,210 - main - INFO - 2252 - 5524 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:49:01,252 - langchain_service.services.vector_service - ERROR - 2252 - 5524 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:49:01,252 - langchain_service.services.vector_service - ERROR - 2252 - 5524 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:49:01,252 - main - ERROR - 2252 - 5524 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:49:01,253 - main - ERROR - 2252 - 5524 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:54:15,794 - main - INFO - 30360 - 712 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:54:15,807 - main - INFO - 30360 - 712 - ✅ 환경변수 확인 완료
+2025-07-27 17:54:15,808 - main - INFO - 30360 - 712 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:54:15,854 - langchain_service.services.vector_service - ERROR - 30360 - 712 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:15,854 - langchain_service.services.vector_service - ERROR - 30360 - 712 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:15,854 - main - ERROR - 30360 - 712 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:15,854 - main - ERROR - 30360 - 712 - 서비스가 정상적으로 작동하지 않을 수 있습니다.
+2025-07-27 17:54:28,454 - main - INFO - 22556 - 4060 - 🚀 LangChain 서비스 초기화 중...
+2025-07-27 17:54:28,459 - main - INFO - 22556 - 4060 - ✅ 환경변수 확인 완료
+2025-07-27 17:54:28,459 - main - INFO - 22556 - 4060 - 🔧 벡터 서비스 초기화 중...
+2025-07-27 17:54:28,499 - langchain_service.services.vector_service - ERROR - 22556 - 4060 - ❌ 데이터베이스 연결 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:28,499 - langchain_service.services.vector_service - ERROR - 22556 - 4060 - ❌ 벡터 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:28,499 - main - ERROR - 22556 - 4060 - 💥 서비스 초기화 실패: 'utf-8' codec can't decode byte 0xb8 in position 63: invalid start byte
+2025-07-27 17:54:28,499 - main - ERROR - 22556 - 4060 - 서비스가 정상적으로 작동하지 않을 수 있습니다.

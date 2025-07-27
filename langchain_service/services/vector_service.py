@@ -23,7 +23,8 @@ class VectorService:
             'port': int(os.getenv('DB_PORT', 5433)),
             'user': os.getenv('DB_USER', 'myuser'),
             'password': os.getenv('DB_PASSWORD', 'mypassword'),
-            'dbname': os.getenv('DB_NAME', 'mydb')
+            'dbname': os.getenv('DB_NAME', 'mydb'),
+            'client_encoding': 'utf8'
         }
         
         # Google Gemini 클라이언트 초기화
@@ -57,6 +58,7 @@ class VectorService:
         """데이터베이스 연결 테스트"""
         try:
             conn = psycopg2.connect(**self.db_config)
+            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
             cur.execute("SELECT version();")
             version = cur.fetchone()[0]
@@ -73,6 +75,7 @@ class VectorService:
         """pgvector 확장 확인"""
         try:
             conn = psycopg2.connect(**self.db_config)
+            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
             
             # pgvector 확장 확인
@@ -248,6 +251,7 @@ class VectorService:
         try:
             # 데이터베이스 연결 확인
             conn = psycopg2.connect(**self.db_config)
+            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
             cur.execute("SELECT 1;")
             cur.fetchone()
