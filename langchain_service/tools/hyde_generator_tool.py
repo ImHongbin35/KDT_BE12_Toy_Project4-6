@@ -60,7 +60,6 @@ class HyDEGeneratorTool(BaseTool):
 
 뉴스 기사:
 """
-        )
     
     def _run(self, query: str, num_documents: int = 3) -> Dict[str, Any]:
         """HyDE 가상 문서 생성 실행"""
