@@ -1,0 +1,65 @@
+C:\KDT_BE12_Toy_Project4\langchain_service\main.py:121: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+2025-07-26 09:26:38,509 - __main__ - INFO - LangChain ���� ����...
+[32mINFO[0m:     Will watch for changes in these directories: ['C:\\KDT_BE12_Toy_Project4\\langchain_service']
+[32mINFO[0m:     Uvicorn running on [1mhttp://0.0.0.0:8002[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  --reload-include and --reload-exclude have no effect unless watchfiles is installed.
+[32mINFO[0m:     Started reloader process [[36m[1m19664[0m] using [36m[1mStatReload[0m
+[32mINFO[0m:     Started server process [[36m36032[0m]
+[32mINFO[0m:     Waiting for application startup.
+2025-07-26 09:26:48,615 - main - INFO - 🚀 LangChain 서비스 초기화 중...
+2025-07-26 09:26:48,621 - main - INFO - ✅ 환경변수 확인 완료
+2025-07-26 09:26:48,621 - main - INFO - 🔧 벡터 서비스 초기화 중...
+2025-07-26 09:26:48,954 - langchain_service.services.vector_service - INFO - ✅ OpenAI 클라이언트 초기화 완료
+2025-07-26 09:26:48,954 - langchain_service.services.vector_service - INFO - 🔧 벡터 서비스 초기화 중...
+2025-07-26 09:26:48,977 - langchain_service.services.vector_service - INFO - 🐘 PostgreSQL 연결 성공: PostgreSQL 17.5 (Debian 17.5-1.pgdg120+1) on x86_64-pc-linux-gnu
+2025-07-26 09:26:48,997 - langchain_service.services.vector_service - INFO - ✅ pgvector 확장 확인됨
+2025-07-26 09:26:48,998 - langchain_service.services.vector_service - INFO - ✅ 벡터 서비스 초기화 완료
+2025-07-26 09:26:48,998 - main - INFO - ✅ 벡터 서비스 초기화 완료
+2025-07-26 09:26:48,998 - main - INFO - 🤖 챗봇 에이전트 초기화 중...
+2025-07-26 09:26:49,743 - langchain_service.services.chatbot_agent - INFO - 🤖 챗봇 에이전트 초기화 중...
+2025-07-26 09:26:50,683 - langchain_service.services.chatbot_agent - INFO - ✅ OpenAI LLM 초기화 완료
+2025-07-26 09:26:50,686 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:26:50,686 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:26:54,710 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:26:54,713 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:26:54,713 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:26:57,244 - langchain_service.services.chatbot_agent - ERROR - ❌ 고급 RAG 도구 초기화 실패: "HyDEGeneratorTool" object has no field "hyde_prompt"
+2025-07-26 09:26:57,244 - langchain_service.services.chatbot_agent - INFO - ✅ 총 8개 도구 초기화 완료
+2025-07-26 09:26:57,260 - langchain_service.services.chatbot_agent - INFO - ✅ 에이전트 초기화 완료
+2025-07-26 09:26:57,260 - langchain_service.services.chatbot_agent - INFO - ✅ 챗봇 에이전트 초기화 완료
+2025-07-26 09:26:57,260 - main - INFO - ✅ 챗봇 에이전트 초기화 완료
+2025-07-26 09:26:57,260 - main - INFO - 📰 뉴스 파이프라인 초기화 중...
+2025-07-26 09:26:57,402 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 09:26:57,402 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:26:57,402 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:26:57,451 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 09:26:57,452 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 09:26:57,454 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:26:57,455 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:27:00,392 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:27:00,393 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 09:27:00,393 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 09:27:00,393 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+[33mWARNING[0m:  StatReload detected changes in 'tools\hyde_generator_tool.py'. Reloading...
+============================================================
+Crypto Chatbot LangChain Service
+���� �ּ�: http://localhost:8001
+API ����: http://localhost:8001/docs
+���� ����: http://localhost:8001/health
+��� ����: http://localhost:8001/stats
+���� ���: http://localhost:8001/tools
+============================================================
+��Ʈ 8001�� ��� ���Դϴ�. ��Ʈ 8002�� �����մϴ�.
+ 

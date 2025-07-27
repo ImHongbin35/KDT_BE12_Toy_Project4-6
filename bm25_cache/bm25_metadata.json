@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "비트코인 최신 소식",
+    "content": "비트코인이 최근 상승세를 보이며 투자자들의 관심이 높아지고 있습니다.",
+    "summary": "",
+    "url": "https://example.com/bitcoin-news",
+    "source": "CryptoNews",
+    "published_date": "2025-07-26 18:12:50.486172",
+    "keywords": [
+      "비트코인",
+      "상승"
+    ],
+    "sentiment": "positive"
+  }
+]

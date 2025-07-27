@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec:*)",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(timeout:*)",
+      "Bash(pkill:*)",
+      "Bash(docker-compose:*)",
+      "Bash(tskill:*)",
+      "Bash(./gradlew:*)",
+      "Bash(taskkill:*)",
+      "Bash(wmic process where:*)",
+      "Bash(powershell:*)",
+      "Bash(cmd /c:*)"
+    ],
+    "deny": []
+  }
+}

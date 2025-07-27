@@ -1,0 +1,19 @@
+2025-07-25 19:23:30,798 - services.news_collector - INFO - Redis connected successfully
+2025-07-25 19:23:30,800 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:23:30,800 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:23:34,490 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:23:34,490 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-25 19:23:34,490 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-25 19:23:34,491 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-25 19:27:39,740 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:27:45,471 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:27:45,490 - main - INFO - 💬 채팅 요청 수신: 최신 코인 뉴스 알려줘...
+2025-07-25 19:27:45,490 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 코인 뉴스 알려줘...
+2025-07-25 19:27:46,049 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:27:46,053 - langchain_service.tools.news_tools - INFO - 📅 최신 뉴스 조회 실행: 최신
+2025-07-25 19:27:46,055 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:27:46,055 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:27:48,658 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:27:49,628 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:27:49,630 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 52자 응답
+2025-07-25 19:27:49,630 - main - INFO - ✅ 채팅 응답 생성 완료: 52자

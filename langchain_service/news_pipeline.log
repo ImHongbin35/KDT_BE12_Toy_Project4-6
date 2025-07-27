@@ -1,0 +1,1563 @@
+2025-07-25 19:35:26,012 - services.news_collector - INFO - Redis connected successfully
+2025-07-25 19:35:26,014 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:35:26,014 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:35:29,567 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:35:29,567 - __main__ - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-25 19:53:57,190 - services.news_collector - INFO - Redis connected successfully
+2025-07-25 19:53:57,193 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:53:57,193 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:54:01,116 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:54:01,116 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-25 19:54:01,116 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-25 19:54:01,117 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-25 19:54:35,970 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:57:52,620 - main - INFO - 💬 채팅 요청 수신: latest crypto news...
+2025-07-25 19:57:52,620 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: latest crypto news...
+2025-07-25 19:57:53,245 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:57:53,248 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 실행: 최신
+2025-07-25 19:57:53,250 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:57:53,250 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:57:56,213 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:57:56,234 - langchain_service.tools.news_tools - INFO - 24시간 내 뉴스 없음, 48시간으로 확장
+2025-07-25 19:57:56,266 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 완료: 5개 결과
+2025-07-25 19:57:59,092 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:57:59,106 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 1204자 응답
+2025-07-25 19:57:59,107 - main - INFO - ✅ 채팅 응답 생성 완료: 1204자
+2025-07-25 19:58:37,140 - services.news_collector - INFO - Redis connected successfully
+2025-07-25 19:58:37,142 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:58:37,142 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:58:40,762 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:58:40,762 - __main__ - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-25 19:58:40,762 - __main__ - INFO - ==================================================
+2025-07-25 19:58:40,762 - __main__ - INFO - 뉴스 파이프라인 시작
+2025-07-25 19:58:40,762 - __main__ - INFO - ==================================================
+2025-07-25 19:58:40,762 - __main__ - INFO - 1단계: 뉴스 수집 시작
+2025-07-25 19:58:40,763 - services.news_collector - INFO - Collecting from RSS: coindesk
+2025-07-25 19:58:41,492 - services.news_collector - INFO - Collected 25 articles from coindesk
+2025-07-25 19:58:43,492 - services.news_collector - INFO - Collecting from RSS: cointelegraph
+2025-07-25 19:58:43,664 - services.news_collector - INFO - Collected 31 articles from cointelegraph
+2025-07-25 19:58:45,665 - services.news_collector - INFO - Collecting from RSS: bitcoin_magazine
+2025-07-25 19:58:45,947 - services.news_collector - INFO - Collected 0 articles from bitcoin_magazine
+2025-07-25 19:58:47,947 - services.news_collector - INFO - Collecting from RSS: decrypt
+2025-07-25 19:58:48,137 - services.news_collector - INFO - Collected 50 articles from decrypt
+2025-07-25 19:58:50,137 - services.news_collector - INFO - Total collected articles: 46
+2025-07-25 19:58:50,184 - services.news_collector - INFO - Saved 46 articles to cache
+2025-07-25 19:58:50,185 - __main__ - INFO - 총 46개 뉴스 수집 완료
+2025-07-25 19:58:50,185 - __main__ - INFO - 2단계: 뉴스 전처리 시작
+2025-07-25 19:58:50,186 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,187 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,187 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,188 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,189 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,189 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,190 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,190 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,192 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,192 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,192 - __main__ - INFO - 전처리 진행률: 10/46
+2025-07-25 19:58:50,193 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,193 - services.news_preprocessor - INFO - Article not crypto-related: How Pump.fun raised $500M in 12 minutes, and what ...
+2025-07-25 19:58:50,193 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,193 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,193 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - INFO - Article not crypto-related: Hulk Hogan, Ozzy memecoins soar as tributes roll i...
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,194 - __main__ - INFO - 전처리 진행률: 20/46
+2025-07-25 19:58:50,195 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,195 - services.news_preprocessor - INFO - Article not crypto-related: Lightning Network could nab 5% of stablecoin flows...
+2025-07-25 19:58:50,195 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,195 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,196 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - __main__ - INFO - 전처리 진행률: 30/46
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,197 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,198 - services.news_preprocessor - INFO - Article not crypto-related: Arizona TikToker Sentenced for Aiding $17M North K...
+2025-07-25 19:58:50,198 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,198 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,198 - services.news_preprocessor - INFO - Article not crypto-related: New ChatGPT Agent Can Book, Browse, and Fill Forms...
+2025-07-25 19:58:50,198 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,198 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,198 - services.news_preprocessor - INFO - Article not crypto-related: Cognitions AI Developer Devin Eyes $10 Billion Val...
+2025-07-25 19:58:50,198 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,199 - __main__ - INFO - 전처리 진행률: 40/46
+2025-07-25 19:58:50,199 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,199 - services.news_preprocessor - INFO - Article not crypto-related: Why XRP Ledger Is a Different Network Than Last Ye...
+2025-07-25 19:58:50,199 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,199 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,199 - services.news_preprocessor - INFO - Article not crypto-related: Ripples Chris Larsen Has Moved $140 Million in XRP...
+2025-07-25 19:58:50,199 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,199 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,200 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-25 19:58:50,200 - __main__ - INFO - 총 46개 뉴스 전처리 완료
+2025-07-25 19:58:50,200 - __main__ - INFO - 3단계: 데이터베이스 저장 시작
+2025-07-25 19:58:50,639 - services.pgvector_service - INFO - Article inserted: APT Surges 5% From Lows Despite Market Volatility ...
+2025-07-25 19:58:50,763 - services.pgvector_service - INFO - Article inserted: Bitcoin to Hit $135K by Year-End in Base-Case Fore...
+2025-07-25 19:58:50,879 - services.pgvector_service - INFO - Article inserted: Crypto Exchange OSL Group Raises $300M Ahead of Ho...
+2025-07-25 19:58:50,987 - services.pgvector_service - INFO - Article inserted: XRP Drops 14% After $175M Moved to Exchange by Rip...
+2025-07-25 19:58:51,093 - services.pgvector_service - INFO - Article inserted: XRP Volatility Spikes With $105M in Longs Liquidat...
+2025-07-25 19:58:51,194 - services.pgvector_service - INFO - Article inserted: Bitcoin Slides to $115K as Dow Jones Rally Stalls ...
+2025-07-25 19:58:51,295 - services.pgvector_service - INFO - Article inserted: Ark Invest Dumps $12M Coinbase Shares After Loadin...
+2025-07-25 19:58:51,400 - services.pgvector_service - INFO - Article inserted: Volmexs Bitcoin and Ether Volatility Futures Top $...
+2025-07-25 19:58:51,507 - services.pgvector_service - INFO - Article inserted: Roman Storm Trial: Is Coding A Crime? The Tornado ...
+2025-07-25 19:58:51,611 - services.pgvector_service - INFO - Article inserted: Bitcoin Whale Bets $23.7M on BTC Rally to $200K by...
+2025-07-25 19:58:51,713 - services.pgvector_service - INFO - Article inserted: Elon Musks xAI Partners With Kalshi to Bring Grok ...
+2025-07-25 19:58:51,797 - services.pgvector_service - INFO - Article inserted: How Pump.fun raised $500M in 12 minutes, and what ...
+2025-07-25 19:58:51,896 - services.pgvector_service - INFO - Article inserted: Arizona woman sentenced for helping North Korea co...
+2025-07-25 19:58:51,980 - services.pgvector_service - INFO - Article inserted: Bitcoin grabs $115K liquidity as whale bets on $20...
+2025-07-25 19:58:52,081 - services.pgvector_service - INFO - Article inserted: Satoshi-era $9.7B Bitcoin OG: Galaxy moves another...
+2025-07-25 19:58:52,163 - services.pgvector_service - INFO - Article inserted: Bitcoin 039;strength039; index crashes as Galaxy D...
+2025-07-25 19:58:52,247 - services.pgvector_service - INFO - Article inserted: NFT market cap surged to $6.6B in July: DappRadar...
+2025-07-25 19:58:52,328 - services.pgvector_service - INFO - Article inserted: Ether ETFs outpace Bitcoin for 6 straight days in ...
+2025-07-25 19:58:52,414 - services.pgvector_service - INFO - Article inserted: Hulk Hogan, Ozzy memecoins soar as tributes roll i...
+2025-07-25 19:58:52,495 - services.pgvector_service - INFO - Article inserted: Logan Paul cant blame CryptoZoo co-founders for co...
+2025-07-25 19:58:52,600 - services.pgvector_service - INFO - Article inserted: How to use ChatGPT Agent for crypto trading in 202...
+2025-07-25 19:58:52,685 - services.pgvector_service - INFO - Article inserted: Lightning Network could nab 5% of stablecoin flows...
+2025-07-25 19:58:52,770 - services.pgvector_service - INFO - Article inserted: Bitcoin tumbles below $116K in bloodbath for crypt...
+2025-07-25 19:58:52,851 - services.pgvector_service - INFO - Article inserted: Ether will knock on $4,000 and soon outperform Bit...
+2025-07-25 19:58:52,936 - services.pgvector_service - INFO - Article inserted: BitMine gobbles over $2B in ETH in 16 days amid tr...
+2025-07-25 19:58:53,016 - services.pgvector_service - INFO - Article inserted: Auction house Christies debuts crypto-only real es...
+2025-07-25 19:58:53,098 - services.pgvector_service - INFO - Article inserted: Ether vulnerable as meaningful unwinding on horizo...
+2025-07-25 19:58:53,175 - services.pgvector_service - INFO - Article inserted: US crypto legislation drives $4B surge in stableco...
+2025-07-25 19:58:53,192 - services.pgvector_service - INFO - Article already exists: https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound
+2025-07-25 19:58:53,273 - services.pgvector_service - INFO - Article inserted: Ex-Gemini, Kraken exec appointed as CEO of crypto ...
+2025-07-25 19:58:53,353 - services.pgvector_service - INFO - Article inserted: MEV arbitrageurs on Ethereum increasingly centrali...
+2025-07-25 19:58:53,439 - services.pgvector_service - INFO - Article inserted: Bitcoin is losing its bullish momentum: Is a drop ...
+2025-07-25 19:58:53,516 - services.pgvector_service - INFO - Article inserted: XRP vs ETH: Which token is quietly outperforming i...
+2025-07-25 19:58:53,597 - services.pgvector_service - INFO - Article inserted: Ethereum core developer testifies in Roman Storm d...
+2025-07-25 19:58:53,678 - services.pgvector_service - INFO - Article inserted: Crypto Market Retreats Amid Record Liquidity and S...
+2025-07-25 19:58:53,763 - services.pgvector_service - INFO - Article inserted: Arizona TikToker Sentenced for Aiding $17M North K...
+2025-07-25 19:58:53,840 - services.pgvector_service - INFO - Article inserted: Nigeria Invites Stablecoin Startups, a Year After ...
+2025-07-25 19:58:53,922 - services.pgvector_service - INFO - Article inserted: New ChatGPT Agent Can Book, Browse, and Fill Forms...
+2025-07-25 19:58:53,998 - services.pgvector_service - INFO - Article inserted: BlackRocks Ethereum ETF Rockets to $10B, Third-Fas...
+2025-07-25 19:58:54,080 - services.pgvector_service - INFO - Article inserted: Cognitions AI Developer Devin Eyes $10 Billion Val...
+2025-07-25 19:58:54,161 - services.pgvector_service - INFO - Article inserted: Bitcoin Could Hit $150K This Year, Says Mike Novog...
+2025-07-25 19:58:54,242 - services.pgvector_service - INFO - Article inserted: Why XRP Ledger Is a Different Network Than Last Ye...
+2025-07-25 19:58:54,323 - services.pgvector_service - INFO - Article inserted: Ethereum Treasury Firm Buys $5M CryptoPunkAnd Is B...
+2025-07-25 19:58:54,400 - services.pgvector_service - INFO - Article inserted: Ripples Chris Larsen Has Moved $140 Million in XRP...
+2025-07-25 19:58:54,481 - services.pgvector_service - INFO - Article inserted: Tom Lees BitMine Now Largest Corporate Ethereum Tr...
+2025-07-25 19:58:54,567 - services.pgvector_service - INFO - Article inserted: Myriad Moves: Will SharpLink Buy More Ethereum? An...
+2025-07-25 19:58:54,567 - services.pgvector_service - INFO - Successfully inserted 45/46 articles
+2025-07-25 19:58:54,567 - __main__ - INFO - 총 45개 뉴스 저장 완료
+2025-07-25 19:58:54,568 - __main__ - INFO - ==================================================
+2025-07-25 19:58:54,568 - __main__ - INFO - 뉴스 파이프라인 완료
+2025-07-25 19:58:54,568 - __main__ - INFO - 실행 시간: 13.81초
+2025-07-25 19:58:54,568 - __main__ - INFO - 수집: 46개
+2025-07-25 19:58:54,568 - __main__ - INFO - 전처리: 46개
+2025-07-25 19:58:54,568 - __main__ - INFO - 저장: 45개
+2025-07-25 19:58:54,568 - __main__ - INFO - ==================================================
+2025-07-25 19:59:11,640 - main - INFO - 💬 채팅 요청 수신: latest crypto news...
+2025-07-25 19:59:11,640 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: latest crypto news...
+2025-07-25 19:59:12,744 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:59:12,746 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 암호화폐 최신 뉴스
+2025-07-25 19:59:12,748 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 19:59:12,748 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 19:59:15,340 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 19:59:15,395 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-25 19:59:16,292 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 19:59:16,294 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 38자 응답
+2025-07-25 19:59:16,294 - main - INFO - ✅ 채팅 응답 생성 완료: 38자
+2025-07-25 20:00:17,555 - main - INFO - 💬 채팅 요청 수신: recent news...
+2025-07-25 20:00:17,556 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: recent news...
+2025-07-25 20:00:18,332 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:00:18,339 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 최신 뉴스
+2025-07-25 20:00:18,341 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 20:00:18,341 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 20:00:20,900 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 20:00:20,934 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-25 20:00:21,913 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:00:21,949 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 40자 응답
+2025-07-25 20:00:21,949 - main - INFO - ✅ 채팅 응답 생성 완료: 40자
+2025-07-25 20:27:47,329 - services.news_collector - INFO - Redis connected successfully
+2025-07-25 20:27:47,329 - services.news_collector - ERROR - NewsData.io 수집기 초기화 실패: NewsData.io API 키가 필요합니다. NEWSDATA_API_KEY 환경변수를 설정하거나 api_key 매개변수를 제공하세요.
+2025-07-25 20:27:47,377 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-25 20:27:47,377 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-25 20:27:47,377 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-25 20:27:47,377 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-25 20:27:47,377 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-25 20:27:47,377 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-25 20:27:47,377 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-25 20:27:47,377 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-25 20:27:47,379 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 20:27:47,379 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 20:27:50,932 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 20:27:50,932 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-25 20:27:50,932 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-25 20:27:50,933 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-25 20:27:51,607 - main - INFO - 📋 기사 목록 조회: 페이지 1, 제한 2
+2025-07-25 20:27:51,627 - main - INFO - ✅ 기사 목록 조회 완료: 2개 (전체 106개)
+2025-07-25 20:28:00,553 - main - INFO - 📄 기사 본문 조회: ID 73
+2025-07-25 20:28:00,578 - main - INFO - ✅ 기사 본문 조회 완료: How Pump.fun raised $500M in 12 minutes, and what ...
+2025-07-25 20:29:04,682 - main - INFO - 💬 채팅 요청 수신: latest crypto news...
+2025-07-25 20:29:04,682 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: latest crypto news...
+2025-07-25 20:29:05,413 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:29:05,422 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 실행: 최신
+2025-07-25 20:29:05,424 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 20:29:05,424 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 20:29:07,962 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 20:29:07,980 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 완료: 5개 결과
+2025-07-25 20:29:08,640 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:29:08,642 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 22자 응답
+2025-07-25 20:29:08,642 - main - INFO - ✅ 채팅 응답 생성 완료: 22자
+2025-07-25 20:44:45,762 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:44:52,516 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:44:52,536 - main - INFO - 💬 채팅 요청 수신: 비트코인 얼마야?...
+2025-07-25 20:44:52,536 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 얼마야?...
+2025-07-25 20:44:53,256 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:44:53,260 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-25 20:44:53,260 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-25 20:44:53,273 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-25 20:44:53,274 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-25 20:44:53,336 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-25 20:44:54,821 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:44:54,827 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 163자 응답
+2025-07-25 20:44:54,827 - main - INFO - ✅ 채팅 응답 생성 완료: 163자
+2025-07-25 20:45:01,256 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:45:01,265 - main - INFO - 💬 채팅 요청 수신: 최신 코인 뉴스 알려줘...
+2025-07-25 20:45:01,267 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 코인 뉴스 알려줘...
+2025-07-25 20:45:01,934 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:45:01,936 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 실행: 최신
+2025-07-25 20:45:01,938 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-25 20:45:01,938 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-25 20:45:04,546 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-25 20:45:04,581 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 완료: 5개 결과
+2025-07-25 20:45:10,527 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-25 20:45:10,575 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 2432자 응답
+2025-07-25 20:45:10,575 - main - INFO - ✅ 채팅 응답 생성 완료: 2432자
+2025-07-26 07:59:58,265 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:05,108 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:05,147 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격 알려줘...
+2025-07-26 08:00:05,147 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격 알려줘...
+2025-07-26 08:00:05,982 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:05,986 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-26 08:00:05,986 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-26 08:00:06,010 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:00:06,011 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 08:00:06,070 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-26 08:00:08,401 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:08,407 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 165자 응답
+2025-07-26 08:00:08,407 - main - INFO - ✅ 채팅 응답 생성 완료: 165자
+2025-07-26 08:00:15,265 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:15,272 - main - INFO - 💬 채팅 요청 수신: 비트코인 30일 차트 보여줘...
+2025-07-26 08:00:15,272 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 30일 차트 보여줘...
+2025-07-26 08:00:15,917 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:15,919 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 08:00:15,919 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 08:00:15,923 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:00:15,924 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 08:00:18,034 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:18,037 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 165자 응답
+2025-07-26 08:00:18,037 - main - INFO - ✅ 채팅 응답 생성 완료: 165자
+2025-07-26 08:00:27,983 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:28,007 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:00:28,008 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:00:29,154 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:00:29,161 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 105자 응답
+2025-07-26 08:00:29,161 - main - INFO - ✅ 채팅 응답 생성 완료: 105자
+2025-07-26 08:01:34,729 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:01:34,735 - main - INFO - 💬 채팅 요청 수신: 비트코인 추세 분석해줘...
+2025-07-26 08:01:34,735 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 추세 분석해줘...
+2025-07-26 08:01:36,184 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:01:36,187 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 96자 응답
+2025-07-26 08:01:36,188 - main - INFO - ✅ 채팅 응답 생성 완료: 96자
+2025-07-26 08:04:52,267 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:04:55,047 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:09,746 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:09,757 - main - INFO - 💬 채팅 요청 수신: 비트코인 30일 차트 보여줘...
+2025-07-26 08:05:09,757 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 30일 차트 보여줘...
+2025-07-26 08:05:10,423 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:10,425 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 08:05:10,425 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 08:05:10,429 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:05:10,430 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 08:05:10,494 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 08:05:10,494 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:05:12,193 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:12,206 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:05:12,207 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 176자 응답
+2025-07-26 08:05:12,207 - main - INFO - ✅ 채팅 응답 생성 완료: 176자
+2025-07-26 08:05:23,637 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:23,643 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동편균선 추가해줘...
+2025-07-26 08:05:23,643 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동편균선 추가해줘...
+2025-07-26 08:05:23,644 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:05:24,714 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:05:24,716 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:05:24,716 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 113자 응답
+2025-07-26 08:05:24,716 - main - INFO - ✅ 채팅 응답 생성 완료: 113자
+2025-07-26 08:09:05,498 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:10,431 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:10,459 - main - INFO - 💬 채팅 요청 수신: 비트코인 30일 차트 보여줘...
+2025-07-26 08:09:10,459 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 30일 차트 보여줘...
+2025-07-26 08:09:10,459 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:11,091 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:11,093 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:11,094 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 08:09:11,094 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 08:09:11,102 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:09:11,103 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 08:09:11,144 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 08:09:11,144 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:12,511 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:12,514 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:12,514 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:12,514 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 176자 응답
+2025-07-26 08:09:12,514 - main - INFO - ✅ 채팅 응답 생성 완료: 176자
+2025-07-26 08:09:19,121 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:19,129 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:09:19,129 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:09:19,129 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:20,196 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:09:20,202 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:20,202 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:09:20,202 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 104자 응답
+2025-07-26 08:09:20,202 - main - INFO - ✅ 채팅 응답 생성 완료: 104자
+2025-07-26 08:13:04,286 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:13:22,515 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:13:22,551 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔드스틱 차트에 이동평균선을 추가해줘...
+2025-07-26 08:13:22,551 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔드스틱 차트에 이동평균선을 추가해줘...
+2025-07-26 08:13:22,552 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:24,572 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:13:24,577 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:24,577 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:24,577 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 233자 응답
+2025-07-26 08:13:24,577 - main - INFO - ✅ 채팅 응답 생성 완료: 233자
+2025-07-26 08:13:48,914 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:13:48,920 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선을 추가해줘 20일선...
+2025-07-26 08:13:48,920 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선을 추가해줘 20일선...
+2025-07-26 08:13:48,921 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:50,770 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:13:50,774 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:50,775 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:13:50,775 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 170자 응답
+2025-07-26 08:13:50,775 - main - INFO - ✅ 채팅 응답 생성 완료: 170자
+2025-07-26 08:18:51,536 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:18:53,212 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:18:53,218 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선을 추가해줘 20일선...
+2025-07-26 08:18:53,218 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선을 추가해줘 20일선...
+2025-07-26 08:18:53,219 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:18:53,991 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:18:53,993 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 08:18:53,993 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 이더리움 캔들스틱 차트 이동평균선 20일선
+2025-07-26 08:18:54,001 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 08:18:54,001 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 08:18:56,688 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 08:18:56,694 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 08:18:56,734 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 08:18:56,734 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:18:58,247 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:18:58,255 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:18:58,255 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:18:58,255 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 121자 응답
+2025-07-26 08:18:58,255 - main - INFO - ✅ 채팅 응답 생성 완료: 121자
+2025-07-26 08:20:20,389 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:33,011 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:33,047 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들 차트에 이동평균선 20일선 시각화해줘...
+2025-07-26 08:20:33,047 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들 차트에 이동평균선 20일선 시각화해줘...
+2025-07-26 08:20:33,047 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:35,540 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:35,544 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:35,544 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:35,544 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 273자 응답
+2025-07-26 08:20:35,545 - main - INFO - ✅ 채팅 응답 생성 완료: 273자
+2025-07-26 08:20:49,243 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:49,249 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:20:49,249 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:20:49,250 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:52,541 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:52,544 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:52,544 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:52,544 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 187자 응답
+2025-07-26 08:20:52,544 - main - INFO - ✅ 채팅 응답 생성 완료: 187자
+2025-07-26 08:20:54,782 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:54,794 - main - INFO - 💬 채팅 요청 수신: 비트코인 30일 차트 보여줘...
+2025-07-26 08:20:54,794 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 30일 차트 보여줘...
+2025-07-26 08:20:54,794 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:55,575 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:20:55,577 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:55,577 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:20:55,577 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 51자 응답
+2025-07-26 08:20:55,577 - main - INFO - ✅ 채팅 응답 생성 완료: 51자
+2025-07-26 08:24:40,161 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 08:24:40,162 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 08:24:40,162 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 08:24:40,212 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 08:24:40,213 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:24:40,213 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:24:40,213 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 08:24:40,213 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 08:24:40,213 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:24:40,213 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 08:24:40,213 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 08:24:40,216 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 08:24:40,216 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 08:27:38,735 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:44,975 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:45,006 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:27:45,006 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:27:45,007 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:46,407 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:46,409 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:46,409 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:46,409 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 131자 응답
+2025-07-26 08:27:46,409 - main - INFO - ✅ 채팅 응답 생성 완료: 131자
+2025-07-26 08:27:50,081 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:50,091 - main - INFO - 💬 채팅 요청 수신: 비트코인 30일 차트 보여줘...
+2025-07-26 08:27:50,091 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 30일 차트 보여줘...
+2025-07-26 08:27:50,092 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:51,022 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:51,023 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:51,023 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 08:27:51,023 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 08:27:51,027 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:27:51,027 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 08:27:51,089 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 08:27:51,089 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:52,790 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:27:52,795 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:52,795 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 08:27:52,795 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 164자 응답
+2025-07-26 08:27:52,795 - main - INFO - ✅ 채팅 응답 생성 완료: 164자
+2025-07-26 08:35:28,975 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:33,970 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:33,987 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트 보여줘...
+2025-07-26 08:35:33,987 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 차트 보여줘...
+2025-07-26 08:35:35,093 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:35,097 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-26 08:35:35,097 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-26 08:35:35,105 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 08:35:35,106 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 08:35:35,150 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-26 08:35:36,356 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:36,360 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 161자 응답
+2025-07-26 08:35:36,360 - main - INFO - ✅ 채팅 응답 생성 완료: 161자
+2025-07-26 08:35:46,108 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:46,116 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:35:46,116 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:35:47,640 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:35:47,642 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 115자 응답
+2025-07-26 08:35:47,642 - main - INFO - ✅ 채팅 응답 생성 완료: 115자
+2025-07-26 08:40:25,117 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:40:27,277 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:40:27,283 - main - INFO - 💬 채팅 요청 수신: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:40:27,283 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 이더리움 캔들스틱 차트에 이동평균선 추가해줘...
+2025-07-26 08:40:29,103 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 08:40:29,106 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 248자 응답
+2025-07-26 08:40:29,106 - main - INFO - ✅ 채팅 응답 생성 완료: 248자
+2025-07-26 08:41:58,943 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 08:41:58,943 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 08:41:58,943 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 08:41:59,017 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 08:41:59,017 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:41:59,017 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:41:59,017 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 08:41:59,018 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 08:41:59,018 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 08:41:59,018 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 08:41:59,018 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 08:41:59,020 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 08:41:59,020 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 08:42:02,423 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 08:42:02,423 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 08:42:02,423 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 08:42:02,423 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 09:19:15,041 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 09:19:15,041 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:19:15,041 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:19:15,090 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:19:15,090 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:19:15,090 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:19:15,090 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 09:19:15,090 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:19:15,090 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:19:15,090 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 09:19:15,090 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 09:19:15,092 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:19:15,092 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:19:17,635 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:19:17,635 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 09:19:17,635 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 09:19:17,636 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 09:21:19,333 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:24,164 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:24,184 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-26 09:21:24,184 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-26 09:21:24,861 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:24,873 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-26 09:21:24,873 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-26 09:21:24,889 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 09:21:24,890 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 09:21:24,934 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-26 09:21:26,488 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:26,492 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 167자 응답
+2025-07-26 09:21:26,492 - main - INFO - ✅ 채팅 응답 생성 완료: 167자
+2025-07-26 09:21:33,060 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:33,066 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스...
+2025-07-26 09:21:33,066 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스...
+2025-07-26 09:21:33,685 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:33,687 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:33,687 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 09:21:33,695 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:21:33,695 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:21:36,340 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:21:36,343 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 09:21:36,369 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 09:21:36,369 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:37,727 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:37,729 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:37,729 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 45자 응답
+2025-07-26 09:21:37,729 - main - INFO - ✅ 채팅 응답 생성 완료: 45자
+2025-07-26 09:21:44,992 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:44,997 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트 그려줘...
+2025-07-26 09:21:44,997 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 차트 그려줘...
+2025-07-26 09:21:44,997 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:46,222 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:21:46,224 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:46,225 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:21:46,225 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 69자 응답
+2025-07-26 09:21:46,225 - main - INFO - ✅ 채팅 응답 생성 완료: 69자
+2025-07-26 09:22:44,386 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:29,267 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스...
+2025-07-26 09:23:29,267 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스...
+2025-07-26 09:23:29,267 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:30,269 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:30,270 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:30,271 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 뉴스
+2025-07-26 09:23:30,273 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:23:30,279 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:23:32,855 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:23:32,857 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 09:23:32,872 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 09:23:32,872 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:33,596 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:33,598 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:33,598 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최근 소식
+2025-07-26 09:23:33,601 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:23:33,601 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:23:36,191 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:23:36,194 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 09:23:36,224 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 09:23:36,224 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:37,352 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:37,354 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:37,354 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 업데이트
+2025-07-26 09:23:37,356 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:23:37,356 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:23:40,036 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:23:40,038 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 09:23:40,054 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 09:23:40,054 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:40,055 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:40,055 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:40,055 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 51자 응답
+2025-07-26 09:23:40,055 - main - INFO - ✅ 채팅 응답 생성 완료: 51자
+2025-07-26 09:23:55,238 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-26 09:23:55,239 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-26 09:23:55,239 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:56,119 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:56,126 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:56,127 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-26 09:23:56,127 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-26 09:23:56,141 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 09:23:56,141 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 09:23:56,192 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-26 09:23:56,193 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:57,637 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:23:57,640 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:57,640 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:23:57,640 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 162자 응답
+2025-07-26 09:23:57,640 - main - INFO - ✅ 채팅 응답 생성 완료: 162자
+2025-07-26 09:24:09,324 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트...
+2025-07-26 09:24:09,324 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 차트...
+2025-07-26 09:24:09,324 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 09:24:10,061 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:24:10,074 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 09:24:10,075 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 09:24:10,075 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 09:24:10,101 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 09:24:10,102 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 09:24:10,102 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:24:11,894 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:24:11,899 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:24:11,899 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:24:11,899 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 162자 응답
+2025-07-26 09:24:11,900 - main - INFO - ✅ 채팅 응답 생성 완료: 162자
+2025-07-26 09:26:57,402 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 09:26:57,402 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:26:57,402 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 09:26:57,451 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 09:26:57,452 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 09:26:57,452 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 09:26:57,452 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 09:26:57,454 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 09:26:57,455 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 09:27:00,392 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 09:27:00,393 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 09:27:00,393 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 09:27:00,393 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 09:29:27,943 - main - INFO - 💬 채팅 요청 수신: 비트코인 캔들스틱 차트 그려줘...
+2025-07-26 09:29:27,943 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 캔들스틱 차트 그려줘...
+2025-07-26 09:29:27,944 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 09:29:29,224 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 09:29:29,226 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 09:29:29,226 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 09:29:29,226 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 70자 응답
+2025-07-26 09:29:29,226 - main - INFO - ✅ 채팅 응답 생성 완료: 70자
+2025-07-26 12:19:50,832 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:19:55,823 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:19:55,842 - main - INFO - 💬 채팅 요청 수신: 최신 뉴스 알려줘...
+2025-07-26 12:19:55,842 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 뉴스 알려줘...
+2025-07-26 12:19:55,843 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:19:56,543 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:19:56,546 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:19:56,547 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 실행: 최신
+2025-07-26 12:19:56,553 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:19:56,553 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:19:59,183 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:19:59,200 - langchain_service.tools.news_tools - INFO - 24시간 내 뉴스 없음, 48시간으로 확장
+2025-07-26 12:19:59,237 - langchain_service.tools.news_tools - INFO - 최신 뉴스 조회 완료: 5개 결과
+2025-07-26 12:19:59,237 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:02,133 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:20:02,138 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:02,139 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:02,139 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 303자 응답
+2025-07-26 12:20:02,139 - main - INFO - ✅ 채팅 응답 생성 완료: 303자
+2025-07-26 12:20:12,005 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:20:12,018 - main - INFO - 💬 채팅 요청 수신: 내가 알수있는 최신 뉴스는 몇개야?...
+2025-07-26 12:20:12,018 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 내가 알수있는 최신 뉴스는 몇개야?...
+2025-07-26 12:20:12,019 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:13,095 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:20:13,098 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:13,098 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:13,098 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 18자 응답
+2025-07-26 12:20:13,098 - main - INFO - ✅ 채팅 응답 생성 완료: 18자
+2025-07-26 12:20:50,385 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:20:50,390 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트 보여줘...
+2025-07-26 12:20:50,391 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 차트 보여줘...
+2025-07-26 12:20:50,391 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:51,133 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:20:51,140 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:51,140 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:20:51,140 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 25자 응답
+2025-07-26 12:20:51,140 - main - INFO - ✅ 채팅 응답 생성 완료: 25자
+2025-07-26 12:21:12,110 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:12,124 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격 알려줘...
+2025-07-26 12:21:12,124 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격 알려줘...
+2025-07-26 12:21:12,124 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:12,917 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:12,919 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:12,919 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-26 12:21:12,919 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-26 12:21:12,924 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 12:21:12,925 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 12:21:12,981 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-26 12:21:12,982 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:14,607 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:14,610 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:14,611 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:14,611 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 172자 응답
+2025-07-26 12:21:14,611 - main - INFO - ✅ 채팅 응답 생성 완료: 172자
+2025-07-26 12:21:20,562 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:20,568 - main - INFO - 💬 채팅 요청 수신: 최신 뉴스 알려줘...
+2025-07-26 12:21:20,568 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 뉴스 알려줘...
+2025-07-26 12:21:20,568 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:21,831 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:21,833 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:21,833 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 암호화폐 최신 뉴스
+2025-07-26 12:21:21,835 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:21:21,835 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:21:24,393 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:21:24,397 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 12:21:24,415 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 12:21:24,415 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:26,780 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:26,784 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:26,785 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:26,785 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 303자 응답
+2025-07-26 12:21:26,785 - main - INFO - ✅ 채팅 응답 생성 완료: 303자
+2025-07-26 12:21:35,509 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:35,621 - main - INFO - 💬 채팅 요청 수신: 답변할수 있는 최신 뉴스는 몇개야?...
+2025-07-26 12:21:35,621 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 답변할수 있는 최신 뉴스는 몇개야?...
+2025-07-26 12:21:35,621 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:36,634 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:21:36,636 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:36,636 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:21:36,636 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 18자 응답
+2025-07-26 12:21:36,636 - main - INFO - ✅ 채팅 응답 생성 완료: 18자
+2025-07-26 12:25:12,282 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:18,464 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:18,470 - main - INFO - 💬 채팅 요청 수신: 최신 크립토 뉴스 검색...
+2025-07-26 12:25:18,470 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 크립토 뉴스 검색...
+2025-07-26 12:25:18,471 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:19,220 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:19,222 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:19,222 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 최신 크립토 뉴스
+2025-07-26 12:25:19,224 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:25:19,224 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:25:21,771 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:25:21,772 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 12:25:21,786 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 12:25:21,787 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:22,958 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:22,960 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:22,961 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:22,961 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 45자 응답
+2025-07-26 12:25:22,961 - main - INFO - ✅ 채팅 응답 생성 완료: 45자
+2025-07-26 12:25:32,032 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:32,038 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-26 12:25:32,038 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-26 12:25:32,038 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:32,933 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:32,937 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:32,937 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 12:25:32,939 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:25:32,939 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:25:35,848 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:25:35,850 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 12:25:35,886 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 12:25:35,886 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:36,865 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:25:36,868 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:36,868 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:25:36,868 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 48자 응답
+2025-07-26 12:25:36,868 - main - INFO - ✅ 채팅 응답 생성 완료: 48자
+2025-07-26 12:46:57,926 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:47:04,081 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:47:04,102 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-26 12:47:04,102 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-26 12:47:04,102 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 12:47:05,070 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:47:05,072 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 12:47:05,072 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 12:47:05,074 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:47:05,074 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:47:07,743 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:47:07,745 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 12:47:07,758 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 12:47:07,759 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:47:08,678 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 12:47:08,680 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 12:47:08,680 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 12:47:08,680 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 55자 응답
+2025-07-26 12:47:08,680 - main - INFO - ✅ 채팅 응답 생성 완료: 55자
+2025-07-26 12:47:34,263 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 12:47:34,263 - services.news_collector - ERROR - NewsData.io 수집기 초기화 실패: NewsData.io API 키가 필요합니다. NEWSDATA_API_KEY 환경변수를 설정하거나 api_key 매개변수를 제공하세요.
+2025-07-26 12:47:34,514 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 12:47:34,514 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 12:47:34,514 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 12:47:34,514 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 12:47:34,514 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 12:47:34,514 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 12:47:34,515 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 12:47:34,515 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-26 12:47:34,516 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:47:34,516 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:47:38,105 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 12:47:38,105 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 12:47:40,790 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 12:47:40,807 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 12:47:40,807 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 12:47:40,834 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 12:47:40,834 - __main__ - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 12:47:40,834 - __main__ - INFO - ==================================================
+2025-07-26 12:47:40,834 - __main__ - INFO - 뉴스 파이프라인 시작
+2025-07-26 12:47:40,834 - __main__ - INFO - ==================================================
+2025-07-26 12:47:40,834 - __main__ - INFO - 1단계: 뉴스 수집 시작
+2025-07-26 12:47:40,834 - __main__ - ERROR - 파이프라인 실행 중 오류 발생: 'NewsCollector' object has no attribute 'load_from_cache'
+2025-07-26 13:04:17,051 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:04:24,900 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:04:24,919 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-26 13:04:24,919 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-26 13:04:24,920 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:04:25,681 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:04:25,683 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:04:25,683 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 13:04:25,685 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:04:25,685 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:04:28,440 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:04:28,443 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:04:28,473 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:04:28,474 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:04:29,480 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:04:29,495 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:04:29,495 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:04:29,495 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 42자 응답
+2025-07-26 13:04:29,495 - main - INFO - ✅ 채팅 응답 생성 완료: 42자
+2025-07-26 13:09:57,157 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:02,652 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:02,671 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-26 13:10:02,671 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-26 13:10:02,672 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:03,741 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:03,743 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:03,743 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: 비트코인
+2025-07-26 13:10:03,743 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: 비트코인
+2025-07-26 13:10:03,747 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-26 13:10:03,748 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-26 13:10:03,810 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: 비트코인
+2025-07-26 13:10:03,810 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:05,770 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:05,774 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:05,774 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:05,774 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 194자 응답
+2025-07-26 13:10:05,774 - main - INFO - ✅ 채팅 응답 생성 완료: 194자
+2025-07-26 13:10:10,071 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:10,077 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스...
+2025-07-26 13:10:10,077 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스...
+2025-07-26 13:10:10,078 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:10,874 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:10,878 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:10,879 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 13:10:10,881 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:10:10,881 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:10:13,501 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:10:13,503 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:10:13,534 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:10:13,534 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:15,550 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:10:15,553 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:15,553 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:10:15,553 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 45자 응답
+2025-07-26 13:10:15,553 - main - INFO - ✅ 채팅 응답 생성 완료: 45자
+2025-07-26 13:14:55,646 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:01,335 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:01,341 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스 알려줘...
+2025-07-26 13:15:01,341 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스 알려줘...
+2025-07-26 13:15:01,341 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:01,870 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:01,872 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:01,872 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인
+2025-07-26 13:15:01,874 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:15:01,874 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:15:04,454 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:15:04,456 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:15:04,484 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:15:04,484 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:05,305 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:05,308 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:05,309 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:05,309 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 42자 응답
+2025-07-26 13:15:05,309 - main - INFO - ✅ 채팅 응답 생성 완료: 42자
+2025-07-26 13:15:16,995 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:36,280 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:40,279 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:40,297 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스 알려줘...
+2025-07-26 13:15:40,297 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스 알려줘...
+2025-07-26 13:15:40,298 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:40,901 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:40,905 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:40,906 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인
+2025-07-26 13:15:40,908 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:15:40,908 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:15:43,817 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:15:43,819 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:15:43,847 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:15:43,847 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:45,094 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:15:45,096 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:45,097 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:15:45,097 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 40자 응답
+2025-07-26 13:15:45,097 - main - INFO - ✅ 채팅 응답 생성 완료: 40자
+2025-07-26 13:25:34,214 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:25:40,221 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:25:40,227 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-26 13:25:40,228 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-26 13:25:40,228 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:25:40,815 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:25:40,817 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:25:40,818 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 13:25:40,820 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:25:40,821 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:25:43,420 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:25:43,422 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:25:43,436 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:25:43,436 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:25:44,812 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:25:44,817 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:25:44,817 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:25:44,817 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 45자 응답
+2025-07-26 13:25:44,818 - main - INFO - ✅ 채팅 응답 생성 완료: 45자
+2025-07-26 13:27:19,687 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:27:27,153 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:27:27,172 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스...
+2025-07-26 13:27:27,173 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스...
+2025-07-26 13:27:27,173 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:27:27,796 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:27:27,798 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:27:27,798 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 13:27:27,800 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:27:27,800 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:27:30,344 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:27:30,347 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:27:30,362 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:27:30,363 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:27:31,236 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:27:31,241 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:27:31,241 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:27:31,241 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 42자 응답
+2025-07-26 13:27:31,241 - main - INFO - ✅ 채팅 응답 생성 완료: 42자
+2025-07-26 13:46:09,518 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:46:26,815 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:46:26,835 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스...
+2025-07-26 13:46:26,836 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스...
+2025-07-26 13:46:26,836 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 13:46:27,499 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:46:27,509 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 13:46:27,509 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-26 13:46:27,511 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 13:46:27,511 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 13:46:30,117 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 13:46:30,119 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 13:46:30,132 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 13:46:30,132 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:46:31,553 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 13:46:31,557 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 13:46:31,558 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 13:46:31,558 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 41자 응답
+2025-07-26 13:46:31,558 - main - INFO - ✅ 채팅 응답 생성 완료: 41자
+2025-07-26 17:06:17,839 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 17:06:18,865 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 17:06:23,445 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 17:06:23,461 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스 알려줘...
+2025-07-26 17:06:23,462 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스 알려줘...
+2025-07-26 17:06:23,462 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-26 17:06:24,876 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 17:06:24,878 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_action callback: OSError(22, 'Invalid argument')
+2025-07-26 17:06:24,879 - langchain_service.tools.news_tools - INFO - 뉴스 검색 실행: 비트코인
+2025-07-26 17:06:24,881 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:06:24,881 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:06:27,440 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:06:27,442 - services.pgvector_service - ERROR - Embedding generation failed: [Errno 22] Invalid argument
+2025-07-26 17:06:27,473 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[0.0,...
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-26 17:06:27,473 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_tool_end callback: OSError(22, 'Invalid argument')
+2025-07-26 17:06:28,631 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 17:06:28,633 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_agent_finish callback: OSError(22, 'Invalid argument')
+2025-07-26 17:06:28,633 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_end callback: OSError(22, 'Invalid argument')
+2025-07-26 17:06:28,633 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 40자 응답
+2025-07-26 17:06:28,633 - main - INFO - ✅ 채팅 응답 생성 완료: 40자
+2025-07-26 17:08:27,531 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 17:08:27,531 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:08:27,531 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:08:27,585 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:08:27,585 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:08:27,585 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:08:27,585 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 17:08:27,585 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:08:27,585 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:08:27,585 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 17:08:27,585 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 17:08:27,588 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:08:27,588 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:08:30,177 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:08:30,177 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:08:32,802 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 17:08:32,827 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 17:08:32,827 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 17:08:32,859 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:08:32,859 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 17:08:32,859 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 17:08:32,859 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 17:09:44,907 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 17:09:44,908 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:09:44,908 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:09:44,962 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:09:44,962 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:09:44,962 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:09:44,963 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 17:09:44,963 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:09:44,963 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:09:44,963 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 17:09:44,963 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 17:09:44,966 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:09:44,966 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:09:47,520 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:09:47,520 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:09:50,150 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 17:09:50,173 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 17:09:50,173 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 17:09:50,211 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:09:50,211 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 17:09:50,211 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 17:09:50,211 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 17:11:22,679 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 17:11:22,680 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:11:22,680 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:11:22,732 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:11:22,732 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:11:22,732 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:11:22,732 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 17:11:22,733 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:11:22,733 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:11:22,733 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 17:11:22,733 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 17:11:22,735 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:11:22,736 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:11:25,307 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:11:25,308 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:11:27,897 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 17:11:27,927 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 17:11:27,927 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 17:11:27,945 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:11:27,945 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 17:11:27,945 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 17:11:27,946 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 17:14:18,832 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 17:14:18,832 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:14:18,832 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:14:18,891 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:14:18,891 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:14:18,891 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:14:18,891 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 17:14:18,891 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:14:18,891 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:14:18,891 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 17:14:18,891 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 17:14:18,893 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:14:18,893 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:14:21,418 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:14:21,418 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:14:24,859 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 17:14:24,874 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 17:14:24,874 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 17:14:24,904 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:14:24,905 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 17:14:24,905 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 17:14:24,905 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 17:32:33,141 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 17:32:33,141 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:32:33,141 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 17:32:33,194 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:32:33,194 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:32:33,194 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:32:33,194 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 17:32:33,194 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 17:32:33,194 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 17:32:33,194 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 17:32:33,194 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 17:32:33,196 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:32:33,196 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:32:35,724 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 17:32:35,724 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 17:32:38,665 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-26 17:32:38,700 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-26 17:32:38,700 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-26 17:32:38,715 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-26 17:32:38,716 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 17:32:38,716 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 17:32:38,716 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 18:09:07,188 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 18:09:07,188 - services.news_collector - ERROR - NewsData.io 수집기 초기화 실패: NewsData.io API 키가 필요합니다. NEWSDATA_API_KEY 환경변수를 설정하거나 api_key 매개변수를 제공하세요.
+2025-07-26 18:09:07,448 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 18:09:07,448 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:09:07,448 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:09:07,448 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 18:09:07,448 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 18:09:07,448 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:09:07,448 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 18:09:07,448 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-26 18:09:07,450 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-26 18:09:07,450 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-26 18:09:11,055 - __main__ - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 18:09:11,055 - __main__ - INFO - ==================================================
+2025-07-26 18:09:11,056 - __main__ - INFO - 뉴스 파이프라인 시작
+2025-07-26 18:09:11,056 - __main__ - INFO - ==================================================
+2025-07-26 18:09:11,056 - __main__ - INFO - 1단계: 뉴스 수집 시작
+2025-07-26 18:09:11,056 - __main__ - ERROR - 파이프라인 실행 중 오류 발생: 'NewsCollector' object has no attribute 'load_from_cache'
+2025-07-26 18:40:08,841 - services.news_collector - INFO - Redis connected successfully
+2025-07-26 18:40:08,841 - services.newsdata_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 18:40:08,841 - services.news_collector - INFO - NewsData.io 수집기 초기화 완료
+2025-07-26 18:40:08,885 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 18:40:08,886 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:40:08,886 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:40:08,886 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-26 18:40:08,886 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-26 18:40:08,886 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-26 18:40:08,886 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-26 18:40:08,886 - services.news_preprocessor - INFO - OpenAI API 키 설정 완료
+2025-07-26 18:40:08,886 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-26 18:40:08,886 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-26 18:40:08,886 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-26 18:42:29,587 - main - INFO - 💬 채팅 요청 수신: 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:29,603 - services.detailed_logger - INFO - 상세 로거 Redis 연결 성공
+2025-07-26 18:42:29,613 - services.detailed_logger - INFO - 새 세션 로그 생성: test-session - 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:29,613 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:29,613 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-26 18:42:29,613 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-26 18:42:29,614 - services.detailed_logger - INFO - 단계 시작: test-session - user_input
+2025-07-26 18:42:29,615 - services.detailed_logger - INFO - 단계 완료: test-session - user_input (pass)
+2025-07-26 18:42:29,616 - services.detailed_logger - INFO - 단계 시작: test-session - question_analysis
+2025-07-26 18:42:29,617 - services.detailed_logger - INFO - 단계 완료: test-session - question_analysis (pass)
+2025-07-26 18:42:29,618 - services.detailed_logger - INFO - 단계 시작: test-session - embedding
+2025-07-26 18:42:29,619 - services.detailed_logger - INFO - 단계 완료: test-session - embedding (pass)
+2025-07-26 18:42:29,620 - services.detailed_logger - INFO - 단계 시작: test-session - prompt_preparation
+2025-07-26 18:42:29,621 - services.detailed_logger - INFO - 단계 완료: test-session - prompt_preparation (pass)
+2025-07-26 18:42:29,622 - services.detailed_logger - INFO - 단계 시작: test-session - vector_search
+2025-07-26 18:42:29,623 - services.detailed_logger - INFO - 단계 완료: test-session - vector_search (pass)
+2025-07-26 18:42:29,625 - services.detailed_logger - INFO - 단계 시작: test-session - tool_execution
+2025-07-26 18:42:32,643 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 18:42:32,653 - services.detailed_logger - INFO - 단계 완료: test-session - tool_execution (pass)
+2025-07-26 18:42:32,654 - services.detailed_logger - INFO - 단계 시작: test-session - llm_processing
+2025-07-26 18:42:32,655 - services.detailed_logger - INFO - 단계 완료: test-session - llm_processing (pass)
+2025-07-26 18:42:32,656 - services.detailed_logger - INFO - 단계 시작: test-session - response_formatting
+2025-07-26 18:42:32,657 - services.detailed_logger - INFO - 단계 완료: test-session - response_formatting (pass)
+2025-07-26 18:42:32,658 - services.detailed_logger - INFO - 단계 시작: test-session - response_delivery
+2025-07-26 18:42:32,659 - services.detailed_logger - INFO - 단계 완료: test-session - response_delivery (pass)
+2025-07-26 18:42:32,660 - services.detailed_logger - INFO - 세션 완료: test-session (pass)
+2025-07-26 18:42:32,660 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 399자 응답
+2025-07-26 18:42:32,661 - main - INFO - ✅ 채팅 응답 생성 완료: 399자
+2025-07-26 18:42:52,328 - main - INFO - 💬 채팅 요청 수신: 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:52,338 - services.detailed_logger - INFO - 새 세션 로그 생성: test-session - 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:52,338 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최근 뉴스 검색해줘...
+2025-07-26 18:42:52,338 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-26 18:42:52,338 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-26 18:42:52,339 - services.detailed_logger - INFO - 단계 시작: test-session - user_input
+2025-07-26 18:42:52,340 - services.detailed_logger - INFO - 단계 완료: test-session - user_input (pass)
+2025-07-26 18:42:52,341 - services.detailed_logger - INFO - 단계 시작: test-session - question_analysis
+2025-07-26 18:42:52,342 - services.detailed_logger - INFO - 단계 완료: test-session - question_analysis (pass)
+2025-07-26 18:42:52,343 - services.detailed_logger - INFO - 단계 시작: test-session - embedding
+2025-07-26 18:42:52,344 - services.detailed_logger - INFO - 단계 완료: test-session - embedding (pass)
+2025-07-26 18:42:52,345 - services.detailed_logger - INFO - 단계 시작: test-session - prompt_preparation
+2025-07-26 18:42:52,346 - services.detailed_logger - INFO - 단계 완료: test-session - prompt_preparation (pass)
+2025-07-26 18:42:52,347 - services.detailed_logger - INFO - 단계 시작: test-session - vector_search
+2025-07-26 18:42:52,348 - services.detailed_logger - INFO - 단계 완료: test-session - vector_search (pass)
+2025-07-26 18:42:52,349 - services.detailed_logger - INFO - 단계 시작: test-session - tool_execution
+2025-07-26 18:42:55,201 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 18:42:55,211 - services.detailed_logger - INFO - 단계 완료: test-session - tool_execution (pass)
+2025-07-26 18:42:55,212 - services.detailed_logger - INFO - 단계 시작: test-session - llm_processing
+2025-07-26 18:42:55,213 - services.detailed_logger - INFO - 단계 완료: test-session - llm_processing (pass)
+2025-07-26 18:42:55,214 - services.detailed_logger - INFO - 단계 시작: test-session - response_formatting
+2025-07-26 18:42:55,215 - services.detailed_logger - INFO - 단계 완료: test-session - response_formatting (pass)
+2025-07-26 18:42:55,216 - services.detailed_logger - INFO - 단계 시작: test-session - response_delivery
+2025-07-26 18:42:55,217 - services.detailed_logger - INFO - 단계 완료: test-session - response_delivery (pass)
+2025-07-26 18:42:55,218 - services.detailed_logger - INFO - 세션 완료: test-session (pass)
+2025-07-26 18:42:55,218 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 406자 응답
+2025-07-26 18:42:55,218 - main - INFO - ✅ 채팅 응답 생성 완료: 406자
+2025-07-26 18:52:19,980 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:19,980 - openai._base_client - INFO - Retrying request to /chat/completions in 0.452741 seconds
+2025-07-26 18:52:20,773 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:20,774 - openai._base_client - INFO - Retrying request to /chat/completions in 0.769889 seconds
+2025-07-26 18:52:22,035 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 18:52:25,933 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:25,933 - openai._base_client - INFO - Retrying request to /chat/completions in 0.488032 seconds
+2025-07-26 18:52:26,605 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:26,606 - openai._base_client - INFO - Retrying request to /chat/completions in 0.834004 seconds
+2025-07-26 18:52:27,943 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-26 18:52:27,958 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-26 18:52:27,960 - services.detailed_logger - INFO - 새 세션 로그 생성: session_3p8rbzglz_1753523539240 - 비트코인 최신 뉴스 알려줘...
+2025-07-26 18:52:27,960 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-26 18:52:27,961 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-26 18:52:27,961 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-26 18:52:27,962 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - user_input
+2025-07-26 18:52:27,963 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - user_input (pass)
+2025-07-26 18:52:27,964 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - question_analysis
+2025-07-26 18:52:27,965 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - question_analysis (pass)
+2025-07-26 18:52:27,966 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - embedding
+2025-07-26 18:52:27,967 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - embedding (pass)
+2025-07-26 18:52:27,968 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - prompt_preparation
+2025-07-26 18:52:27,969 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - prompt_preparation (pass)
+2025-07-26 18:52:27,969 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - vector_search
+2025-07-26 18:52:27,970 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - vector_search (pass)
+2025-07-26 18:52:27,971 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - tool_execution
+2025-07-26 18:52:28,301 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:28,301 - openai._base_client - INFO - Retrying request to /chat/completions in 0.404788 seconds
+2025-07-26 18:52:28,886 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:28,887 - openai._base_client - INFO - Retrying request to /chat/completions in 0.852137 seconds
+2025-07-26 18:52:30,111 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:30,112 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-26 18:52:30,125 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - tool_execution (pass)
+2025-07-26 18:52:30,127 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - llm_processing
+2025-07-26 18:52:30,128 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - llm_processing (pass)
+2025-07-26 18:52:30,128 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - response_formatting
+2025-07-26 18:52:30,129 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - response_formatting (pass)
+2025-07-26 18:52:30,130 - services.detailed_logger - INFO - 단계 시작: session_3p8rbzglz_1753523539240 - response_delivery
+2025-07-26 18:52:30,131 - services.detailed_logger - INFO - 단계 완료: session_3p8rbzglz_1753523539240 - response_delivery (pass)
+2025-07-26 18:52:30,133 - services.detailed_logger - INFO - 세션 완료: session_3p8rbzglz_1753523539240 (pass)
+2025-07-26 18:52:30,133 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-26 18:52:30,133 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-26 18:52:36,244 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:36,245 - openai._base_client - INFO - Retrying request to /chat/completions in 0.436358 seconds
+2025-07-26 18:52:37,264 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:37,264 - openai._base_client - INFO - Retrying request to /chat/completions in 0.952321 seconds
+2025-07-26 18:52:38,406 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-26 18:52:38,407 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-26 18:52:38,413 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트...
+2025-07-26 18:52:38,413 - main - INFO - 🎯 차트 도구 직접 호출 (메인 레벨)
+2025-07-26 18:52:38,413 - tools.chart_tools - INFO - 🎯 차트 분석 요청: 비트코인 차트
+2025-07-26 18:52:38,413 - tools.chart_tools - INFO - 🎯 차트 분석 시작: KRW-BTC, 기간: 30d, 타입: candlestick
+2025-07-26 18:52:39,648 - tools.chart_tools - INFO - ✅ 차트 저장 완료: charts\KRW_BTC_candlestick_30d_20250726_185239.png
+2025-07-27 05:12:53,820 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:12:53,988 - openai._base_client - INFO - Retrying request to /chat/completions in 0.433289 seconds
+2025-07-27 05:12:54,939 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:12:54,939 - openai._base_client - INFO - Retrying request to /chat/completions in 0.759986 seconds
+2025-07-27 05:12:55,893 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:12:55,895 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:13:03,759 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:03,764 - openai._base_client - INFO - Retrying request to /chat/completions in 0.395870 seconds
+2025-07-27 05:13:04,485 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:04,485 - openai._base_client - INFO - Retrying request to /chat/completions in 0.896497 seconds
+2025-07-27 05:13:05,612 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:05,613 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:13:05,631 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:13:05,647 - services.detailed_logger - INFO - 새 세션 로그 생성: session_dirgykoj4_1753560772687 - 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:13:05,647 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:13:05,648 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 05:13:05,648 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 05:13:05,649 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - user_input
+2025-07-27 05:13:05,651 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - user_input (pass)
+2025-07-27 05:13:05,652 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - question_analysis
+2025-07-27 05:13:05,654 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - question_analysis (pass)
+2025-07-27 05:13:05,655 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - embedding
+2025-07-27 05:13:05,656 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - embedding (pass)
+2025-07-27 05:13:05,657 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - prompt_preparation
+2025-07-27 05:13:05,660 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - prompt_preparation (pass)
+2025-07-27 05:13:05,661 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - vector_search
+2025-07-27 05:13:05,662 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - vector_search (pass)
+2025-07-27 05:13:05,663 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - tool_execution
+2025-07-27 05:13:06,032 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:06,032 - openai._base_client - INFO - Retrying request to /chat/completions in 0.494433 seconds
+2025-07-27 05:13:06,958 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:06,958 - openai._base_client - INFO - Retrying request to /chat/completions in 0.774844 seconds
+2025-07-27 05:13:08,064 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:08,065 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:13:08,076 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - tool_execution (pass)
+2025-07-27 05:13:08,079 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - llm_processing
+2025-07-27 05:13:08,080 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - llm_processing (pass)
+2025-07-27 05:13:08,081 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - response_formatting
+2025-07-27 05:13:08,082 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - response_formatting (pass)
+2025-07-27 05:13:08,083 - services.detailed_logger - INFO - 단계 시작: session_dirgykoj4_1753560772687 - response_delivery
+2025-07-27 05:13:08,085 - services.detailed_logger - INFO - 단계 완료: session_dirgykoj4_1753560772687 - response_delivery (pass)
+2025-07-27 05:13:08,087 - services.detailed_logger - INFO - 세션 완료: session_dirgykoj4_1753560772687 (pass)
+2025-07-27 05:13:08,087 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 05:13:08,087 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 05:13:29,070 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:29,071 - openai._base_client - INFO - Retrying request to /chat/completions in 0.457543 seconds
+2025-07-27 05:13:29,878 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:29,879 - openai._base_client - INFO - Retrying request to /chat/completions in 0.787240 seconds
+2025-07-27 05:13:30,858 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:13:30,859 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:13:30,863 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트...
+2025-07-27 05:13:30,863 - main - INFO - 🎯 차트 도구 직접 호출 (메인 레벨)
+2025-07-27 05:13:30,864 - tools.chart_tools - INFO - 🎯 차트 분석 요청: 비트코인 차트
+2025-07-27 05:13:30,864 - tools.chart_tools - INFO - 🎯 차트 분석 시작: KRW-BTC, 기간: 30d, 타입: candlestick
+2025-07-27 05:13:32,401 - tools.chart_tools - INFO - ✅ 차트 저장 완료: charts\KRW_BTC_candlestick_30d_20250727_051331.png
+2025-07-27 05:20:22,083 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:22,084 - openai._base_client - INFO - Retrying request to /chat/completions in 0.425381 seconds
+2025-07-27 05:20:23,783 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:23,783 - openai._base_client - INFO - Retrying request to /chat/completions in 0.792679 seconds
+2025-07-27 05:20:24,805 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:24,805 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:20:29,080 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:29,081 - openai._base_client - INFO - Retrying request to /chat/completions in 0.376961 seconds
+2025-07-27 05:20:29,795 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:29,795 - openai._base_client - INFO - Retrying request to /chat/completions in 0.767028 seconds
+2025-07-27 05:20:30,754 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:30,754 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:20:30,772 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신뉴스...
+2025-07-27 05:20:30,775 - services.detailed_logger - INFO - 새 세션 로그 생성: session_2rhbstg05_1753561220933 - 비트코인 최신뉴스...
+2025-07-27 05:20:30,775 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신뉴스...
+2025-07-27 05:20:30,775 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 05:20:30,775 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 05:20:30,777 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - user_input
+2025-07-27 05:20:30,778 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - user_input (pass)
+2025-07-27 05:20:30,780 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - question_analysis
+2025-07-27 05:20:30,781 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - question_analysis (pass)
+2025-07-27 05:20:30,782 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - embedding
+2025-07-27 05:20:30,783 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - embedding (pass)
+2025-07-27 05:20:30,785 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - prompt_preparation
+2025-07-27 05:20:30,786 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - prompt_preparation (pass)
+2025-07-27 05:20:30,788 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - vector_search
+2025-07-27 05:20:30,789 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - vector_search (pass)
+2025-07-27 05:20:30,790 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - tool_execution
+2025-07-27 05:20:31,141 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:31,142 - openai._base_client - INFO - Retrying request to /chat/completions in 0.479594 seconds
+2025-07-27 05:20:31,965 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:31,965 - openai._base_client - INFO - Retrying request to /chat/completions in 0.819239 seconds
+2025-07-27 05:20:33,127 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:33,128 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:20:33,133 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - tool_execution (pass)
+2025-07-27 05:20:33,134 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - llm_processing
+2025-07-27 05:20:33,136 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - llm_processing (pass)
+2025-07-27 05:20:33,137 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - response_formatting
+2025-07-27 05:20:33,140 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - response_formatting (pass)
+2025-07-27 05:20:33,141 - services.detailed_logger - INFO - 단계 시작: session_2rhbstg05_1753561220933 - response_delivery
+2025-07-27 05:20:33,143 - services.detailed_logger - INFO - 단계 완료: session_2rhbstg05_1753561220933 - response_delivery (pass)
+2025-07-27 05:20:33,145 - services.detailed_logger - INFO - 세션 완료: session_2rhbstg05_1753561220933 (pass)
+2025-07-27 05:20:33,145 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 05:20:33,145 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 05:20:41,999 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:41,999 - openai._base_client - INFO - Retrying request to /chat/completions in 0.448153 seconds
+2025-07-27 05:20:42,792 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:42,792 - openai._base_client - INFO - Retrying request to /chat/completions in 0.814377 seconds
+2025-07-27 05:20:43,806 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:20:43,807 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:20:43,811 - main - INFO - 💬 채팅 요청 수신: 비트코인 차트...
+2025-07-27 05:20:43,811 - main - INFO - 🎯 차트 도구 직접 호출 (메인 레벨)
+2025-07-27 05:20:43,811 - tools.chart_tools - INFO - 🎯 차트 분석 요청: 비트코인 차트
+2025-07-27 05:20:43,811 - tools.chart_tools - INFO - 🎯 차트 분석 시작: KRW-BTC, 기간: 30d, 타입: candlestick
+2025-07-27 05:20:44,825 - tools.chart_tools - INFO - ✅ 차트 저장 완료: charts\KRW_BTC_candlestick_30d_20250727_052044.png
+2025-07-27 05:34:50,962 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:50,963 - openai._base_client - INFO - Retrying request to /chat/completions in 0.434052 seconds
+2025-07-27 05:34:51,597 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:51,598 - openai._base_client - INFO - Retrying request to /chat/completions in 0.817423 seconds
+2025-07-27 05:34:52,764 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:52,764 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:34:56,516 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:56,516 - openai._base_client - INFO - Retrying request to /chat/completions in 0.405069 seconds
+2025-07-27 05:34:57,154 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:57,154 - openai._base_client - INFO - Retrying request to /chat/completions in 0.803317 seconds
+2025-07-27 05:34:58,377 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:58,377 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:34:58,394 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:34:58,405 - services.detailed_logger - INFO - 새 세션 로그 생성: session_8a1p1n4e0_1753562090153 - 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:34:58,405 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-27 05:34:58,405 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 05:34:58,406 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 05:34:58,407 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - user_input
+2025-07-27 05:34:58,408 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - user_input (pass)
+2025-07-27 05:34:58,409 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - question_analysis
+2025-07-27 05:34:58,410 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - question_analysis (pass)
+2025-07-27 05:34:58,411 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - embedding
+2025-07-27 05:34:58,412 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - embedding (pass)
+2025-07-27 05:34:58,413 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - prompt_preparation
+2025-07-27 05:34:58,414 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - prompt_preparation (pass)
+2025-07-27 05:34:58,415 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - vector_search
+2025-07-27 05:34:58,416 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - vector_search (pass)
+2025-07-27 05:34:58,417 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - tool_execution
+2025-07-27 05:34:58,418 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-27 05:34:58,613 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:58,614 - openai._base_client - INFO - Retrying request to /chat/completions in 0.466058 seconds
+2025-07-27 05:34:59,318 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:34:59,318 - openai._base_client - INFO - Retrying request to /chat/completions in 0.824246 seconds
+2025-07-27 05:35:00,337 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:35:00,338 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:35:00,342 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - tool_execution (pass)
+2025-07-27 05:35:00,343 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - llm_processing
+2025-07-27 05:35:00,344 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - llm_processing (pass)
+2025-07-27 05:35:00,346 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - response_formatting
+2025-07-27 05:35:00,347 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - response_formatting (pass)
+2025-07-27 05:35:00,348 - services.detailed_logger - INFO - 단계 시작: session_8a1p1n4e0_1753562090153 - response_delivery
+2025-07-27 05:35:00,349 - services.detailed_logger - INFO - 단계 완료: session_8a1p1n4e0_1753562090153 - response_delivery (pass)
+2025-07-27 05:35:00,351 - services.detailed_logger - INFO - 세션 완료: session_8a1p1n4e0_1753562090153 (pass)
+2025-07-27 05:35:00,351 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 05:35:00,351 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 05:41:23,296 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:23,296 - openai._base_client - INFO - Retrying request to /chat/completions in 0.498883 seconds
+2025-07-27 05:41:24,011 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:24,012 - openai._base_client - INFO - Retrying request to /chat/completions in 0.778797 seconds
+2025-07-27 05:41:24,974 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:24,974 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:41:25,877 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:25,878 - openai._base_client - INFO - Retrying request to /chat/completions in 0.491576 seconds
+2025-07-27 05:41:26,768 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:26,769 - openai._base_client - INFO - Retrying request to /chat/completions in 0.925373 seconds
+2025-07-27 05:41:28,068 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:28,069 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:41:28,083 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-27 05:41:28,088 - services.detailed_logger - INFO - 새 세션 로그 생성: session_wm96hd7q4_1753562482692 - 비트코인 가격...
+2025-07-27 05:41:28,088 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-27 05:41:28,088 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 05:41:28,088 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 05:41:28,089 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - user_input
+2025-07-27 05:41:28,091 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - user_input (pass)
+2025-07-27 05:41:28,092 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - question_analysis
+2025-07-27 05:41:28,093 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - question_analysis (pass)
+2025-07-27 05:41:28,094 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - embedding
+2025-07-27 05:41:28,095 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - embedding (pass)
+2025-07-27 05:41:28,096 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - prompt_preparation
+2025-07-27 05:41:28,097 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - prompt_preparation (pass)
+2025-07-27 05:41:28,098 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - vector_search
+2025-07-27 05:41:28,099 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - vector_search (pass)
+2025-07-27 05:41:28,100 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - tool_execution
+2025-07-27 05:41:28,101 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-27 05:41:28,434 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:28,435 - openai._base_client - INFO - Retrying request to /chat/completions in 0.440393 seconds
+2025-07-27 05:41:29,205 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:29,206 - openai._base_client - INFO - Retrying request to /chat/completions in 0.866706 seconds
+2025-07-27 05:41:30,259 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 05:41:30,260 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 05:41:30,270 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - tool_execution (pass)
+2025-07-27 05:41:30,272 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - llm_processing
+2025-07-27 05:41:30,273 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - llm_processing (pass)
+2025-07-27 05:41:30,274 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - response_formatting
+2025-07-27 05:41:30,275 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - response_formatting (pass)
+2025-07-27 05:41:30,276 - services.detailed_logger - INFO - 단계 시작: session_wm96hd7q4_1753562482692 - response_delivery
+2025-07-27 05:41:30,277 - services.detailed_logger - INFO - 단계 완료: session_wm96hd7q4_1753562482692 - response_delivery (pass)
+2025-07-27 05:41:30,279 - services.detailed_logger - INFO - 세션 완료: session_wm96hd7q4_1753562482692 (pass)
+2025-07-27 05:41:30,279 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 05:41:30,279 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 14:33:27,968 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:33:27,969 - openai._base_client - INFO - Retrying request to /chat/completions in 0.382310 seconds
+2025-07-27 14:33:28,581 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:33:28,581 - openai._base_client - INFO - Retrying request to /chat/completions in 0.793163 seconds
+2025-07-27 14:33:29,638 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:33:29,640 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 14:34:15,063 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:15,063 - openai._base_client - INFO - Retrying request to /chat/completions in 0.424900 seconds
+2025-07-27 14:34:15,691 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:15,691 - openai._base_client - INFO - Retrying request to /chat/completions in 0.808473 seconds
+2025-07-27 14:34:16,698 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:16,699 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 14:34:16,713 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-27 14:34:16,728 - services.detailed_logger - INFO - 새 세션 로그 생성: session_axg3ir3c3_1753594406961 - 비트코인 가격...
+2025-07-27 14:34:16,728 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-27 14:34:16,728 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 14:34:16,729 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 14:34:16,730 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - user_input
+2025-07-27 14:34:16,733 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - user_input (pass)
+2025-07-27 14:34:16,734 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - question_analysis
+2025-07-27 14:34:16,735 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - question_analysis (pass)
+2025-07-27 14:34:16,736 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - embedding
+2025-07-27 14:34:16,737 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - embedding (pass)
+2025-07-27 14:34:16,738 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - prompt_preparation
+2025-07-27 14:34:16,740 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - prompt_preparation (pass)
+2025-07-27 14:34:16,741 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - vector_search
+2025-07-27 14:34:16,742 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - vector_search (pass)
+2025-07-27 14:34:16,743 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - tool_execution
+2025-07-27 14:34:16,744 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-27 14:34:16,937 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:16,937 - openai._base_client - INFO - Retrying request to /chat/completions in 0.471600 seconds
+2025-07-27 14:34:17,773 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:17,774 - openai._base_client - INFO - Retrying request to /chat/completions in 0.824676 seconds
+2025-07-27 14:34:18,976 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:18,977 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 14:34:18,987 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - tool_execution (pass)
+2025-07-27 14:34:18,988 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - llm_processing
+2025-07-27 14:34:18,989 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - llm_processing (pass)
+2025-07-27 14:34:18,990 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - response_formatting
+2025-07-27 14:34:18,991 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - response_formatting (pass)
+2025-07-27 14:34:18,992 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - response_delivery
+2025-07-27 14:34:18,993 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - response_delivery (pass)
+2025-07-27 14:34:18,995 - services.detailed_logger - INFO - 세션 완료: session_axg3ir3c3_1753594406961 (pass)
+2025-07-27 14:34:18,995 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 14:34:18,995 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 14:34:28,413 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:28,414 - openai._base_client - INFO - Retrying request to /chat/completions in 0.464434 seconds
+2025-07-27 14:34:29,071 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:29,072 - openai._base_client - INFO - Retrying request to /chat/completions in 0.891520 seconds
+2025-07-27 14:34:30,309 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:30,310 - langchain_service.services.chatbot_agent - ERROR - ❌ 챗봇 에이전트 상태 확인 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 14:34:30,314 - main - INFO - 💬 채팅 요청 수신: ㅎㅇ...
+2025-07-27 14:34:30,317 - services.detailed_logger - INFO - 새 세션 로그 생성: session_axg3ir3c3_1753594406961 - ㅎㅇ...
+2025-07-27 14:34:30,317 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: ㅎㅇ...
+2025-07-27 14:34:30,317 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 차트: False
+2025-07-27 14:34:30,317 - langchain_service.services.chatbot_agent - INFO - 🔍 키워드 감지 테스트 - 기술분석: False
+2025-07-27 14:34:30,318 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - user_input
+2025-07-27 14:34:30,319 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - user_input (pass)
+2025-07-27 14:34:30,320 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - question_analysis
+2025-07-27 14:34:30,321 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - question_analysis (pass)
+2025-07-27 14:34:30,323 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - embedding
+2025-07-27 14:34:30,323 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - embedding (pass)
+2025-07-27 14:34:30,324 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - prompt_preparation
+2025-07-27 14:34:30,325 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - prompt_preparation (pass)
+2025-07-27 14:34:30,326 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - vector_search
+2025-07-27 14:34:30,327 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - vector_search (pass)
+2025-07-27 14:34:30,328 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - tool_execution
+2025-07-27 14:34:30,329 - langchain_core.callbacks.manager - WARNING - Error in StdOutCallbackHandler.on_chain_start callback: OSError(22, 'Invalid argument')
+2025-07-27 14:34:30,519 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:30,519 - openai._base_client - INFO - Retrying request to /chat/completions in 0.452077 seconds
+2025-07-27 14:34:31,319 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:31,319 - openai._base_client - INFO - Retrying request to /chat/completions in 0.864555 seconds
+2025-07-27 14:34:32,385 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-27 14:34:32,385 - langchain_service.services.chatbot_agent - ERROR - ❌ RAG 처리 실패: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-07-27 14:34:32,395 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - tool_execution (pass)
+2025-07-27 14:34:32,397 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - llm_processing
+2025-07-27 14:34:32,399 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - llm_processing (pass)
+2025-07-27 14:34:32,400 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - response_formatting
+2025-07-27 14:34:32,401 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - response_formatting (pass)
+2025-07-27 14:34:32,402 - services.detailed_logger - INFO - 단계 시작: session_axg3ir3c3_1753594406961 - response_delivery
+2025-07-27 14:34:32,403 - services.detailed_logger - INFO - 단계 완료: session_axg3ir3c3_1753594406961 - response_delivery (pass)
+2025-07-27 14:34:32,404 - services.detailed_logger - INFO - 세션 완료: session_axg3ir3c3_1753594406961 (pass)
+2025-07-27 14:34:32,404 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
+2025-07-27 14:34:32,404 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
