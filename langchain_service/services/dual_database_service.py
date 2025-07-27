@@ -29,8 +29,7 @@ class DualDatabaseService:
             'port': 5432,
             'database': 'postgres',  # 기본 데이터베이스
             'user': 'postgres',      # 기본 사용자
-            'password': 'admin',     # 마이그레이션에서 사용한 비밀번호
-            'client_encoding': 'utf8'
+            'password': 'admin'      # 마이그레이션에서 사용한 비밀번호
         }
         
         # Docker pgvector 연결 설정 (벡터 데이터용)
@@ -39,8 +38,7 @@ class DualDatabaseService:
             'port': 5433,
             'database': 'mydb',
             'user': 'myuser',
-            'password': 'mypassword',
-            'client_encoding': 'utf8'
+            'password': 'mypassword'
         }
         
         # 임베딩 모델 초기화
@@ -56,7 +54,6 @@ class DualDatabaseService:
         """로컬 PostgreSQL 연결"""
         try:
             conn = psycopg2.connect(**self.local_db_params)
-            conn.set_client_encoding('UTF8')
             return conn
         except Exception as e:
             self.logger.error(f"Local PostgreSQL connection failed: {e}")
@@ -66,7 +63,6 @@ class DualDatabaseService:
         """Docker pgvector 연결"""
         try:
             conn = psycopg2.connect(**self.vector_db_params)
-            conn.set_client_encoding('UTF8')
             return conn
         except Exception as e:
             self.logger.error(f"Vector PostgreSQL connection failed: {e}")

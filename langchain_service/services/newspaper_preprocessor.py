@@ -316,16 +316,15 @@ class NewspaperPreprocessor:
         return unique_keywords[:15]  # 최대 15개
     
     def _generate_summary(self, article_summary: str, content: str) -> str:
-        """요약 생성 - Google Gemini를 사용한 한국어 요약"""
+        """요약 생성 - OpenAI를 사용한 한국어 요약"""
         try:
-            # Google Gemini API를 사용한 요약 생성
-            import google.generativeai as genai
+            # OpenAI API를 사용한 요약 생성
+            import openai
             import os
             
-            api_key = os.getenv('GEMINI_API_KEY')
+            api_key = os.getenv('OPENAI_API_KEY')
             if api_key:
-                genai.configure(api_key=api_key)
-                model = genai.GenerativeModel('gemini-pro')
+                openai.api_key = api_key
                 
                 # 내용이 너무 길면 앞부분만 사용
                 content_to_summarize = content[:2000] if len(content) > 2000 else content
@@ -339,20 +338,19 @@ class NewspaperPreprocessor:
 
 한국어 요약:"""
                 
-                response = model.generate_content(
-                    prompt,
-                    generation_config=genai.types.GenerationConfig(
-                        max_output_tokens=150,
-                        temperature=0.3
-                    )
+                response = openai.ChatCompletion.create(
+                    model="gpt-3.5-turbo",
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=150,
+                    temperature=0.3
                 )
                 
-                summary = response.text.strip()
+                summary = response.choices[0].message.content.strip()
                 if summary and len(summary) > 20:
                     return summary[:300]  # 최대 300자
                     
         except Exception as e:
-            logger.warning(f"Gemini 요약 생성 실패: {e}")
+            logger.warning(f"OpenAI 요약 생성 실패: {e}")
         
         # Fallback: 기존 로직 사용
         if article_summary and len(article_summary.strip()) > 50:

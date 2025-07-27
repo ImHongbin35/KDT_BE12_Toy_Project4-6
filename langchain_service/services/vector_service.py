@@ -9,7 +9,7 @@ import logging
 from typing import List, Dict, Optional
 import psycopg2
 from psycopg2.extras import RealDictCursor
-import google.generativeai as genai
+from openai import OpenAI
 
 logger = logging.getLogger(__name__)
 
@@ -23,20 +23,16 @@ class VectorService:
             'port': int(os.getenv('DB_PORT', 5433)),
             'user': os.getenv('DB_USER', 'myuser'),
             'password': os.getenv('DB_PASSWORD', 'mypassword'),
-            'dbname': os.getenv('DB_NAME', 'mydb'),
-            'client_encoding': 'UTF8',
-            'options': '-c client_encoding=UTF8'
+            'dbname': os.getenv('DB_NAME', 'mydb')
         }
         
-        # Google Gemini 클라이언트 초기화
-        self.gemini_client = None
-        if os.getenv('GEMINI_API_KEY'):
-            import google.generativeai as genai
-            genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
-            self.gemini_client = genai.GenerativeModel('gemini-pro')
-            logger.info("✅ Google Gemini 클라이언트 초기화 완료")
+        # OpenAI 클라이언트 초기화
+        self.openai_client = None
+        if os.getenv('OPENAI_API_KEY'):
+            self.openai_client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+            logger.info("✅ OpenAI 클라이언트 초기화 완료")
         else:
-            logger.error("❌ GEMINI_API_KEY가 설정되지 않았습니다")
+            logger.error("❌ OpenAI API 키가 설정되지 않았습니다")
     
     async def initialize(self):
         """서비스 초기화"""
@@ -59,14 +55,13 @@ class VectorService:
         """데이터베이스 연결 테스트"""
         try:
             conn = psycopg2.connect(**self.db_config)
-            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
-            cur.execute("SELECT 1;")  # 간단한 쿼리로 변경
-            result = cur.fetchone()[0]
+            cur.execute("SELECT version();")
+            version = cur.fetchone()[0]
             cur.close()
             conn.close()
             
-            logger.info(f"🐘 PostgreSQL 연결 성공: DB 응답 {result}")
+            logger.info(f"🐘 PostgreSQL 연결 성공: {version.split(',')[0]}")
             
         except Exception as e:
             logger.error(f"❌ 데이터베이스 연결 실패: {e}")
@@ -76,7 +71,6 @@ class VectorService:
         """pgvector 확장 확인"""
         try:
             conn = psycopg2.connect(**self.db_config)
-            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
             
             # pgvector 확장 확인
@@ -252,7 +246,6 @@ class VectorService:
         try:
             # 데이터베이스 연결 확인
             conn = psycopg2.connect(**self.db_config)
-            conn.set_client_encoding('UTF8')
             cur = conn.cursor()
             cur.execute("SELECT 1;")
             cur.fetchone()

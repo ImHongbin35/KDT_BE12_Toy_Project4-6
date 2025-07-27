@@ -8,7 +8,7 @@ from typing import List, Dict, Any, Type
 from langchain.tools import BaseTool
 from pydantic import BaseModel, Field
 from sentence_transformers import SentenceTransformer
-import google.generativeai as genai
+import openai
 import os
 
 logger = logging.getLogger(__name__)
@@ -35,14 +35,14 @@ class HyDEGeneratorTool(BaseTool):
     
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        # Google Gemini 설정
-        api_key = os.getenv("GEMINI_API_KEY")
+        # OpenAI 설정
+        api_key = os.getenv("OPENAI_API_KEY")
         if api_key:
-            genai.configure(api_key=api_key)
-            self._model = genai.GenerativeModel('gemini-pro')
+            openai.api_key = api_key
+            self._openai_available = True
         else:
-            self._model = None
-            logger.warning("GEMINI_API_KEY가 설정되지 않았습니다")
+            self._openai_available = False
+            logger.warning("OPENAI_API_KEY가 설정되지 않았습니다")
             
         self._embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
         
@@ -60,6 +60,7 @@ class HyDEGeneratorTool(BaseTool):
 
 뉴스 기사:
 """
+        )
     
     def _run(self, query: str, num_documents: int = 3) -> Dict[str, Any]:
         """HyDE 가상 문서 생성 실행"""
@@ -74,20 +75,19 @@ class HyDEGeneratorTool(BaseTool):
                 # 다양성을 위해 약간 다른 프롬프트 사용
                 varied_query = self._add_variation(query, i)
                 
-                # Gemini로 가상 문서 생성
-                if not self._model:
-                    logger.error("Gemini 모델이 초기화되지 않았습니다")
-                    return {"error": "Gemini API 키가 설정되지 않았습니다"}
+                # OpenAI로 가상 문서 생성
+                if not self._openai_available:
+                    logger.error("OpenAI가 초기화되지 않았습니다")
+                    return {"error": "OpenAI API 키가 설정되지 않았습니다"}
                 
                 prompt = self._hyde_prompt_template.format(query=varied_query)
-                response = self._model.generate_content(
-                    prompt,
-                    generation_config=genai.types.GenerationConfig(
-                        max_output_tokens=500,
-                        temperature=0.7
-                    )
+                response = openai.ChatCompletion.create(
+                    model="gpt-3.5-turbo",
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=500,
+                    temperature=0.7
                 )
-                generated_doc = response.text.strip()
+                generated_doc = response.choices[0].message.content.strip()
                 
                 # 생성된 문서 임베딩
                 embedding = self._embedding_model.encode(generated_doc)

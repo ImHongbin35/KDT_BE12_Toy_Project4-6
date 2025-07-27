@@ -12,7 +12,7 @@ from typing import List, Dict, Any, Optional
 import requests
 from bs4 import BeautifulSoup
 from datetime import datetime
-import google.generativeai as genai
+import openai
 from dataclasses import dataclass
 
 # 새로운 전처리기 import
@@ -41,12 +41,12 @@ class NewsPreprocessor:
     ⚠️ DEPRECATED: 새로운 NewspaperPreprocessor 사용을 권장합니다.
     """
     
-    def __init__(self, gemini_api_key: str = None):
+    def __init__(self, openai_api_key: str = None):
         """뉴스 전처리기 초기화 (레거시)"""
         self.logger = logging.getLogger(__name__)
         self.logger.warning("⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.")
         
-        self.gemini_api_key = gemini_api_key or os.getenv('GEMINI_API_KEY')
+        self.openai_api_key = openai_api_key or os.getenv('OPENAI_API_KEY')
         
         # 새로운 전처리기 초기화 (내부적으로 사용)
         try:
@@ -56,18 +56,15 @@ class NewsPreprocessor:
             self.logger.error(f"새로운 전처리기 초기화 실패: {e}")
             self.modern_preprocessor = None
         
-        # Google Gemini 클라이언트 설정 (요약용)
-        if self.gemini_api_key:
+        # OpenAI 클라이언트 설정 (요약용)
+        if self.openai_api_key:
             try:
-                genai.configure(api_key=self.gemini_api_key)
-                self.gemini_model = genai.GenerativeModel('gemini-pro')
-                self.logger.info("Google Gemini API 키 설정 완료")
+                openai.api_key = self.openai_api_key
+                self.logger.info("OpenAI API 키 설정 완료")
             except Exception as e:
-                self.logger.warning(f"Google Gemini API 키 설정 실패: {e}")
-                self.gemini_model = None
+                self.logger.warning(f"OpenAI API 키 설정 실패: {e}")
         else:
-            self.logger.warning("Gemini API key not found. Using basic summarization.")
-            self.gemini_model = None
+            self.logger.warning("OpenAI API key not found. Using basic summarization.")
         
         # 암호화폐 관련 키워드
         self.crypto_keywords = [
@@ -207,20 +204,22 @@ class NewsPreprocessor:
     
     def _generate_summary_legacy(self, content: str) -> str:
         """요약 생성 (레거시)"""
-        if self.gemini_model:
+        if self.openai_api_key:
             try:
-                # Google Gemini를 사용한 요약
-                prompt = f"다음 암호화폐 뉴스를 3문장으로 요약해주세요:\n\n{content[:1000]}"
-                response = self.gemini_model.generate_content(
-                    prompt,
-                    generation_config=genai.types.GenerationConfig(
-                        max_output_tokens=150,
-                        temperature=0.3
-                    )
+                # OpenAI를 사용한 요약 (간단한 구현)
+                # 실제로는 더 복잡한 프롬프트 엔지니어링 필요
+                response = openai.ChatCompletion.create(
+                    model="gpt-3.5-turbo",
+                    messages=[{
+                        "role": "user",
+                        "content": f"다음 암호화폐 뉴스를 3문장으로 요약해주세요:\n\n{content[:1000]}"
+                    }],
+                    max_tokens=150,
+                    temperature=0.3
                 )
-                return response.text.strip()
+                return response.choices[0].message.content.strip()
             except Exception as e:
-                self.logger.warning(f"Gemini 요약 실패: {e}")
+                self.logger.warning(f"OpenAI 요약 실패: {e}")
         
         # 기본 요약: 첫 2-3 문장
         sentences = re.split(r'[.!?]+', content)

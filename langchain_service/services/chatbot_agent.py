@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 from langchain.agents import AgentType, initialize_agent
 from langchain.memory import ConversationBufferMemory
 from langchain.schema import BaseMessage
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain.chat_models import ChatOpenAI
 from langchain.prompts import PromptTemplate
 
 # 로컬 imports
@@ -68,25 +68,25 @@ class CryptoChatbotAgent:
             raise
 
     def _initialize_llm(self):
-        """Google Gemini LLM 초기화 (선택사항)"""
+        """OpenAI LLM 초기화"""
         try:
-            api_key = os.getenv('GEMINI_API_KEY')
+            api_key = os.getenv('OPENAI_API_KEY')
             if not api_key:
-                logger.warning("⚠️ Gemini API 키가 없어 직접 라우팅 모드로 실행")
+                logger.warning("⚠️ OpenAI API 키가 없어 직접 라우팅 모드로 실행")
                 self.llm = None
                 return
 
-            self.llm = ChatGoogleGenerativeAI(
-                model="gemini-pro",
+            self.llm = ChatOpenAI(
+                model="gpt-3.5-turbo",
                 temperature=0.1,
-                max_output_tokens=200,
-                google_api_key=api_key
+                max_tokens=200,
+                openai_api_key=api_key
             )
 
-            logger.info("✅ Gemini LLM 초기화 완료")
+            logger.info("✅ OpenAI LLM 초기화 완료")
 
         except Exception as e:
-            logger.warning(f"⚠️ Gemini LLM 초기화 실패, 직접 라우팅 모드로 실행: {e}")
+            logger.warning(f"⚠️ OpenAI LLM 초기화 실패, 직접 라우팅 모드로 실행: {e}")
             self.llm = None
 
     def _initialize_tools(self):
@@ -423,7 +423,7 @@ class CryptoChatbotAgent:
             detailed_logger.complete_step(
                 session_id, "llm_processing", 
                 LogStatus.PASS,
-                {"model": "gemini-pro", "temperature": 0.3}
+                {"model": "gpt-3.5-turbo", "temperature": 0.3}
             )
 
             # 8. 응답 포맷팅
