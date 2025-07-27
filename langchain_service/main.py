@@ -143,10 +143,10 @@ async def startup_event():
         from dotenv import load_dotenv
         load_dotenv()
         
-        # OpenAI API 키 확인
-        if not os.getenv('OPENAI_API_KEY'):
-            logger.error("❌ OPENAI_API_KEY가 설정되지 않았습니다!")
-            raise ValueError("OpenAI API 키가 필요합니다.")
+        # Google Gemini API 키 확인
+        if not os.getenv('GEMINI_API_KEY'):
+            logger.error("❌ GEMINI_API_KEY가 설정되지 않았습니다!")
+            raise ValueError("Google Gemini API 키가 필요합니다.")
         
         logger.info("✅ 환경변수 확인 완료")
         

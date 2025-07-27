@@ -7,7 +7,7 @@ import logging
 from dotenv import load_dotenv
 from langchain.agents import AgentType, initialize_agent
 from langchain.memory import ConversationBufferMemory
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 # 도구들 import
 from tools.simple_news_tools import SimpleNewsSearchTool, SimpleLatestNewsTool, SimpleDetailedNewsTool
@@ -29,14 +29,15 @@ class SimpleCryptoChatbot:
 
     async def initialize(self):
         """초기화"""
-        # OpenAI LLM 설정
-        api_key = os.getenv('OPENAI_API_KEY')
+        # Google Gemini LLM 설정
+        api_key = os.getenv('GEMINI_API_KEY')
         if api_key:
-            self.llm = ChatOpenAI(
-                model="gpt-3.5-turbo",
+            from langchain_google_genai import ChatGoogleGenerativeAI
+            self.llm = ChatGoogleGenerativeAI(
+                model="gemini-pro",
                 temperature=0.3,
-                max_tokens=300,
-                openai_api_key=api_key
+                max_output_tokens=300,
+                google_api_key=api_key
             )
 
         # 도구들 설정

@@ -9,7 +9,7 @@ import logging
 from typing import List, Dict, Optional
 import psycopg2
 from psycopg2.extras import RealDictCursor
-from openai import OpenAI
+import google.generativeai as genai
 
 logger = logging.getLogger(__name__)
 
@@ -26,13 +26,15 @@ class VectorService:
             'dbname': os.getenv('DB_NAME', 'mydb')
         }
         
-        # OpenAI 클라이언트 초기화
-        self.openai_client = None
-        if os.getenv('OPENAI_API_KEY'):
-            self.openai_client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
-            logger.info("✅ OpenAI 클라이언트 초기화 완료")
+        # Google Gemini 클라이언트 초기화
+        self.gemini_client = None
+        if os.getenv('GEMINI_API_KEY'):
+            import google.generativeai as genai
+            genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
+            self.gemini_client = genai.GenerativeModel('gemini-pro')
+            logger.info("✅ Google Gemini 클라이언트 초기화 완료")
         else:
-            logger.error("❌ OpenAI API 키가 설정되지 않았습니다")
+            logger.error("❌ GEMINI_API_KEY가 설정되지 않았습니다")
     
     async def initialize(self):
         """서비스 초기화"""

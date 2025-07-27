@@ -12,7 +12,7 @@ from typing import List, Dict, Any, Optional
 import requests
 from bs4 import BeautifulSoup
 from datetime import datetime
-import openai
+import google.generativeai as genai
 from dataclasses import dataclass
 
 # 새로운 전처리기 import

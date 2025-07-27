@@ -6,7 +6,7 @@ News Summarizer Tool with Map-Reduce
 import logging
 from typing import List, Dict, Any, Optional, Type
 from langchain.tools import BaseTool
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.prompts import PromptTemplate
 from langchain.chains.summarize import load_summarize_chain
 from langchain.schema import Document
@@ -56,10 +56,11 @@ class NewsSummarizerTool(BaseTool):
         
         # LLM 초기화
         if not self.llm:
-            self.llm = ChatOpenAI(
-                model="gpt-3.5-turbo",
+            from langchain_google_genai import ChatGoogleGenerativeAI
+            self.llm = ChatGoogleGenerativeAI(
+                model="gemini-pro",
                 temperature=0.3,
-                api_key=os.getenv("OPENAI_API_KEY")
+                google_api_key=os.getenv("GEMINI_API_KEY")
             )
         
         # 텍스트 분할기
@@ -348,10 +349,11 @@ class QuickSummaryTool(BaseTool):
         super().__init__(**kwargs)
         
         if not self.llm:
-            self.llm = ChatOpenAI(
-                model="gpt-3.5-turbo",
+            from langchain_google_genai import ChatGoogleGenerativeAI
+            self.llm = ChatGoogleGenerativeAI(
+                model="gemini-pro",
                 temperature=0.3,
-                api_key=os.getenv("OPENAI_API_KEY")
+                google_api_key=os.getenv("GEMINI_API_KEY")
             )
         
         if not self.quick_prompt:
