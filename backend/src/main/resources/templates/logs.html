@@ -68,6 +68,153 @@
             border-radius: 8px;
             margin-bottom: 20px;
         }
+        
+        /* 상세 로깅 스타일 */
+        .detailed-logging-section {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .session-card {
+            border: 1px solid #e3e6ea;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .session-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .session-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 500;
+        }
+        
+        .step-container {
+            padding: 16px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 4px solid #dee2e6;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .step-item.pending {
+            border-left-color: #6c757d;
+            background: #f8f9fa;
+            opacity: 0.7;
+        }
+        
+        .step-item.in_progress {
+            border-left-color: #007bff;
+            background: #e3f2fd;
+            animation: pulse-step 2s infinite;
+        }
+        
+        .step-item.pass {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .step-item.fail {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        @keyframes pulse-step {
+            0% { background: #e3f2fd; }
+            50% { background: #bbdefb; }
+            100% { background: #e3f2fd; }
+        }
+        
+        .step-icon {
+            font-size: 1.2em;
+            margin-right: 12px;
+            min-width: 20px;
+        }
+        
+        .step-icon.pending { color: #6c757d; }
+        .step-icon.in_progress { color: #007bff; }
+        .step-icon.pass { color: #28a745; }
+        .step-icon.fail { color: #dc3545; }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .step-name {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        
+        .step-description {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+        
+        .step-details {
+            font-size: 0.8em;
+            color: #495057;
+            background: rgba(255,255,255,0.7);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        
+        .step-duration {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-left: 12px;
+        }
+        
+        .session-summary {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 0 0 8px 8px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .progress-bar-custom {
+            height: 6px;
+            border-radius: 3px;
+            background: #e9ecef;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+        }
+        
+        .session-tabs {
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .session-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .session-tabs .nav-link.active {
+            color: #495057;
+            border-bottom: 2px solid #007bff;
+        }
     </style>
 </head>
 <body>
@@ -132,6 +279,72 @@
                         <i class="fas fa-robot fa-2x text-success mb-2"></i>
                         <h4 id="chatCount" class="mb-1">0</h4>
                         <small class="text-muted">챗봇 상호작용</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 상세 로깅 섹션 -->
+        <div class="detailed-logging-section">
+            <div class="card-header">
+                <ul class="nav nav-tabs session-tabs" id="sessionTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="active-tab" data-bs-toggle="tab" data-bs-target="#active-sessions" 
+                                type="button" role="tab" aria-controls="active-sessions" aria-selected="true">
+                            <i class="fas fa-clock me-2"></i>활성 세션 <span id="activeSessionCount" class="badge bg-primary ms-1">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="recent-tab" data-bs-toggle="tab" data-bs-target="#recent-sessions" 
+                                type="button" role="tab" aria-controls="recent-sessions" aria-selected="false">
+                            <i class="fas fa-history me-2"></i>최근 세션 <span id="recentSessionCount" class="badge bg-secondary ms-1">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <div class="tab-content" id="sessionTabsContent">
+                <!-- 활성 세션 탭 -->
+                <div class="tab-pane fade show active" id="active-sessions" role="tabpanel" aria-labelledby="active-tab">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0">
+                                <i class="fas fa-cogs me-2"></i>실시간 질문 처리 상황
+                            </h6>
+                            <button class="btn btn-sm btn-outline-primary" onclick="refreshDetailedLogs()">
+                                <i class="fas fa-sync-alt"></i> 새로고침
+                            </button>
+                        </div>
+                        <div id="activeSessionsContainer">
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-clock"></i> 현재 처리 중인 질문이 없습니다.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 최근 세션 탭 -->
+                <div class="tab-pane fade" id="recent-sessions" role="tabpanel" aria-labelledby="recent-tab">
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0">
+                                <i class="fas fa-history me-2"></i>최근 완료된 질문들
+                            </h6>
+                            <div>
+                                <select id="recentSessionLimit" class="form-select form-select-sm d-inline-block w-auto me-2" onchange="refreshDetailedLogs()">
+                                    <option value="10">최근 10개</option>
+                                    <option value="20" selected>최근 20개</option>
+                                    <option value="50">최근 50개</option>
+                                </select>
+                                <button class="btn btn-sm btn-outline-primary" onclick="refreshDetailedLogs()">
+                                    <i class="fas fa-sync-alt"></i> 새로고침
+                                </button>
+                            </div>
+                        </div>
+                        <div id="recentSessionsContainer">
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-spinner fa-spin"></i> 최근 세션을 불러오는 중...
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -267,6 +480,8 @@
             loadStatistics();
             loadLogs();
             startRealtimeUpdates();
+            refreshDetailedLogs();
+            startDetailedLoggingUpdates();
         });
 
         // 통계 로드
@@ -503,6 +718,267 @@
                 eventSource.close();
             }
         });
+
+        // ===== 상세 로깅 관련 함수들 =====
+        
+        // 상세 로깅 새로고침
+        function refreshDetailedLogs() {
+            loadActiveSessions();
+            loadRecentSessions();
+        }
+        
+        // 활성 세션 로드
+        function loadActiveSessions() {
+            fetch('http://localhost:8001/logging/sessions/active')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayActiveSessions(data.sessions);
+                        document.getElementById('activeSessionCount').textContent = data.sessions.length;
+                    }
+                })
+                .catch(error => {
+                    console.error('활성 세션 로드 실패:', error);
+                    document.getElementById('activeSessionsContainer').innerHTML = 
+                        '<div class="text-center text-danger py-4"><i class="fas fa-exclamation-triangle"></i> 활성 세션 로드에 실패했습니다.</div>';
+                });
+        }
+        
+        // 최근 세션 로드
+        function loadRecentSessions() {
+            const limit = document.getElementById('recentSessionLimit').value;
+            fetch(`http://localhost:8001/logging/sessions/recent?limit=${limit}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayRecentSessions(data.sessions);
+                        document.getElementById('recentSessionCount').textContent = data.sessions.length;
+                    }
+                })
+                .catch(error => {
+                    console.error('최근 세션 로드 실패:', error);
+                    document.getElementById('recentSessionsContainer').innerHTML = 
+                        '<div class="text-center text-danger py-4"><i class="fas fa-exclamation-triangle"></i> 최근 세션 로드에 실패했습니다.</div>';
+                });
+        }
+        
+        // 활성 세션 표시
+        function displayActiveSessions(sessions) {
+            const container = document.getElementById('activeSessionsContainer');
+            
+            if (sessions.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4"><i class="fas fa-clock"></i> 현재 처리 중인 질문이 없습니다.</div>';
+                return;
+            }
+            
+            const html = sessions.map(session => createSessionCard(session, true)).join('');
+            container.innerHTML = html;
+        }
+        
+        // 최근 세션 표시
+        function displayRecentSessions(sessions) {
+            const container = document.getElementById('recentSessionsContainer');
+            
+            if (sessions.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4"><i class="fas fa-history"></i> 최근 완료된 세션이 없습니다.</div>';
+                return;
+            }
+            
+            const html = sessions.map(session => createSessionCard(session, false)).join('');
+            container.innerHTML = html;
+        }
+        
+        // 세션 카드 생성
+        function createSessionCard(session, isActive) {
+            const progressPercentage = session.step_stats ? 
+                Math.round((session.step_stats.pass / session.step_stats.total) * 100) : 0;
+            
+            const statusIcon = getSessionStatusIcon(session.status);
+            const statusColor = getSessionStatusColor(session.status);
+            
+            return `
+                <div class="session-card">
+                    <div class="session-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <i class="${statusIcon} me-2"></i>
+                                <strong>${escapeHtml(session.user_question)}</strong>
+                            </div>
+                            <div class="text-end">
+                                <small>${formatDateTime(session.start_time)}</small>
+                                ${session.duration_ms ? `<br><small>${session.duration_ms}ms</small>` : ''}
+                            </div>
+                        </div>
+                        ${isActive ? `
+                            <div class="progress-bar-custom mt-2">
+                                <div class="progress-fill" style="width: ${progressPercentage}%"></div>
+                            </div>
+                            <small>${progressPercentage}% 완료</small>
+                        ` : ''}
+                    </div>
+                    <div class="step-container">
+                        <div id="steps-${session.session_id}">
+                            <div class="text-center text-muted py-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="loadSessionDetails('${session.session_id}')">
+                                    <i class="fas fa-search"></i> 상세 단계 보기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    ${!isActive ? `
+                        <div class="session-summary">
+                            <div class="row text-center">
+                                <div class="col-3">
+                                    <small class="text-muted">총 단계</small><br>
+                                    <strong>${session.step_stats?.total || 0}</strong>
+                                </div>
+                                <div class="col-3">
+                                    <small class="text-muted">성공</small><br>
+                                    <strong class="text-success">${session.step_stats?.pass || 0}</strong>
+                                </div>
+                                <div class="col-3">
+                                    <small class="text-muted">실패</small><br>
+                                    <strong class="text-danger">${session.step_stats?.fail || 0}</strong>
+                                </div>
+                                <div class="col-3">
+                                    <small class="text-muted">상태</small><br>
+                                    <span class="badge bg-${statusColor}">${session.status}</span>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        // 세션 상세 단계 로드
+        function loadSessionDetails(sessionId) {
+            const stepsContainer = document.getElementById(`steps-${sessionId}`);
+            stepsContainer.innerHTML = '<div class="text-center py-2"><i class="fas fa-spinner fa-spin"></i> 로딩 중...</div>';
+            
+            fetch(`http://localhost:8001/logging/session/${sessionId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displaySessionSteps(sessionId, data.session.steps);
+                    }
+                })
+                .catch(error => {
+                    console.error('세션 상세 로드 실패:', error);
+                    stepsContainer.innerHTML = '<div class="text-center text-danger py-2">로드 실패</div>';
+                });
+        }
+        
+        // 세션 단계들 표시
+        function displaySessionSteps(sessionId, steps) {
+            const stepsContainer = document.getElementById(`steps-${sessionId}`);
+            
+            const stepsHtml = steps.map(step => `
+                <div class="step-item ${step.status}">
+                    <div class="step-icon ${step.status}">
+                        ${getStepIcon(step.status)}
+                    </div>
+                    <div class="step-content">
+                        <div class="step-name">${getStepDisplayName(step.step_id)}</div>
+                        <div class="step-description">${escapeHtml(step.description)}</div>
+                        ${step.details && Object.keys(step.details).length > 0 ? 
+                            `<div class="step-details">${formatStepDetails(step.details)}</div>` : ''}
+                        ${step.error_message ? 
+                            `<div class="step-details text-danger"><i class="fas fa-exclamation-triangle"></i> ${escapeHtml(step.error_message)}</div>` : ''}
+                    </div>
+                    ${step.duration_ms ? `<div class="step-duration">${step.duration_ms}ms</div>` : ''}
+                </div>
+            `).join('');
+            
+            stepsContainer.innerHTML = stepsHtml;
+        }
+        
+        // 단계 상태별 아이콘
+        function getStepIcon(status) {
+            switch(status) {
+                case 'pending': return '<i class="fas fa-clock"></i>';
+                case 'in_progress': return '<i class="fas fa-spinner fa-spin"></i>';
+                case 'pass': return '<i class="fas fa-check"></i>';
+                case 'fail': return '<i class="fas fa-times"></i>';
+                default: return '<i class="fas fa-circle"></i>';
+            }
+        }
+        
+        // 단계 ID를 한글 이름으로 변환
+        function getStepDisplayName(stepId) {
+            const stepNames = {
+                'user_input': '1. 사용자 입력 수신',
+                'question_analysis': '2. 질문 분석',
+                'embedding': '3. 질문 임베딩',
+                'prompt_preparation': '4. 프롬프트 준비',
+                'vector_search': '5. 벡터 DB 검색',
+                'tool_execution': '6. 도구 실행',
+                'llm_processing': '7. LLM 처리',
+                'response_formatting': '8. 응답 포맷팅',
+                'response_delivery': '9. 응답 전달'
+            };
+            return stepNames[stepId] || stepId;
+        }
+        
+        // 세션 상태별 아이콘
+        function getSessionStatusIcon(status) {
+            switch(status) {
+                case 'pass': return 'fas fa-check-circle';
+                case 'fail': return 'fas fa-times-circle';
+                case 'in_progress': return 'fas fa-clock';
+                default: return 'fas fa-circle';
+            }
+        }
+        
+        // 세션 상태별 색상
+        function getSessionStatusColor(status) {
+            switch(status) {
+                case 'pass': return 'success';
+                case 'fail': return 'danger';
+                case 'in_progress': return 'primary';
+                default: return 'secondary';
+            }
+        }
+        
+        // 단계 상세 정보 포맷팅
+        function formatStepDetails(details) {
+            if (typeof details === 'object') {
+                return Object.entries(details)
+                    .map(([key, value]) => `${key}: ${value}`)
+                    .join(', ');
+            }
+            return String(details);
+        }
+        
+        // 날짜 시간 포맷팅
+        function formatDateTime(isoString) {
+            if (!isoString) return '';
+            const date = new Date(isoString);
+            return date.toLocaleString('ko-KR', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+        
+        // 상세 로깅 실시간 업데이트 시작
+        function startDetailedLoggingUpdates() {
+            // 5초마다 활성 세션 업데이트
+            setInterval(() => {
+                if (document.getElementById('active-tab').classList.contains('active')) {
+                    loadActiveSessions();
+                }
+            }, 5000);
+            
+            // 30초마다 최근 세션 업데이트
+            setInterval(() => {
+                if (document.getElementById('recent-tab').classList.contains('active')) {
+                    loadRecentSessions();
+                }
+            }, 30000);
+        }
     </script>
 </body>
 </html>

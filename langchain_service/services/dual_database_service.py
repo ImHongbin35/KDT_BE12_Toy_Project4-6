@@ -87,9 +87,9 @@ class DualDatabaseService:
         """로컬 PostgreSQL 초기화 (본문 데이터)"""
         with self.get_local_connection() as conn:
             with conn.cursor() as cur:
-                # crypto_news_content 테이블 생성 (본문 데이터)
+                # crypto_news_raw 테이블 생성 (본문 데이터)
                 cur.execute("""
-                    CREATE TABLE IF NOT EXISTS crypto_news_content (
+                    CREATE TABLE IF NOT EXISTS crypto_news_raw (
                         id SERIAL PRIMARY KEY,
                         title TEXT NOT NULL,
                         content TEXT NOT NULL,
@@ -168,7 +168,7 @@ class DualDatabaseService:
             with self.get_local_connection() as conn:
                 with conn.cursor() as cur:
                     # 중복 확인
-                    cur.execute("SELECT id FROM crypto_news_content WHERE url = %s", (article_data['url'],))
+                    cur.execute("SELECT id FROM crypto_news_raw WHERE url = %s", (article_data['url'],))
                     existing = cur.fetchone()
                     if existing:
                         return existing[0]  # 기존 ID 반환
@@ -185,7 +185,7 @@ class DualDatabaseService:
                     
                     # 본문 데이터 삽입
                     cur.execute("""
-                        INSERT INTO crypto_news_content 
+                        INSERT INTO crypto_news_raw 
                         (title, content, url, source, published_date, keywords, sentiment, raw_data)
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                         RETURNING id
@@ -307,7 +307,7 @@ class DualDatabaseService:
                     with conn.cursor(cursor_factory=RealDictCursor) as cur:
                         cur.execute("""
                             SELECT id, content
-                            FROM crypto_news_content
+                            FROM crypto_news_raw
                             WHERE id = ANY(%s)
                         """, (content_ids,))
                         
@@ -356,7 +356,7 @@ class DualDatabaseService:
                     with conn.cursor(cursor_factory=RealDictCursor) as cur:
                         cur.execute("""
                             SELECT id, content
-                            FROM crypto_news_content
+                            FROM crypto_news_raw
                             WHERE id = ANY(%s)
                         """, (content_ids,))
                         
@@ -425,7 +425,7 @@ class DualDatabaseService:
             # 로컬 PostgreSQL 통계
             with self.get_local_connection() as conn:
                 with conn.cursor() as cur:
-                    cur.execute("SELECT COUNT(*) FROM crypto_news_content")
+                    cur.execute("SELECT COUNT(*) FROM crypto_news_raw")
                     stats['content_articles'] = cur.fetchone()[0]
             
             # Docker pgvector 통계
@@ -439,3 +439,19 @@ class DualDatabaseService:
         except Exception as e:
             self.logger.error(f"통계 조회 실패: {e}")
             return {}
+    
+    def batch_insert_articles(self, articles: List[Dict[str, Any]]) -> int:
+        """뉴스 기사 배치 이중 저장"""
+        success_count = 0
+        
+        for article in articles:
+            try:
+                if self.insert_news_article(article):
+                    success_count += 1
+                    
+            except Exception as e:
+                self.logger.error(f"기사 저장 실패 ({article.get('url', 'unknown')}): {e}")
+                continue
+        
+        self.logger.info(f"배치 저장 완료: {success_count}/{len(articles)}개")
+        return success_count

@@ -9,9 +9,10 @@ pandas>=2.0.0
 python-dotenv>=1.0.0
 
 # AI & LangChain 핵심
-openai>=1.12.0
+# openai>=1.12.0  # 주석 처리 (Gemini로 교체)
+google-generativeai>=0.3.0  # Google Gemini API
 langchain>=0.1.0
-langchain-openai>=0.0.6
+langchain-google-genai>=0.0.6  # LangChain Google Gemini 통합
 langchain-community>=0.0.20
 
 # LangChain 추가 컴포넌트
@@ -43,3 +44,14 @@ Pillow>=10.0.0  # 이미지 처리
 pytesseract>=0.3.10  # OCR
 # opencv-python>=4.8.0  # 이미지 전처리 (선택사항, 설치 문제 시 제외)
 # speech-recognition>=3.10.0  # 추가 음성 인식 (OpenAI Whisper로 대체 가능)
+
+# 차트 분석 및 시각화
+plotly>=5.17.0  # 대화형 차트 생성 및 시각화
+matplotlib>=3.8.0  # 차트 생성 및 시각화 (호환성용)
+seaborn>=0.13.0  # 고급 시각화
+ta>=0.10.2  # 기술 분석 지표
+
+# 고급 RAG 시스템
+rank-bm25>=0.2.2  # BM25 검색 엔진
+scikit-learn>=1.3.0  # 텍스트 처리 및 TF-IDF
+nltk>=3.8.1  # 자연어 처리 및 토크나이징

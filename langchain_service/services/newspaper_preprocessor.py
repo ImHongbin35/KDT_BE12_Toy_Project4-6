@@ -316,35 +316,43 @@ class NewspaperPreprocessor:
         return unique_keywords[:15]  # 최대 15개
     
     def _generate_summary(self, article_summary: str, content: str) -> str:
-        """요약 생성 - OpenAI를 사용한 한국어 요약"""
+        """요약 생성 - Google Gemini를 사용한 한국어 요약"""
         try:
-            # OpenAI API를 사용한 요약 생성
-            import openai
+            # Google Gemini API를 사용한 요약 생성
+            import google.generativeai as genai
             import os
             
-            api_key = os.getenv('OPENAI_API_KEY')
+            api_key = os.getenv('GEMINI_API_KEY')
             if api_key:
-                client = openai.OpenAI(api_key=api_key)
+                genai.configure(api_key=api_key)
+                model = genai.GenerativeModel('gemini-pro')
                 
                 # 내용이 너무 길면 앞부분만 사용
                 content_to_summarize = content[:2000] if len(content) > 2000 else content
                 
-                response = client.chat.completions.create(
-                    model="gpt-3.5-turbo",
-                    messages=[
-                        {"role": "system", "content": "당신은 암호화폐 뉴스 전문가입니다. 주어진 뉴스 기사를 한국어로 간결하게 요약해주세요. 요약은 2-3문장으로 작성하고, 핵심 내용만 포함해주세요."},
-                        {"role": "user", "content": f"다음 뉴스 기사를 한국어로 요약해주세요:\n\n{content_to_summarize}"}
-                    ],
-                    max_tokens=150,
-                    temperature=0.3
+                prompt = f"""당신은 암호화폐 뉴스 전문가입니다. 
+주어진 뉴스 기사를 한국어로 간결하게 요약해주세요. 
+요약은 2-3문장으로 작성하고, 핵심 내용만 포함해주세요.
+
+뉴스 기사:
+{content_to_summarize}
+
+한국어 요약:"""
+                
+                response = model.generate_content(
+                    prompt,
+                    generation_config=genai.types.GenerationConfig(
+                        max_output_tokens=150,
+                        temperature=0.3
+                    )
                 )
                 
-                summary = response.choices[0].message.content.strip()
+                summary = response.text.strip()
                 if summary and len(summary) > 20:
                     return summary[:300]  # 최대 300자
                     
         except Exception as e:
-            logger.warning(f"OpenAI 요약 생성 실패: {e}")
+            logger.warning(f"Gemini 요약 생성 실패: {e}")
         
         # Fallback: 기존 로직 사용
         if article_summary and len(article_summary.strip()) > 50:

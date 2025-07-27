@@ -9,10 +9,14 @@ from datetime import datetime
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from dataclasses import asdict
+from .dual_database_service import DualDatabaseService
 
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
+
+# 전역 캐시된 모델
+_cached_embedding_model = None
 
 class PgVectorService:
     def __init__(self, 
@@ -21,7 +25,7 @@ class PgVectorService:
                  database: str = "mydb",
                  user: str = "myuser", 
                  password: str = "mypassword"):
-        """PgVector 서비스 초기화"""
+        """PgVector 서비스 초기화 - 이제 이중 데이터베이스 사용"""
         self.connection_params = {
             'host': host,
             'port': port,
@@ -32,12 +36,15 @@ class PgVectorService:
         
         self.logger = logging.getLogger(__name__)
         
-        # 임베딩 모델 초기화
-        self.embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
+        # 캐시된 임베딩 모델 사용 (속도 향상)
+        global _cached_embedding_model
+        if _cached_embedding_model is None:
+            _cached_embedding_model = SentenceTransformer('all-MiniLM-L6-v2')
+        self.embedding_model = _cached_embedding_model
         self.embedding_dimension = 384  # all-MiniLM-L6-v2의 차원
         
-        # 데이터베이스 연결 및 초기 설정
-        self.init_database()
+        # 이중 데이터베이스 서비스 초기화 (지연 로딩)
+        self.dual_db = None
     
     def get_connection(self):
         """데이터베이스 연결 반환"""
@@ -48,33 +55,64 @@ class PgVectorService:
             self.logger.error(f"Database connection failed: {e}")
             raise
     
+    def _ensure_dual_db(self):
+        """필요할 때만 이중 데이터베이스 초기화"""
+        if self.dual_db is None:
+            self.dual_db = DualDatabaseService()
+    
     def init_database(self):
-        """데이터베이스 초기화 및 테이블 생성"""
+        """데이터베이스 초기화 및 테이블 생성 (지연 로딩)"""
         try:
             with self.get_connection() as conn:
                 with conn.cursor() as cur:
                     # pgvector 확장 활성화
                     cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
                     
-                    # 뉴스 테이블 생성
+                    # 뉴스 원본 데이터 테이블 (본문 포함)
                     cur.execute("""
-                        CREATE TABLE IF NOT EXISTS crypto_news (
+                        CREATE TABLE IF NOT EXISTS crypto_news_raw (
                             id SERIAL PRIMARY KEY,
                             title TEXT NOT NULL,
-                            content TEXT,
-                            summary TEXT,
+                            content TEXT NOT NULL,
                             url TEXT UNIQUE NOT NULL,
                             source TEXT,
                             published_date TIMESTAMP,
                             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                             keywords TEXT[],
                             sentiment VARCHAR(20),
-                            embedding vector(384),
                             raw_data JSONB
                         );
                     """)
                     
-                    # 인덱스 생성
+                    # 뉴스 요약 및 벡터 테이블 (요약만 벡터화)
+                    cur.execute("""
+                        CREATE TABLE IF NOT EXISTS crypto_news (
+                            id SERIAL PRIMARY KEY,
+                            raw_id INTEGER REFERENCES crypto_news_raw(id) ON DELETE CASCADE,
+                            title TEXT NOT NULL,
+                            summary TEXT NOT NULL,
+                            url TEXT NOT NULL,
+                            source TEXT,
+                            published_date TIMESTAMP,
+                            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                            keywords TEXT[],
+                            sentiment VARCHAR(20),
+                            embedding vector(384)
+                        );
+                    """)
+                    
+                    # 원본 데이터 테이블 인덱스
+                    cur.execute("""
+                        CREATE INDEX IF NOT EXISTS idx_crypto_news_raw_url 
+                        ON crypto_news_raw (url);
+                    """)
+                    
+                    cur.execute("""
+                        CREATE INDEX IF NOT EXISTS idx_crypto_news_raw_published_date 
+                        ON crypto_news_raw (published_date DESC);
+                    """)
+                    
+                    # 벡터 검색 테이블 인덱스
                     cur.execute("""
                         CREATE INDEX IF NOT EXISTS idx_crypto_news_embedding 
                         ON crypto_news USING ivfflat (embedding vector_cosine_ops) 
@@ -87,13 +125,8 @@ class PgVectorService:
                     """)
                     
                     cur.execute("""
-                        CREATE INDEX IF NOT EXISTS idx_crypto_news_source 
-                        ON crypto_news (source);
-                    """)
-                    
-                    cur.execute("""
-                        CREATE INDEX IF NOT EXISTS idx_crypto_news_sentiment 
-                        ON crypto_news (sentiment);
+                        CREATE INDEX IF NOT EXISTS idx_crypto_news_raw_id 
+                        ON crypto_news (raw_id);
                     """)
                     
                     conn.commit()
@@ -121,14 +154,14 @@ class PgVectorService:
         try:
             with self.get_connection() as conn:
                 with conn.cursor() as cur:
-                    # 중복 확인
-                    cur.execute("SELECT id FROM crypto_news WHERE url = %s", (article_data['url'],))
+                    # 중복 확인 (원본 테이블 기준)
+                    cur.execute("SELECT id FROM crypto_news_raw WHERE url = %s", (article_data['url'],))
                     if cur.fetchone():
                         self.logger.info(f"Article already exists: {article_data['url']}")
                         return False
                     
-                    # 임베딩 생성 (제목 + 요약 + 내용)
-                    embedding_text = f"{article_data.get('title', '')} {article_data.get('summary', '')} {article_data.get('content', '')}"
+                    # 임베딩 생성 (제목 + 요약만)
+                    embedding_text = f"{article_data.get('title', '')} {article_data.get('summary', '')}"
                     embedding = self.generate_embedding(embedding_text)
                     
                     # 날짜 처리
@@ -141,23 +174,42 @@ class PgVectorService:
                     elif published_date is None:
                         published_date = datetime.now()
                     
-                    # 데이터 삽입
+                    # 1. 원본 데이터 삽입
                     cur.execute("""
-                        INSERT INTO crypto_news 
-                        (title, content, summary, url, source, published_date, 
-                         keywords, sentiment, embedding, raw_data)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        INSERT INTO crypto_news_raw 
+                        (title, content, url, source, published_date, 
+                         keywords, sentiment, raw_data)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                        RETURNING id
                     """, (
                         article_data.get('title', ''),
                         article_data.get('content', ''),
+                        article_data['url'],
+                        article_data.get('source', ''),
+                        published_date,
+                        article_data.get('keywords', []),
+                        article_data.get('sentiment', 'neutral'),
+                        json.dumps(article_data.get('raw_data', {}))
+                    ))
+                    
+                    raw_id = cur.fetchone()[0]
+                    
+                    # 2. 요약 및 벡터 데이터 삽입
+                    cur.execute("""
+                        INSERT INTO crypto_news 
+                        (raw_id, title, summary, url, source, published_date, 
+                         keywords, sentiment, embedding)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """, (
+                        raw_id,
+                        article_data.get('title', ''),
                         article_data.get('summary', ''),
                         article_data['url'],
                         article_data.get('source', ''),
                         published_date,
                         article_data.get('keywords', []),
                         article_data.get('sentiment', 'neutral'),
-                        embedding,
-                        json.dumps(article_data.get('raw_data', {}))
+                        embedding
                     ))
                     
                     conn.commit()
@@ -180,43 +232,53 @@ class PgVectorService:
         return success_count
     
     def search_similar_articles(self, query: str, limit: int = 10, similarity_threshold: float = 0.3) -> List[Dict[str, Any]]:
-        """유사한 기사 검색"""
+        """유사한 기사 검색 (이중 데이터베이스 사용)"""
         try:
-            # 쿼리 임베딩 생성
-            query_embedding = self.generate_embedding(query)
+            # 지연 로딩으로 초기화
+            self._ensure_dual_db()
             
-            with self.get_connection() as conn:
-                with conn.cursor(cursor_factory=RealDictCursor) as cur:
-                    cur.execute("""
-                        SELECT id, title, summary, url, source, published_date, 
-                               keywords, sentiment, created_at,
-                               1 - (embedding <=> %s) as similarity
-                        FROM crypto_news
-                        WHERE 1 - (embedding <=> %s) > %s
-                        ORDER BY embedding <=> %s
-                        LIMIT %s
-                    """, (query_embedding, query_embedding, similarity_threshold, query_embedding, limit))
-                    
-                    results = cur.fetchall()
-                    return [dict(row) for row in results]
+            # 이중 데이터베이스 서비스에 위임
+            return self.dual_db.search_similar_articles(query, limit, similarity_threshold)
                     
         except Exception as e:
             self.logger.error(f"Similar articles search failed: {e}")
             return []
     
-    def get_recent_articles(self, hours: int = 24, limit: int = 50) -> List[Dict[str, Any]]:
+    def search_by_embedding(self, embedding: List[float], limit: int = 10, similarity_threshold: float = 0.3) -> List[Dict[str, Any]]:
+        """임베딩 벡터로 직접 검색 (이중 데이터베이스 사용)"""
+        try:
+            # 이중 데이터베이스 서비스에 위임
+            return self.dual_db.search_by_embedding(embedding, limit, similarity_threshold)
+                    
+        except Exception as e:
+            self.logger.error(f"Embedding search failed: {e}")
+            return []
+    
+    def get_recent_articles(self, hours: int = 24, limit: int = 50, include_content: bool = False) -> List[Dict[str, Any]]:
         """최근 기사 조회"""
         try:
             with self.get_connection() as conn:
                 with conn.cursor(cursor_factory=RealDictCursor) as cur:
-                    cur.execute("""
-                        SELECT id, title, summary, url, source, published_date, 
-                               keywords, sentiment, created_at
-                        FROM crypto_news
-                        WHERE published_date >= NOW() - INTERVAL '%s hours'
-                        ORDER BY published_date DESC
-                        LIMIT %s
-                    """, (hours, limit))
+                    if include_content:
+                        cur.execute("""
+                            SELECT cn.id, cn.title, cn.summary, cn.url, cn.source, cn.published_date, 
+                                   cn.keywords, cn.sentiment, cn.created_at,
+                                   cnr.content
+                            FROM crypto_news cn
+                            JOIN crypto_news_raw cnr ON cn.raw_id = cnr.id
+                            WHERE cn.published_date >= NOW() - INTERVAL '%s hours'
+                            ORDER BY cn.published_date DESC
+                            LIMIT %s
+                        """, (hours, limit))
+                    else:
+                        cur.execute("""
+                            SELECT id, title, summary, url, source, published_date, 
+                                   keywords, sentiment, created_at
+                            FROM crypto_news
+                            WHERE published_date >= NOW() - INTERVAL '%s hours'
+                            ORDER BY published_date DESC
+                            LIMIT %s
+                        """, (hours, limit))
                     
                     results = cur.fetchall()
                     return [dict(row) for row in results]
@@ -267,13 +329,34 @@ class PgVectorService:
             self.logger.error(f"Keyword articles query failed: {e}")
             return []
     
+    def get_article_with_content(self, article_id: int) -> Optional[Dict[str, Any]]:
+        """ID로 본문 포함 기사 조회"""
+        try:
+            with self.get_connection() as conn:
+                with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                    cur.execute("""
+                        SELECT cn.id, cn.title, cn.summary, cn.url, cn.source, cn.published_date, 
+                               cn.keywords, cn.sentiment, cn.created_at,
+                               cnr.content, cnr.raw_data
+                        FROM crypto_news cn
+                        JOIN crypto_news_raw cnr ON cn.raw_id = cnr.id
+                        WHERE cn.id = %s
+                    """, (article_id,))
+                    
+                    result = cur.fetchone()
+                    return dict(result) if result else None
+                    
+        except Exception as e:
+            self.logger.error(f"Article with content query failed: {e}")
+            return None
+    
     def get_statistics(self) -> Dict[str, Any]:
         """뉴스 통계 조회"""
         try:
             with self.get_connection() as conn:
                 with conn.cursor(cursor_factory=RealDictCursor) as cur:
                     # 총 기사 수
-                    cur.execute("SELECT COUNT(*) as total_articles FROM crypto_news")
+                    cur.execute("SELECT COUNT(*) as total_articles FROM crypto_news_raw")
                     total_articles = cur.fetchone()['total_articles']
                     
                     # 오늘 기사 수

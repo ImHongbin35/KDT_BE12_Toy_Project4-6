@@ -98,9 +98,14 @@ run_status.bat               # 파이프라인 상태 확인
 ## 주요 설정
 
 ### 필수 환경 변수
-- `OPENAI_API_KEY` - LangChain 에이전트용 OpenAI API 키
+- `GEMINI_API_KEY` - Google Gemini API 키 (요약 생성 및 AI 에이전트용)
 - `NEWSDATA_API_KEY` - 뉴스 수집용 NewsData.io API
 - `backend/src/main/resources/application.yml`의 데이터베이스 연결 설정
+
+### 환경 변수 설정
+1. `.env.example`을 `.env`로 복사
+2. Google AI Studio에서 Gemini API 키 발급: https://makersuite.google.com/app/apikey
+3. NewsData.io에서 뉴스 API 키 발급: https://newsdata.io/
 
 ### 서비스 포트
 - Spring Boot: 8080 (웹 인터페이스 및 API)

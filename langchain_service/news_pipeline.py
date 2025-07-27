@@ -30,8 +30,9 @@ if sys.platform == "win32":
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from services.news_collector import NewsCollector
-from services.news_preprocessor import NewsPreprocessor
+from services.news_preprocessor import NewsPreprocessor  # 레거시 호환성용
 from services.pgvector_service import PgVectorService
+from services.dual_database_service import DualDatabaseService
 
 class NewsPipeline:
     def __init__(self, 
@@ -67,6 +68,9 @@ class NewsPipeline:
         try:
             self.collector = NewsCollector(redis_host=redis_host, redis_port=redis_port)
             self.preprocessor = NewsPreprocessor(openai_api_key=openai_api_key)
+            # 이중 데이터베이스 서비스 사용 (로컬 + Docker)
+            self.dual_db_service = DualDatabaseService()
+            # 기존 pgvector 서비스도 유지 (호환성용)
             self.pgvector_service = PgVectorService(host=pg_host, port=pg_port)
             
             self.logger.info("뉴스 파이프라인 초기화 완료")
@@ -105,10 +109,46 @@ class NewsPipeline:
                     self.logger.info(f"캐시에서 {len(raw_articles)}개 뉴스 로드")
             
             if not raw_articles:
-                # 새로 수집
-                raw_articles = self.collector.collect_all_news(hours_back=hours_back)
-                if use_cache:
-                    self.collector.save_to_cache(raw_articles)
+                # 새로운 NewsData.io 기반 시스템으로 수집
+                try:
+                    # collect_crypto_news는 이미 전처리된 ProcessedArticle 반환
+                    processed_articles = self.collector.collect_crypto_news(
+                        limit=50, 
+                        hours_back=hours_back
+                    )
+                    
+                    # ProcessedArticle을 레거시 형태로 변환
+                    raw_articles = []
+                    for article in processed_articles:
+                        raw_articles.append({
+                            'title': article.title,
+                            'content': article.content,
+                            'summary': article.summary,
+                            'url': article.url,
+                            'source': article.source,
+                            'published_date': article.published_date,
+                            'keywords': article.keywords,
+                            'sentiment': article.sentiment
+                        })
+                    
+                    self.logger.info(f"새로운 NewsData.io 시스템으로 {len(processed_articles)}개 뉴스 수집 및 전처리 완료")
+                    
+                except Exception as e:
+                    self.logger.error(f"새로운 뉴스 수집 시스템 실패, 레거시 시스템 사용: {e}")
+                    # 레거시 시스템으로 fallback
+                    raw_articles = self.collector.collect_all_news(limit_per_source=25)
+                
+                if use_cache and raw_articles:
+                    # 새로운 캐시 시스템 사용
+                    try:
+                        if hasattr(self.collector, 'save_articles_to_cache'):
+                            # 새로운 캐시 방식 (이미 collect_crypto_news에서 처리됨)
+                            pass
+                        else:
+                            # 레거시 캐시 방식
+                            self.collector.save_to_cache(raw_articles)
+                    except Exception as e:
+                        self.logger.warning(f"캐시 저장 실패: {e}")
             
             results['collected_count'] = len(raw_articles)
             self.logger.info(f"총 {len(raw_articles)}개 뉴스 수집 완료")
@@ -121,44 +161,64 @@ class NewsPipeline:
             self.logger.info("2단계: 뉴스 전처리 시작")
             
             processed_articles = []
-            for i, article_data in enumerate(raw_articles):
-                try:
-                    processed_article = self.preprocessor.preprocess_article(article_data)
-                    
-                    # 처리된 기사를 딕셔너리로 변환
-                    article_dict = {
-                        'title': processed_article.title,
-                        'content': processed_article.content,
-                        'summary': processed_article.summary,
-                        'url': processed_article.url,
-                        'source': processed_article.source,
-                        'published_date': processed_article.published_date.isoformat(),
-                        'keywords': processed_article.keywords or [],
-                        'sentiment': processed_article.sentiment,
-                        'raw_data': article_data.get('raw_data', {})
-                    }
-                    
-                    processed_articles.append(article_dict)
-                    
-                    if (i + 1) % 10 == 0:
-                        self.logger.info(f"전처리 진행률: {i + 1}/{len(raw_articles)}")
-                    
-                except Exception as e:
-                    error_msg = f"기사 전처리 실패 (index {i}): {e}"
-                    self.logger.error(error_msg)
-                    results['errors'].append(error_msg)
-                    continue
+            
+            # 새로운 시스템에서는 이미 전처리가 완료되었는지 확인
+            if raw_articles and isinstance(raw_articles[0], dict) and 'summary' in raw_articles[0]:
+                # 이미 전처리된 데이터
+                processed_articles = raw_articles
+                self.logger.info(f"이미 전처리된 {len(processed_articles)}개 기사 사용")
+            else:
+                # 레거시 전처리 수행
+                for i, article_data in enumerate(raw_articles):
+                    try:
+                        processed_article = self.preprocessor.preprocess_article(article_data)
+                        
+                        # 처리된 기사를 딕셔너리로 변환
+                        article_dict = {
+                            'title': processed_article.title,
+                            'content': processed_article.content,
+                            'summary': processed_article.summary,
+                            'url': processed_article.url,
+                            'source': processed_article.source,
+                            'published_date': processed_article.published_date.isoformat() if hasattr(processed_article.published_date, 'isoformat') else str(processed_article.published_date),
+                            'keywords': processed_article.keywords or [],
+                            'sentiment': processed_article.sentiment,
+                            'raw_data': article_data.get('raw_data', {})
+                        }
+                        
+                        processed_articles.append(article_dict)
+                        
+                        if (i + 1) % 10 == 0:
+                            self.logger.info(f"전처리 진행률: {i + 1}/{len(raw_articles)}")
+                        
+                    except Exception as e:
+                        error_msg = f"기사 전처리 실패 (index {i}): {e}"
+                        self.logger.error(error_msg)
+                        results['errors'].append(error_msg)
+                        continue
             
             results['processed_count'] = len(processed_articles)
             self.logger.info(f"총 {len(processed_articles)}개 뉴스 전처리 완료")
             
-            # 3단계: 데이터베이스 저장
-            self.logger.info("3단계: 데이터베이스 저장 시작")
+            # 3단계: 이중 데이터베이스 저장
+            self.logger.info("3단계: 이중 데이터베이스 저장 시작")
             
-            saved_count = self.pgvector_service.batch_insert_articles(processed_articles)
-            results['saved_count'] = saved_count
-            
-            self.logger.info(f"총 {saved_count}개 뉴스 저장 완료")
+            try:
+                # 이중 저장 (로컬 PostgreSQL + Docker pgvector)
+                saved_count = self.dual_db_service.batch_insert_articles(processed_articles)
+                results['saved_count'] = saved_count
+                self.logger.info(f"이중 저장 완료: {saved_count}개 뉴스")
+                self.logger.info("  - 로컬 PostgreSQL(5432): 본문 데이터 저장")
+                self.logger.info("  - Docker pgvector(5433): 요약 + 벡터 저장")
+                
+            except Exception as dual_error:
+                self.logger.error(f"이중 저장 실패: {dual_error}")
+                self.logger.info("기존 pgvector 저장으로 fallback")
+                
+                # Fallback: 기존 pgvector만 사용
+                saved_count = self.pgvector_service.batch_insert_articles(processed_articles)
+                results['saved_count'] = saved_count
+                self.logger.info(f"Fallback 저장 완료: {saved_count}개 뉴스")
             
             # 완료 처리
             end_time = datetime.now()

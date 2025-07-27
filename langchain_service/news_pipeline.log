@@ -1561,3 +1561,62 @@ HINT:  No operator matches the given name and argument types. You might need to 
 2025-07-27 14:34:32,404 - services.detailed_logger - INFO - 세션 완료: session_axg3ir3c3_1753594406961 (pass)
 2025-07-27 14:34:32,404 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 338자 응답
 2025-07-27 14:34:32,404 - main - INFO - ✅ 채팅 응답 생성 완료: 338자
+2025-07-27 17:11:22,181 - services.news_collector - INFO - Redis connected successfully
+2025-07-27 17:11:22,182 - services.news_collector - ERROR - NewsData.io 수집기 초기화 실패: NewsData.io API 키가 필요합니다. NEWSDATA_API_KEY 환경변수를 설정하거나 api_key 매개변수를 제공하세요.
+2025-07-27 17:11:22,406 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-27 17:11:22,406 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:22,406 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:22,407 - services.news_preprocessor - WARNING - ⚠️ NewsPreprocessor는 deprecated입니다. NewspaperPreprocessor 사용을 권장합니다.
+2025-07-27 17:11:22,407 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-27 17:11:22,407 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:22,407 - services.news_preprocessor - INFO - 내부적으로 새로운 전처리기를 사용합니다
+2025-07-27 17:11:22,407 - services.news_preprocessor - WARNING - OpenAI API key not found. Using basic summarization.
+2025-07-27 17:11:22,408 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-27 17:11:22,408 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-27 17:11:26,051 - services.dual_database_service - INFO - ✅ 로컬 PostgreSQL 초기화 완료 (본문 데이터)
+2025-07-27 17:11:26,085 - services.dual_database_service - INFO - ✅ Docker pgvector 초기화 완료 (벡터 데이터)
+2025-07-27 17:11:26,085 - services.dual_database_service - INFO - ✅ 이중 데이터베이스 초기화 완료
+2025-07-27 17:11:26,088 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-27 17:11:26,088 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-27 17:11:28,722 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-27 17:11:28,727 - services.news_collector - INFO - Redis connected successfully
+2025-07-27 17:11:28,727 - services.news_collector - ERROR - NewsData.io 수집기 초기화 실패: NewsData.io API 키가 필요합니다. NEWSDATA_API_KEY 환경변수를 설정하거나 api_key 매개변수를 제공하세요.
+2025-07-27 17:11:28,727 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-27 17:11:28,727 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:28,727 - services.news_collector - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:28,727 - services.newspaper_preprocessor - INFO - NLTK 데이터 다운로드 완료
+2025-07-27 17:11:28,727 - services.newspaper_preprocessor - INFO - Newspaper3k 전처리기 초기화 완료
+2025-07-27 17:11:28,727 - services.newspaper_preprocessor - INFO - 뉴스 전처리 시작: 10개 기사
+2025-07-27 17:11:48,868 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-2): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-2 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000269802F4050>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-2
+2025-07-27 17:11:48,869 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-1): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-1 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000269FB977C50>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-1
+2025-07-27 17:12:09,398 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-4): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-4 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000269802F47D0>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-4
+2025-07-27 17:12:09,398 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-3): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-3 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000026982C342D0>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-3
+2025-07-27 17:12:29,426 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-6): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-6 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000269802F4550>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-6
+2025-07-27 17:12:29,426 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-5): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-5 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x00000269FB977890>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-5
+2025-07-27 17:12:49,447 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-7): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-7 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000026982C34550>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-7
+2025-07-27 17:12:49,448 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-8): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-8 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000026982C34410>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-8
+2025-07-27 17:13:09,466 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-9): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-9 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000026982C35310>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-9
+2025-07-27 17:13:09,466 - services.newspaper_preprocessor - WARNING - 기사 파싱 실패 (https://test-news.com/bitcoin-analysis-10): Article `download()` failed with HTTPSConnectionPool(host='test-news.com', port=443): Max retries exceeded with url: /bitcoin-analysis-10 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x0000026982C35450>, 'Connection to test-news.com timed out. (connect timeout=10)')) on URL https://test-news.com/bitcoin-analysis-10
+2025-07-27 17:13:09,467 - services.newspaper_preprocessor - INFO - 전처리 진행률: 10/10
+2025-07-27 17:13:09,467 - services.newspaper_preprocessor - INFO - 전처리 완료: 10/10개 성공
+2025-07-27 17:13:09,504 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 2
+2025-07-27 17:13:09,536 - services.dual_database_service - INFO - 벡터 데이터 이미 존재: content_id 2
+2025-07-27 17:13:09,579 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 3
+2025-07-27 17:13:09,615 - services.dual_database_service - INFO - 벡터 데이터 이미 존재: content_id 3
+2025-07-27 17:13:09,668 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 4
+2025-07-27 17:13:09,680 - services.dual_database_service - INFO - 벡터 데이터 이미 존재: content_id 4
+2025-07-27 17:13:09,718 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 5
+2025-07-27 17:13:09,749 - services.dual_database_service - INFO - 벡터 데이터 이미 존재: content_id 5
+2025-07-27 17:13:09,891 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 6
+2025-07-27 17:13:09,986 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 6
+2025-07-27 17:13:10,027 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 7
+2025-07-27 17:13:10,114 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 7
+2025-07-27 17:13:10,159 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 8
+2025-07-27 17:13:10,238 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 8
+2025-07-27 17:13:10,292 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 9
+2025-07-27 17:13:10,384 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 9
+2025-07-27 17:13:10,439 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 10
+2025-07-27 17:13:10,516 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 10
+2025-07-27 17:13:10,574 - services.dual_database_service - INFO - ✅ 본문 데이터 저장 완료: ID 11
+2025-07-27 17:13:10,651 - services.dual_database_service - INFO - ✅ 벡터 데이터 저장 완료: content_id 11
+2025-07-27 17:13:10,651 - services.dual_database_service - INFO - 배치 저장 완료: 10/10개

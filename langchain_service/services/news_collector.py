@@ -1,26 +1,42 @@
-import requests
-import feedparser
+"""
+NewsData.io API + Newspaper3k 기반 뉴스 수집기
+기존 RSS 크롤링을 대체하여 더 안정적이고 고품질의 뉴스 수집 제공
+"""
+
 import logging
 import sys
 import os
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from datetime import datetime, timedelta
 import time
-from bs4 import BeautifulSoup
 import json
 import redis
 from dataclasses import asdict
+
+# NewsData.io 수집기 및 Newspaper3k 전처리기 import
+from .newsdata_collector import NewsDataCollector, NewsArticle
+from .newspaper_preprocessor import NewspaperPreprocessor, ProcessedArticle
 
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
 
 class NewsCollector:
-    def __init__(self, redis_host: str = "localhost", redis_port: int = 6379):
-        """뉴스 수집기 초기화"""
+    def __init__(self, 
+                 redis_host: str = "localhost", 
+                 redis_port: int = 6379,
+                 newsdata_api_key: Optional[str] = None):
+        """
+        뉴스 수집기 초기화 (NewsData.io + Newspaper3k 기반)
+        
+        Args:
+            redis_host: Redis 서버 호스트
+            redis_port: Redis 서버 포트
+            newsdata_api_key: NewsData.io API 키
+        """
         self.logger = logging.getLogger(__name__)
         
-        # Redis 연결
+        # Redis 연결 (캐싱용)
         try:
             self.redis_client = redis.Redis(host=redis_host, port=redis_port, decode_responses=True)
             self.redis_client.ping()
@@ -29,45 +45,33 @@ class NewsCollector:
             self.logger.error(f"Redis connection failed: {e}")
             self.redis_client = None
         
-        # 뉴스 소스 설정
-        self.news_sources = {
-            'coindesk': {
-                'rss_url': 'https://www.coindesk.com/arc/outboundfeeds/rss/',
-                'type': 'rss'
-            },
-            'cointelegraph': {
-                'rss_url': 'https://cointelegraph.com/rss',
-                'type': 'rss'
-            },
-            'bitcoin_magazine': {
-                'rss_url': 'https://bitcoinmagazine.com/.rss/full/',
-                'type': 'rss'
-            },
-            'decrypt': {
-                'rss_url': 'https://decrypt.co/feed',
-                'type': 'rss'
-            }
-        }
+        # NewsData.io 수집기 초기화
+        try:
+            self.newsdata_collector = NewsDataCollector(api_key=newsdata_api_key)
+            self.logger.info("NewsData.io 수집기 초기화 완료")
+        except Exception as e:
+            self.logger.error(f"NewsData.io 수집기 초기화 실패: {e}")
+            self.newsdata_collector = None
         
-        # 한국 뉴스 소스
-        self.korean_sources = {
-            'coinness': {
-                'url': 'https://coinness.com/news',
-                'type': 'web_scraping'
-            },
-            'tokenpost': {
-                'url': 'https://www.tokenpost.kr/news',
-                'type': 'web_scraping'
-            }
-        }
+        # Newspaper3k 전처리기 초기화
+        try:
+            self.preprocessor = NewspaperPreprocessor(max_workers=4)
+            self.logger.info("Newspaper3k 전처리기 초기화 완료")
+        except Exception as e:
+            self.logger.error(f"Newspaper3k 전처리기 초기화 실패: {e}")
+            self.preprocessor = None
         
-        # 요청 헤더
-        self.headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+        # 수집 통계
+        self.collection_stats = {
+            'total_collected': 0,
+            'total_processed': 0,
+            'total_saved': 0,
+            'duplicates_filtered': 0,
+            'errors': []
         }
     
     def is_duplicate(self, article_url: str) -> bool:
-        """중복 기사 확인"""
+        """중복 기사 확인 (Redis 기반)"""
         if not self.redis_client:
             return False
         
@@ -80,264 +84,221 @@ class NewsCollector:
             return
         
         key = f"news:url:{hash(article_url)}"
-        self.redis_client.setex(key, timedelta(hours=expiry_hours), "processed")
+        self.redis_client.setex(key, expiry_hours * 3600, "processed")  # Redis는 초 단위
     
-    def collect_from_rss(self, source_name: str, rss_url: str, limit: int = 50) -> List[Dict[str, Any]]:
-        """RSS 피드에서 뉴스 수집"""
-        articles = []
+    def collect_crypto_news(self, 
+                           limit: int = 50, 
+                           hours_back: int = 24,
+                           languages: List[str] = None) -> List[ProcessedArticle]:
+        """
+        NewsData.io API를 통해 암호화폐 뉴스 수집 및 Newspaper3k로 전처리
+        
+        Args:
+            limit: 수집할 뉴스 개수
+            hours_back: 몇 시간 전까지의 뉴스 수집
+            languages: 언어 목록 (기본값: ['en'])
+            
+        Returns:
+            List[ProcessedArticle]: 전처리된 뉴스 기사 목록
+        """
+        if not self.newsdata_collector:
+            self.logger.error("NewsData.io 수집기가 초기화되지 않았습니다")
+            return []
+        
+        if not self.preprocessor:
+            self.logger.error("Newspaper3k 전처리기가 초기화되지 않았습니다")
+            return []
+        
+        if languages is None:
+            languages = ['en']
+        
+        self.logger.info(f"뉴스 수집 시작: {limit}개, {hours_back}시간 전부터, 언어: {languages}")
+        
+        # 통계 초기화
+        self.collection_stats = {
+            'total_collected': 0,
+            'total_processed': 0,
+            'total_saved': 0,
+            'duplicates_filtered': 0,
+            'errors': []
+        }
         
         try:
-            self.logger.info(f"Collecting from RSS: {source_name}")
-            feed = feedparser.parse(rss_url)
+            # 1단계: NewsData.io로 원본 뉴스 수집
+            raw_articles = self.newsdata_collector.collect_crypto_news(
+                limit=limit,
+                hours_back=hours_back,
+                languages=languages
+            )
             
-            for entry in feed.entries[:limit]:
-                # 중복 체크
-                if self.is_duplicate(entry.link):
-                    continue
-                
-                # 날짜 파싱
-                published_date = datetime.now()
-                if hasattr(entry, 'published_parsed') and entry.published_parsed:
-                    published_date = datetime(*entry.published_parsed[:6])
-                elif hasattr(entry, 'updated_parsed') and entry.updated_parsed:
-                    published_date = datetime(*entry.updated_parsed[:6])
-                
-                # 내용 추출
-                content = ""
-                if hasattr(entry, 'content') and entry.content:
-                    content = entry.content[0].value
-                elif hasattr(entry, 'summary'):
-                    content = entry.summary
-                elif hasattr(entry, 'description'):
-                    content = entry.description
-                
-                article = {
-                    'title': entry.title,
-                    'content': content,
-                    'url': entry.link,
-                    'source': source_name,
-                    'published_date': published_date.isoformat(),
-                    'raw_data': {
-                        'author': getattr(entry, 'author', ''),
-                        'tags': [tag.term for tag in getattr(entry, 'tags', [])]
-                    }
-                }
-                
-                articles.append(article)
-                self.mark_as_processed(entry.link)
+            self.collection_stats['total_collected'] = len(raw_articles)
+            self.logger.info(f"원본 뉴스 수집 완료: {len(raw_articles)}개")
             
-            self.logger.info(f"Collected {len(articles)} articles from {source_name}")
+            if not raw_articles:
+                self.logger.warning("수집된 뉴스가 없습니다")
+                return []
             
-        except Exception as e:
-            self.logger.error(f"Error collecting from {source_name}: {e}")
-        
-        return articles
-    
-    def extract_article_content(self, url: str) -> str:
-        """웹페이지에서 기사 본문 추출"""
-        try:
-            response = requests.get(url, headers=self.headers, timeout=10)
-            response.raise_for_status()
+            # 중복 제거
+            unique_articles = []
+            for article in raw_articles:
+                if hasattr(article, 'url') and not self.is_duplicate(article.url):
+                    unique_articles.append(asdict(article))
+                    self.mark_as_processed(article.url)
+                else:
+                    self.collection_stats['duplicates_filtered'] += 1
             
-            soup = BeautifulSoup(response.content, 'html.parser')
+            self.logger.info(f"중복 제거 후: {len(unique_articles)}개 (중복 {self.collection_stats['duplicates_filtered']}개 제거)")
             
-            # 일반적인 기사 본문 선택자들
-            content_selectors = [
-                'article',
-                '.article-content',
-                '.post-content',
-                '.entry-content',
-                '.content',
-                'main',
-                '[data-module="ArticleBody"]'
-            ]
+            if not unique_articles:
+                self.logger.warning("중복 제거 후 남은 뉴스가 없습니다")
+                return []
             
-            content = ""
-            for selector in content_selectors:
-                element = soup.select_one(selector)
-                if element:
-                    # 불필요한 요소 제거
-                    for unwanted in element.find_all(['script', 'style', 'nav', 'aside', 'footer', 'header']):
-                        unwanted.decompose()
-                    
-                    content = element.get_text(strip=True)
-                    if len(content) > 200:  # 충분한 내용이 있으면 사용
-                        break
+            # 2단계: Newspaper3k로 전처리
+            processed_articles = self.preprocessor.process_articles(unique_articles)
             
-            return content
+            self.collection_stats['total_processed'] = len(processed_articles)
+            self.logger.info(f"전처리 완료: {len(processed_articles)}개")
+            
+            # 3단계: 캐시에 저장
+            if processed_articles:
+                self.save_articles_to_cache(processed_articles)
+                self.collection_stats['total_saved'] = len(processed_articles)
+            
+            # 처리 통계 로깅
+            if processed_articles:
+                stats = self.preprocessor.get_processing_stats(processed_articles)
+                self.logger.info(f"처리 통계: {stats}")
+            
+            return processed_articles
             
         except Exception as e:
-            self.logger.error(f"Error extracting content from {url}: {e}")
-            return ""
+            error_msg = f"뉴스 수집 중 오류 발생: {e}"
+            self.logger.error(error_msg)
+            self.collection_stats['errors'].append(error_msg)
+            return []
     
-    def collect_from_web(self, source_name: str, base_url: str, limit: int = 20) -> List[Dict[str, Any]]:
-        """웹 스크래핑으로 뉴스 수집"""
-        articles = []
-        
-        try:
-            self.logger.info(f"Collecting from web: {source_name}")
-            response = requests.get(base_url, headers=self.headers, timeout=10)
-            response.raise_for_status()
-            
-            soup = BeautifulSoup(response.content, 'html.parser')
-            
-            # 뉴스 링크 추출 (일반적인 패턴)
-            link_selectors = [
-                'a[href*="/news/"]',
-                'a[href*="/article/"]',
-                'a[href*="/post/"]',
-                '.news-item a',
-                '.article-item a'
-            ]
-            
-            links = set()
-            for selector in link_selectors:
-                elements = soup.select(selector)
-                for element in elements:
-                    href = element.get('href')
-                    if href:
-                        if href.startswith('/'):
-                            href = base_url.rstrip('/') + href
-                        links.add(href)
-                        
-                        if len(links) >= limit:
-                            break
-                
-                if len(links) >= limit:
-                    break
-            
-            # 각 링크에서 기사 수집
-            for link in list(links)[:limit]:
-                if self.is_duplicate(link):
-                    continue
-                
-                try:
-                    response = requests.get(link, headers=self.headers, timeout=10)
-                    response.raise_for_status()
-                    
-                    soup = BeautifulSoup(response.content, 'html.parser')
-                    
-                    # 제목 추출
-                    title = ""
-                    title_selectors = ['h1', '.title', '.article-title', 'title']
-                    for selector in title_selectors:
-                        element = soup.select_one(selector)
-                        if element:
-                            title = element.get_text(strip=True)
-                            if title:
-                                break
-                    
-                    # 내용 추출
-                    content = self.extract_article_content(link)
-                    
-                    if title and content:
-                        article = {
-                            'title': title,
-                            'content': content,
-                            'url': link,
-                            'source': source_name,
-                            'published_date': datetime.now().isoformat(),
-                            'raw_data': {}
-                        }
-                        
-                        articles.append(article)
-                        self.mark_as_processed(link)
-                    
-                    # 요청 간격 조절
-                    time.sleep(1)
-                    
-                except Exception as e:
-                    self.logger.error(f"Error processing article {link}: {e}")
-                    continue
-            
-            self.logger.info(f"Collected {len(articles)} articles from {source_name}")
-            
-        except Exception as e:
-            self.logger.error(f"Error collecting from {source_name}: {e}")
-        
-        return articles
-    
-    def collect_all_news(self, hours_back: int = 24) -> List[Dict[str, Any]]:
-        """모든 소스에서 뉴스 수집"""
-        all_articles = []
-        
-        # RSS 소스에서 수집
-        for source_name, config in self.news_sources.items():
-            articles = self.collect_from_rss(source_name, config['rss_url'])
-            all_articles.extend(articles)
-            time.sleep(2)  # API 제한 방지
-        
-        # 웹 스크래핑 소스에서 수집 (주의: 실제 사용시 robots.txt 확인 필요)
-        # for source_name, config in self.korean_sources.items():
-        #     articles = self.collect_from_web(source_name, config['url'])
-        #     all_articles.extend(articles)
-        #     time.sleep(3)  # 더 긴 간격
-        
-        # 최근 뉴스만 필터링
-        cutoff_date = datetime.now() - timedelta(hours=hours_back)
-        filtered_articles = []
-        
-        for article in all_articles:
-            try:
-                article_date = datetime.fromisoformat(article['published_date'].replace('Z', '+00:00'))
-                if article_date >= cutoff_date:
-                    filtered_articles.append(article)
-            except:
-                # 날짜 파싱 실패시 최근 뉴스로 간주
-                filtered_articles.append(article)
-        
-        self.logger.info(f"Total collected articles: {len(filtered_articles)}")
-        return filtered_articles
-    
-    def save_to_cache(self, articles: List[Dict[str, Any]], cache_key: str = "latest_news"):
-        """수집된 뉴스를 캐시에 저장"""
+    def save_articles_to_cache(self, articles: List[ProcessedArticle]) -> None:
+        """전처리된 기사들을 Redis 캐시에 저장"""
         if not self.redis_client:
+            self.logger.warning("Redis 클라이언트가 없어 캐시 저장을 건너뜁니다")
             return
         
         try:
+            cache_key = f"news:processed:{int(time.time())}"
+            articles_data = [asdict(article) for article in articles]
+            
             self.redis_client.setex(
                 cache_key,
-                timedelta(hours=6),  # 6시간 캐시
-                json.dumps(articles, default=str)
+                3600 * 24,  # 24시간 보관
+                json.dumps(articles_data, ensure_ascii=False, default=str)
             )
-            self.logger.info(f"Saved {len(articles)} articles to cache")
+            
+            # 최신 캐시 키 업데이트
+            self.redis_client.set("news:latest_cache_key", cache_key)
+            
+            self.logger.info(f"{len(articles)}개 기사를 캐시에 저장했습니다 (키: {cache_key})")
+            
         except Exception as e:
-            self.logger.error(f"Error saving to cache: {e}")
+            self.logger.error(f"캐시 저장 실패: {e}")
     
-    def load_from_cache(self, cache_key: str = "latest_news") -> List[Dict[str, Any]]:
-        """캐시에서 뉴스 로드"""
+    def get_cached_articles(self) -> List[ProcessedArticle]:
+        """캐시에서 최신 기사들 조회"""
         if not self.redis_client:
             return []
         
         try:
-            cached_data = self.redis_client.get(cache_key)
-            if cached_data:
-                articles = json.loads(cached_data)
-                self.logger.info(f"Loaded {len(articles)} articles from cache")
-                return articles
+            latest_key = self.redis_client.get("news:latest_cache_key")
+            if not latest_key:
+                return []
+            
+            cached_data = self.redis_client.get(latest_key)
+            if not cached_data:
+                return []
+            
+            articles_data = json.loads(cached_data)
+            return [ProcessedArticle(**data) for data in articles_data]
+            
         except Exception as e:
-            self.logger.error(f"Error loading from cache: {e}")
+            self.logger.error(f"캐시 조회 실패: {e}")
+            return []
+    
+    def get_collection_stats(self) -> Dict[str, Any]:
+        """수집 통계 정보 반환"""
+        return self.collection_stats.copy()
+    
+    def test_apis(self) -> Dict[str, bool]:
+        """API 연결 테스트"""
+        results = {
+            'newsdata_io': False,
+            'redis': False
+        }
         
-        return []
+        # NewsData.io 테스트
+        if self.newsdata_collector:
+            results['newsdata_io'] = self.newsdata_collector.test_connection()
+        
+        # Redis 테스트
+        if self.redis_client:
+            try:
+                self.redis_client.ping()
+                results['redis'] = True
+            except Exception as e:
+                self.logger.error(f"Redis 연결 테스트 실패: {e}")
+        
+        return results
+    
+    # 레거시 메서드들 (호환성을 위해 유지하되 deprecated 경고)
+    def collect_all_news(self, limit_per_source: int = 25) -> List[Dict[str, Any]]:
+        """
+        레거시 메서드: collect_crypto_news() 사용을 권장
+        """
+        self.logger.warning("collect_all_news()는 deprecated입니다. collect_crypto_news()를 사용하세요.")
+        
+        try:
+            processed_articles = self.collect_crypto_news(limit=limit_per_source * 4)
+            # ProcessedArticle을 Dict로 변환 (기존 인터페이스 호환성)
+            return [asdict(article) for article in processed_articles]
+        except Exception as e:
+            self.logger.error(f"레거시 뉴스 수집 실패: {e}")
+            return []
 
-# 사용 예시
 if __name__ == "__main__":
-    collector = NewsCollector()
+    # 테스트 코드
+    logging.basicConfig(level=logging.INFO, 
+                       format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
     
-    # 캐시에서 먼저 확인
-    cached_articles = collector.load_from_cache()
+    # 환경변수에서 API 키 가져오기
+    api_key = os.getenv('NEWSDATA_API_KEY')
+    if not api_key:
+        print("❌ NEWSDATA_API_KEY 환경변수를 설정해주세요")
+        sys.exit(1)
     
-    if not cached_articles:
-        # 새로 수집
-        articles = collector.collect_all_news(hours_back=24)
-        collector.save_to_cache(articles)
-    else:
-        articles = cached_articles
-    
-    print(f"총 {len(articles)}개의 뉴스를 수집했습니다.")
-    
-    for article in articles[:3]:  # 처음 3개만 출력
-        print(f"제목: {article['title']}")
-        print(f"출처: {article['source']}")
-        print(f"URL: {article['url']}")
-        print("-" * 50)
+    try:
+        collector = NewsCollector(newsdata_api_key=api_key)
+        
+        # API 연결 테스트
+        test_results = collector.test_apis()
+        print(f"🔍 API 테스트 결과: {test_results}")
+        
+        if test_results.get('newsdata_io', False):
+            # 뉴스 수집 테스트
+            articles = collector.collect_crypto_news(limit=5, hours_back=24)
+            print(f"📰 수집된 뉴스: {len(articles)}개")
+            
+            # 통계 출력
+            stats = collector.get_collection_stats()
+            print(f"📊 수집 통계: {stats}")
+            
+            # 첫 번째 기사 상세 정보 출력
+            if articles:
+                first_article = articles[0]
+                print(f"\n📄 첫 번째 기사:")
+                print(f"제목: {first_article.title}")
+                print(f"소스: {first_article.source}")
+                print(f"키워드: {first_article.keywords[:5]}")  # 처음 5개만
+                print(f"감정: {first_article.sentiment}")
+        else:
+            print("❌ NewsData.io API 연결에 실패했습니다")
+            
+    except Exception as e:
+        print(f"❌ 오류: {e}")
