@@ -1,6 +1,6 @@
 """
 이중 데이터베이스 서비스 
-- 기사 요약: Docker PgVector (5433포트)
+- 기사 요약: Docker PgVector (5435포트)
 - 기사 본문: Localhost PostgreSQL (5432포트)
 """
 
@@ -22,8 +22,8 @@ if sys.platform == "win32":
 class DualDatabaseService:
     def __init__(self, 
                  # PgVector (요약 저장용)
-                 pgvector_host: str = "localhost", 
-                 pgvector_port: int = 5433,
+                 pgvector_host: str = "localhost",
+                 pgvector_port: int = 5435,
                  pgvector_database: str = "mydb",
                  pgvector_user: str = "myuser", 
                  pgvector_password: str = "mypassword",
@@ -31,8 +31,8 @@ class DualDatabaseService:
                  postgres_host: str = "localhost",
                  postgres_port: int = 5432,
                  postgres_database: str = "postgres",
-                 postgres_user: str = "postgres",
-                 postgres_password: str = "admin"):
+                 postgres_user: str = "leewooyong",
+                 postgres_password: str = ""):
         """이중 데이터베이스 서비스 초기화"""
         
         # PgVector 연결 설정 (요약용)
@@ -102,18 +102,8 @@ class DualDatabaseService:
                     # pgvector 확장 활성화
                     cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
                     
-                    # 기존 테이블 구조 확인 (삭제하지 않음)
-                    cur.execute("""
-                        SELECT column_name, data_type 
-                        FROM information_schema.columns 
-                        WHERE table_name = 'crypto_news_summary' 
-                        AND column_name = 'embedding'
-                    """)
-                    embedding_col = cur.fetchone()
-                    
-                    # 임베딩 컬럼이 없거나 차원이 다른 경우만 재생성
-                    if not embedding_col:
-                        cur.execute("DROP TABLE IF EXISTS crypto_news_summary CASCADE;")
+                    # 기존 데이터 모두 삭제 (차원 변경으로 인해)
+                    cur.execute("DROP TABLE IF EXISTS crypto_news_summary CASCADE;")
                     
                     # 뉴스 요약 테이블 (벡터 검색용)
                     cur.execute("""
@@ -132,12 +122,14 @@ class DualDatabaseService:
                         );
                     """)
                     
-                    # 인덱스 생성
+                    # 벡터 유사도 검색을 위한 IVFFlat 인덱스 생성
                     cur.execute("""
                         CREATE INDEX IF NOT EXISTS idx_summary_embedding 
-                        ON crypto_news_summary USING ivfflat (embedding vector_cosine_ops) 
+                        ON crypto_news_summary 
+                        USING ivfflat (embedding vector_cosine_ops) 
                         WITH (lists = 100);
                     """)
+                    self.logger.info("Vector IVFFlat index created successfully")
                     
                     cur.execute("""
                         CREATE INDEX IF NOT EXISTS idx_summary_published_date 
@@ -258,7 +250,9 @@ class DualDatabaseService:
                     with conn.cursor() as cur:
                         # 중복 확인
                         cur.execute("SELECT id FROM crypto_news_content WHERE url = %s", (url,))
-                        if not cur.fetchone():
+                        existing = cur.fetchone()
+                        
+                        if not existing:
                             # 날짜 처리
                             published_date = self._process_date(article_data.get('published_date'))
                             
@@ -280,6 +274,10 @@ class DualDatabaseService:
                             conn.commit()
                             success_content = True
                             self.logger.info(f"Content saved to PostgreSQL: {article_data.get('title', '')[:50]}...")
+                        else:
+                            # 중복된 URL이므로 성공으로 처리
+                            success_content = True
+                            self.logger.info(f"Content already exists in PostgreSQL (skipped): {article_data.get('title', '')[:50]}...")
             except Exception as postgres_error:
                 self.logger.warning(f"PostgreSQL 저장 실패, 백업 사용: {postgres_error}")
                 # 백업: PgVector 컨테이너의 별도 DB 사용
