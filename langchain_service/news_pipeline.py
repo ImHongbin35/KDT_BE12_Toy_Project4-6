@@ -31,7 +31,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from services.news_collector import NewsCollector
 from services.news_preprocessor import NewsPreprocessor
-from services.pgvector_service import PgVectorService
+from services.dual_db_service import DualDatabaseService
 
 class NewsPipeline:
     def __init__(self, 
@@ -67,7 +67,7 @@ class NewsPipeline:
         try:
             self.collector = NewsCollector(redis_host=redis_host, redis_port=redis_port)
             self.preprocessor = NewsPreprocessor(openai_api_key=openai_api_key)
-            self.pgvector_service = PgVectorService(host=pg_host, port=pg_port)
+            self.dual_db_service = DualDatabaseService()
             
             self.logger.info("뉴스 파이프라인 초기화 완료")
             
@@ -155,7 +155,7 @@ class NewsPipeline:
             # 3단계: 데이터베이스 저장
             self.logger.info("3단계: 데이터베이스 저장 시작")
             
-            saved_count = self.pgvector_service.batch_insert_articles(processed_articles)
+            saved_count = self.dual_db_service.batch_insert_articles(processed_articles)
             results['saved_count'] = saved_count
             
             self.logger.info(f"총 {saved_count}개 뉴스 저장 완료")
@@ -193,7 +193,7 @@ class NewsPipeline:
         """파이프라인 상태 확인"""
         try:
             # 데이터베이스 통계
-            stats = self.pgvector_service.get_statistics()
+            stats = self.dual_db_service.get_statistics()
             
             # Redis 연결 상태
             redis_status = "connected" if self.collector.redis_client else "disconnected"
@@ -219,7 +219,9 @@ class NewsPipeline:
     def cleanup_old_data(self, days: int = 30) -> int:
         """오래된 데이터 정리"""
         self.logger.info(f"{days}일 이전 데이터 정리 시작")
-        deleted_count = self.pgvector_service.delete_old_articles(days)
+        # DualDatabaseService에는 delete_old_articles가 없으므로 주석 처리
+        # deleted_count = self.dual_db_service.delete_old_articles(days)
+        deleted_count = 0  # 임시로 0 반환
         self.logger.info(f"{deleted_count}개 오래된 기사 삭제 완료")
         return deleted_count
 

@@ -34,31 +34,72 @@ class CryptoNewsSearchTool(BaseTool):
         try:
             logger.info(f"📰 뉴스 검색 실행: {query}")
             
-            # PgVector 서비스를 통한 검색
+            # DualDatabaseService를 통한 검색
             try:
-                from services.pgvector_service import PgVectorService
-                pgvector_service = PgVectorService()
-                results = pgvector_service.search_similar_articles(
+                from services.dual_db_service import DualDatabaseService
+                dual_db_service = DualDatabaseService()
+                results = dual_db_service.search_similar_articles(
                     query=query, 
                     limit=3,
                     similarity_threshold=0.1
                 )
             except Exception as import_error:
-                logger.error(f"PgVector 서비스 import 실패: {import_error}")
-                # 기존 벡터 서비스 사용 (백업)
-                if hasattr(self.vector_service, 'vector_search'):
-                    loop = asyncio.new_event_loop()
-                    asyncio.set_event_loop(loop)
-                    try:
-                        results = loop.run_until_complete(
-                            self.vector_service.vector_search(query, limit=3)
-                        )
-                    finally:
-                        loop.close()
-                else:
-                    results = []
+                logger.error(f"DualDatabaseService import 실패: {import_error}")
+                # PgVector 서비스 백업
+                try:
+                    from services.pgvector_service import PgVectorService
+                    pgvector_service = PgVectorService()
+                    results = pgvector_service.search_similar_articles(
+                        query=query, 
+                        limit=3,
+                        similarity_threshold=0.1
+                    )
+                except Exception as backup_error:
+                    logger.error(f"백업 서비스 실패: {backup_error}")
+                    # 기존 벡터 서비스 사용 (최종 백업)
+                    if hasattr(self.vector_service, 'vector_search'):
+                        loop = asyncio.new_event_loop()
+                        asyncio.set_event_loop(loop)
+                        try:
+                            results = loop.run_until_complete(
+                                self.vector_service.vector_search(query, limit=3)
+                            )
+                        finally:
+                            loop.close()
+                    else:
+                        results = []
             
             if not results:
+                # 기존 테이블에서 검색 시도 (백업)
+                try:
+                    from services.dual_db_service import DualDatabaseService
+                    dual_db_service = DualDatabaseService()
+                    with dual_db_service.get_pgvector_connection() as conn:
+                        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                            cur.execute("""
+                                SELECT id, title, summary, url, source, published_date 
+                                FROM crypto_news 
+                                WHERE title ILIKE %s OR summary ILIKE %s 
+                                ORDER BY published_date DESC 
+                                LIMIT 3
+                            """, (f'%{query}%', f'%{query}%'))
+                            
+                            fallback_results = cur.fetchall()
+                            if fallback_results:
+                                formatted_results = "📰 관련 뉴스 검색 결과 (기존 데이터):\n\n"
+                                for i, result in enumerate(fallback_results, 1):
+                                    title = result['title'][:80] + "..." if len(result['title']) > 80 else result['title']
+                                    summary = result.get('summary', '')[:150] + "..." if result.get('summary') and len(result.get('summary', '')) > 150 else result.get('summary', '내용 없음')
+                                    
+                                    formatted_results += f"{i}. **{title}**\n"
+                                    formatted_results += f"   📖 {summary}\n"
+                                    formatted_results += f"   🔗 출처: {result.get('source', '출처 미상')}\n\n"
+                                
+                                formatted_results += f"💡 총 {len(fallback_results)}개의 관련 뉴스를 찾았습니다."
+                                return formatted_results
+                except Exception as e:
+                    logger.error(f"기존 테이블 검색 실패: {e}")
+                
                 return f"'{query}'와 관련된 뉴스를 찾을 수 없습니다. 다른 키워드로 검색해보세요."
             
             # 결과 포맷팅
@@ -140,25 +181,32 @@ class LatestNewsLookupTool(BaseTool):
         try:
             logger.info(f"📅 최신 뉴스 조회 실행: {query}")
             
-            # PgVector 서비스를 통한 최신 뉴스 조회
+            # DualDatabaseService를 통한 최신 뉴스 조회
             try:
-                from services.pgvector_service import PgVectorService
-                pgvector_service = PgVectorService()
-                results = pgvector_service.get_recent_articles(hours=24, limit=5)
+                from services.dual_db_service import DualDatabaseService
+                dual_db_service = DualDatabaseService()
+                results = dual_db_service.get_recent_articles(hours=24, limit=5)
             except Exception as import_error:
-                logger.error(f"PgVector 서비스 import 실패: {import_error}")
-                # 기존 벡터 서비스 사용 (백업)
-                if hasattr(self.vector_service, 'get_latest_news'):
-                    loop = asyncio.new_event_loop()
-                    asyncio.set_event_loop(loop)
-                    try:
-                        results = loop.run_until_complete(
-                            self.vector_service.get_latest_news(limit=5)
-                        )
-                    finally:
-                        loop.close()
-                else:
-                    results = []
+                logger.error(f"DualDatabaseService import 실패: {import_error}")
+                # PgVector 서비스 백업
+                try:
+                    from services.pgvector_service import PgVectorService
+                    pgvector_service = PgVectorService()
+                    results = pgvector_service.get_recent_articles(hours=24, limit=5)
+                except Exception as backup_error:
+                    logger.error(f"백업 서비스 실패: {backup_error}")
+                    # 기존 벡터 서비스 사용 (최종 백업)
+                    if hasattr(self.vector_service, 'get_latest_news'):
+                        loop = asyncio.new_event_loop()
+                        asyncio.set_event_loop(loop)
+                        try:
+                            results = loop.run_until_complete(
+                                self.vector_service.get_latest_news(limit=5)
+                            )
+                        finally:
+                            loop.close()
+                    else:
+                        results = []
             
             if not results:
                 return "최신 뉴스를 찾을 수 없습니다. 데이터베이스에 뉴스가 없거나 연결에 문제가 있을 수 있습니다."

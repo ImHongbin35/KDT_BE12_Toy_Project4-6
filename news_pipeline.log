@@ -471,3 +471,183 @@ HINT:  No operator matches the given name and argument types. You might need to 
 2025-07-25 17:36:25,001 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
 2025-07-25 17:36:25,009 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 292자 응답
 2025-07-25 17:36:25,010 - main - INFO - ✅ 채팅 응답 생성 완료: 292자
+2025-07-28 10:08:04,132 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 10:08:04,134 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:08:04,135 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:08:08,252 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-28 10:08:08,253 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 10:08:08,253 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 10:08:08,253 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 10:08:17,735 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:21,372 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:21,399 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격...
+2025-07-28 10:08:21,400 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격...
+2025-07-28 10:08:21,593 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-07-28 10:08:21,593 - openai._base_client - INFO - Retrying request to /chat/completions in 0.393038 seconds
+2025-07-28 10:08:22,748 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:22,753 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-28 10:08:22,754 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-28 10:08:22,779 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-28 10:08:22,781 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-28 10:08:23,151 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-28 10:08:24,710 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:24,715 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 171자 응답
+2025-07-28 10:08:24,716 - main - INFO - ✅ 채팅 응답 생성 완료: 171자
+2025-07-28 10:08:28,419 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:28,437 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스...
+2025-07-28 10:08:28,437 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스...
+2025-07-28 10:08:29,015 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:29,020 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인
+2025-07-28 10:08:29,023 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:08:29,024 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:08:32,051 - services.pgvector_service - INFO - Database initialized successfully
+2025-07-28 10:08:32,291 - services.pgvector_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-28 10:08:33,091 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:08:33,093 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 40자 응답
+2025-07-28 10:08:33,094 - main - INFO - ✅ 채팅 응답 생성 완료: 40자
+2025-07-28 10:21:53,774 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 10:21:53,775 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:21:53,775 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:21:57,342 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 10:21:57,357 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 10:21:57,357 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 10:21:57,358 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 10:21:57,358 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 10:22:11,957 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:22:19,186 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:22:19,209 - main - INFO - 💬 채팅 요청 수신: 최신 비트코인 뉴스 알려줘...
+2025-07-28 10:22:19,210 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 최신 비트코인 뉴스 알려줘...
+2025-07-28 10:22:20,013 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:22:20,017 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-28 10:22:20,019 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:22:20,020 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:22:22,641 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 10:22:22,660 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 10:22:22,781 - services.dual_db_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-28 10:22:23,634 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:22:23,639 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 66자 응답
+2025-07-28 10:22:23,640 - main - INFO - ✅ 채팅 응답 생성 완료: 66자
+2025-07-28 10:33:04,589 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 10:33:04,590 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:33:04,590 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:33:08,125 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 10:33:08,147 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 10:33:08,148 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 10:33:08,149 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 10:33:08,149 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 10:33:24,931 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:33:24,980 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-28 10:33:24,981 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-28 10:33:25,589 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:33:25,593 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-28 10:33:25,597 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cpu
+2025-07-28 10:33:25,597 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2025-07-28 10:33:28,304 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 10:33:28,314 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 10:33:28,426 - services.dual_db_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-28 10:33:29,417 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 10:33:29,419 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 45자 응답
+2025-07-28 10:33:29,420 - main - INFO - ✅ 채팅 응답 생성 완료: 45자
+2025-07-28 10:59:37,365 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 10:59:37,566 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 10:59:37,725 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 10:59:37,726 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 10:59:37,726 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 10:59:37,726 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:00:28,171 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:00:33,554 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:00:33,577 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-28 11:00:33,577 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-28 11:00:34,289 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:00:34,295 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-28 11:00:34,554 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:00:34,598 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:00:34,989 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-28 11:00:35,094 - services.dual_db_service - ERROR - Similar articles search failed: operator does not exist: vector <=> numeric[]
+LINE 4:                                1 - (embedding <=> ARRAY[ -0....
+                                                      ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+
+2025-07-28 11:00:36,419 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:00:36,424 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 55자 응답
+2025-07-28 11:00:36,425 - main - INFO - ✅ 채팅 응답 생성 완료: 55자
+2025-07-28 11:02:04,513 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 11:02:04,725 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:02:04,761 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:02:04,761 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 11:02:04,761 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 11:02:04,762 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:02:20,348 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 11:02:20,577 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:02:20,615 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:02:20,615 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 11:02:20,616 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 11:02:20,616 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:05:01,021 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 11:05:01,267 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:05:01,309 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:05:01,309 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 11:05:01,309 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 11:05:01,309 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:06:12,779 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 11:06:12,990 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:06:13,029 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:06:13,030 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 11:06:13,030 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 11:06:13,030 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:56:06,270 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 11:56:06,523 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:56:06,562 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:56:06,562 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 11:56:06,562 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 11:56:06,563 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 11:56:20,436 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:56:24,434 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:56:24,462 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스...
+2025-07-28 11:56:24,462 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스...
+2025-07-28 11:56:25,237 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:56:25,239 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-28 11:56:25,538 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:56:25,578 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:56:26,321 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-28 11:56:26,693 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 11:56:26,730 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 11:56:26,761 - langchain_service.tools.news_tools - ERROR - 기존 테이블 검색 실패: name 'RealDictCursor' is not defined
+2025-07-28 11:56:27,548 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 11:56:27,558 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 42자 응답
+2025-07-28 11:56:27,558 - main - INFO - ✅ 채팅 응답 생성 완료: 42자
+2025-07-28 12:05:03,538 - services.news_collector - INFO - Redis connected successfully
+2025-07-28 12:05:03,756 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 12:05:03,792 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 12:05:03,793 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-28 12:05:03,793 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-28 12:05:03,793 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-28 12:05:09,222 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 12:05:09,264 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 12:05:10,137 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 12:05:14,098 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 12:05:14,135 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 12:05:15,229 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 12:05:15,267 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스 알려줘...
+2025-07-28 12:05:15,267 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스 알려줘...
+2025-07-28 12:05:16,242 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 12:05:16,249 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인
+2025-07-28 12:05:16,514 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-28 12:05:16,553 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-28 12:05:16,883 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-28 12:05:16,942 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 2개 결과
+2025-07-28 12:05:18,509 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-28 12:05:18,516 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 205자 응답
+2025-07-28 12:05:18,517 - main - INFO - ✅ 채팅 응답 생성 완료: 205자

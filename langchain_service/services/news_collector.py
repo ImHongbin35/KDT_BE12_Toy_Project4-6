@@ -29,8 +29,22 @@ class NewsCollector:
             self.logger.error(f"Redis connection failed: {e}")
             self.redis_client = None
         
+        # NewsData.io API 키
+        self.newsdata_api_key = os.getenv('NEWSDATA_API_KEY', 'pub_6310825edf31fee9b01e55b7de1bb63c8a3bc')
+        
         # 뉴스 소스 설정
         self.news_sources = {
+            'newsdata_io': {
+                'url': 'https://newsdata.io/api/1/news',
+                'type': 'api',
+                'params': {
+                    'apikey': self.newsdata_api_key,
+                    'q': 'bitcoin OR cryptocurrency OR crypto OR ethereum OR blockchain',
+                    'language': 'en',
+                    'category': 'business,technology',
+                    'size': 50
+                }
+            },
             'coindesk': {
                 'rss_url': 'https://www.coindesk.com/arc/outboundfeeds/rss/',
                 'type': 'rss'
@@ -257,15 +271,82 @@ class NewsCollector:
         
         return articles
     
+    def collect_newsdata_api(self, source_config: Dict[str, Any], limit: int = 50) -> List[Dict[str, Any]]:
+        """NewsData.io API에서 뉴스 수집"""
+        articles = []
+        
+        try:
+            self.logger.info("Collecting from NewsData.io API")
+            
+            response = requests.get(
+                source_config['url'],
+                params=source_config['params'],
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                
+                if data.get('status') == 'success':
+                    for item in data.get('results', [])[:limit]:
+                        # 중복 체크
+                        url = item.get('link', '')
+                        if not url or self.is_duplicate(url):
+                            continue
+                        
+                        # 날짜 파싱
+                        published_date = datetime.now()
+                        if item.get('pubDate'):
+                            try:
+                                published_date = datetime.fromisoformat(item['pubDate'].replace('Z', '+00:00'))
+                            except:
+                                pass
+                        
+                        article = {
+                            'title': item.get('title', ''),
+                            'content': item.get('content', '') or item.get('description', ''),
+                            'url': url,
+                            'source': f"newsdata_io_{item.get('source_id', 'unknown')}",
+                            'published_date': published_date.isoformat(),
+                            'raw_data': {
+                                'category': item.get('category', []),
+                                'country': item.get('country', []),
+                                'language': item.get('language', ''),
+                                'image_url': item.get('image_url', ''),
+                                'keywords': item.get('keywords', [])
+                            }
+                        }
+                        
+                        articles.append(article)
+                        self.mark_as_processed(url)
+                    
+                    self.logger.info(f"Collected {len(articles)} articles from NewsData.io")
+                else:
+                    self.logger.error(f"NewsData.io API error: {data.get('message', 'Unknown error')}")
+            else:
+                self.logger.error(f"NewsData.io API request failed: {response.status_code}")
+                
+        except Exception as e:
+            self.logger.error(f"Error collecting from NewsData.io: {e}")
+        
+        return articles
+
     def collect_all_news(self, hours_back: int = 24) -> List[Dict[str, Any]]:
         """모든 소스에서 뉴스 수집"""
         all_articles = []
         
+        # NewsData.io API에서 우선 수집
+        if 'newsdata_io' in self.news_sources:
+            articles = self.collect_newsdata_api(self.news_sources['newsdata_io'])
+            all_articles.extend(articles)
+            time.sleep(2)
+        
         # RSS 소스에서 수집
         for source_name, config in self.news_sources.items():
-            articles = self.collect_from_rss(source_name, config['rss_url'])
-            all_articles.extend(articles)
-            time.sleep(2)  # API 제한 방지
+            if config.get('type') == 'rss':
+                articles = self.collect_from_rss(source_name, config['rss_url'])
+                all_articles.extend(articles)
+                time.sleep(2)  # API 제한 방지
         
         # 웹 스크래핑 소스에서 수집 (주의: 실제 사용시 robots.txt 확인 필요)
         # for source_name, config in self.korean_sources.items():

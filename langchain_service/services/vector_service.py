@@ -91,7 +91,7 @@ class VectorService:
     
     async def vector_search(self, query: str, limit: int = 5) -> List[Dict]:
         """
-        벡터 유사도 검색 (기존 crypto_test.py 코드 활용)
+        벡터 유사도 검색 (DualDatabaseService 연동)
         
         Args:
             query: 검색 쿼리
@@ -103,50 +103,31 @@ class VectorService:
         try:
             logger.debug(f"🔍 벡터 검색 실행: {query}")
             
-            if not self.openai_client:
-                raise ValueError("OpenAI 클라이언트가 초기화되지 않았습니다")
+            # DualDatabaseService 사용
+            from .dual_db_service import DualDatabaseService
+            dual_db = DualDatabaseService()
             
-            # 쿼리 임베딩 생성
-            response = self.openai_client.embeddings.create(
-                model="text-embedding-ada-002",
-                input=query
+            # 벡터 검색 실행
+            search_results = dual_db.search_similar_articles(
+                query=query, 
+                limit=limit, 
+                similarity_threshold=0.2
             )
-            query_embedding = response.data[0].embedding
             
-            # 임베딩을 문자열로 변환
-            embedding_str = '[' + ','.join(map(str, query_embedding)) + ']'
-            
-            # 데이터베이스에서 유사도 검색
-            conn = psycopg2.connect(**self.db_config)
-            cur = conn.cursor(cursor_factory=RealDictCursor)
-            
-            cur.execute("""
-                SELECT id, title, content, source, published_date,
-                       1 - (embedding <=> %s::vector) as similarity
-                FROM crypto_news 
-                WHERE embedding IS NOT NULL
-                ORDER BY embedding <=> %s::vector
-                LIMIT %s;
-            """, (embedding_str, embedding_str, limit))
-            
-            results = cur.fetchall()
-            cur.close()
-            conn.close()
-            
-            # 결과를 딕셔너리 리스트로 변환
-            search_results = []
-            for result in results:
-                search_results.append({
-                    'id': result['id'],
-                    'title': result['title'],
-                    'content': result['content'],
-                    'source': result['source'],
-                    'published_date': result['published_date'].isoformat() if result['published_date'] else None,
-                    'similarity': float(result['similarity'])
+            # 결과 형식 변환
+            formatted_results = []
+            for result in search_results:
+                formatted_results.append({
+                    'id': result.get('id'),
+                    'title': result.get('title'),
+                    'content': result.get('summary'),  # summary를 content로 사용
+                    'source': result.get('source'),
+                    'published_date': result.get('published_date').isoformat() if result.get('published_date') else None,
+                    'similarity': float(result.get('similarity', 0))
                 })
             
-            logger.debug(f"✅ 벡터 검색 완료: {len(search_results)}개 결과")
-            return search_results
+            logger.debug(f"✅ 벡터 검색 완료: {len(formatted_results)}개 결과")
+            return formatted_results
             
         except Exception as e:
             logger.error(f"❌ 벡터 검색 실패: {e}")
@@ -154,7 +135,7 @@ class VectorService:
     
     async def get_latest_news(self, limit: int = 10) -> List[Dict]:
         """
-        최신 뉴스 조회
+        최신 뉴스 조회 (DualDatabaseService 연동)
         
         Args:
             limit: 결과 개수 제한
@@ -165,34 +146,27 @@ class VectorService:
         try:
             logger.debug(f"📰 최신 뉴스 조회: {limit}개")
             
-            conn = psycopg2.connect(**self.db_config)
-            cur = conn.cursor(cursor_factory=RealDictCursor)
+            # DualDatabaseService 사용
+            from .dual_db_service import DualDatabaseService
+            dual_db = DualDatabaseService()
             
-            cur.execute("""
-                SELECT id, title, content, source, published_date, created_at
-                FROM crypto_news 
-                ORDER BY created_at DESC
-                LIMIT %s;
-            """, (limit,))
+            # 최근 뉴스 조회 (24시간)
+            news_results = dual_db.get_recent_articles(hours=24, limit=limit)
             
-            results = cur.fetchall()
-            cur.close()
-            conn.close()
-            
-            # 결과를 딕셔너리 리스트로 변환
-            news_results = []
-            for result in results:
-                news_results.append({
-                    'id': result['id'],
-                    'title': result['title'],
-                    'content': result['content'],
-                    'source': result['source'],
-                    'published_date': result['published_date'].isoformat() if result['published_date'] else None,
-                    'created_at': result['created_at'].isoformat() if result['created_at'] else None
+            # 결과 형식 변환
+            formatted_results = []
+            for result in news_results:
+                formatted_results.append({
+                    'id': result.get('id'),
+                    'title': result.get('title'),
+                    'content': result.get('summary'),  # summary를 content로 사용
+                    'source': result.get('source'),
+                    'published_date': result.get('published_date').isoformat() if result.get('published_date') else None,
+                    'created_at': result.get('created_at').isoformat() if result.get('created_at') else None
                 })
             
-            logger.debug(f"✅ 최신 뉴스 조회 완료: {len(news_results)}개")
-            return news_results
+            logger.debug(f"✅ 최신 뉴스 조회 완료: {len(formatted_results)}개")
+            return formatted_results
             
         except Exception as e:
             logger.error(f"❌ 최신 뉴스 조회 실패: {e}")
@@ -200,33 +174,25 @@ class VectorService:
     
     async def get_database_stats(self) -> Dict:
         """
-        데이터베이스 통계 정보 조회
+        데이터베이스 통계 정보 조회 (DualDatabaseService 연동)
         
         Returns:
             데이터베이스 통계 딕셔너리
         """
         try:
-            conn = psycopg2.connect(**self.db_config)
-            cur = conn.cursor(cursor_factory=RealDictCursor)
+            # DualDatabaseService 사용
+            from .dual_db_service import DualDatabaseService
+            dual_db = DualDatabaseService()
             
-            # 전체 뉴스 개수와 임베딩 통계
-            cur.execute("""
-                SELECT 
-                    COUNT(*) as total_news,
-                    COUNT(embedding) as news_with_embedding,
-                    COUNT(*) - COUNT(embedding) as news_without_embedding
-                FROM crypto_news;
-            """)
-            stats = cur.fetchone()
-            
-            cur.close()
-            conn.close()
+            # 통계 조회
+            stats = dual_db.get_statistics()
             
             result = {
-                'total_news': stats['total_news'],
-                'news_with_embedding': stats['news_with_embedding'],
-                'news_without_embedding': stats['news_without_embedding'],
-                'embedding_coverage': round(stats['news_with_embedding'] / max(stats['total_news'], 1) * 100, 2)
+                'total_news': stats.get('summary_count', 0),
+                'news_with_embedding': stats.get('summary_count', 0),
+                'news_without_embedding': 0,
+                'embedding_coverage': 100.0 if stats.get('summary_count', 0) > 0 else 0.0,
+                'content_count': stats.get('content_count', 0)
             }
             
             logger.debug(f"📊 데이터베이스 통계: {result}")

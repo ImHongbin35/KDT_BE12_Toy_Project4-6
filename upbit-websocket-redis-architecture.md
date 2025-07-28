@@ -1,3 +1,5 @@
+
+
 # 🚀 Upbit WebSocket + Redis 연동 아키텍처 설계
 
 현재 프로젝트 구조를 분석한 결과, **Upbit API + WebSocket + Redis** 연동을 위한 구현 방안을 제안합니다.
