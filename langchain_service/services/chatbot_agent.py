@@ -13,7 +13,7 @@ from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 
 # 로컬 imports
-from langchain_service.tools.news_tools import CryptoNewsSearchTool, LatestNewsLookupTool, DatabaseStatsTool
+from langchain_service.tools.news_tools import CryptoNewsSearchTool, LatestNewsLookupTool, NewsLinkTool, DatabaseStatsTool
 from langchain_service.tools.price_tools import CryptoPriceChecker, MultiCoinPriceChecker, CoinMarketCapTool
 
 logger = logging.getLogger(__name__)
@@ -60,9 +60,9 @@ class CryptoChatbotAgent:
                 raise ValueError("OpenAI API 키가 설정되지 않았습니다")
 
             self.llm = ChatOpenAI(
-                model="gpt-3.5-turbo",
+                model="gpt-4o-mini",  # 가성비 최고의 GPT-4 모델
                 temperature=0.3,  # 정확성을 위해 낮은 온도
-                max_tokens=1000,
+                max_tokens=1500,  # 더 긴 응답 허용
                 openai_api_key=api_key
             )
 
@@ -78,6 +78,7 @@ class CryptoChatbotAgent:
             # 벡터 서비스를 사용하는 도구들
             news_search_tool = CryptoNewsSearchTool(vector_service=self.vector_service)
             latest_news_tool = LatestNewsLookupTool(vector_service=self.vector_service)
+            news_link_tool = NewsLinkTool(vector_service=self.vector_service)
             db_stats_tool = DatabaseStatsTool(vector_service=self.vector_service)
 
             # API 기반 도구들
@@ -88,6 +89,7 @@ class CryptoChatbotAgent:
             self.tools = [
                 news_search_tool,
                 latest_news_tool,
+                news_link_tool,
                 db_stats_tool,
                 price_checker,
                 multi_price_checker,
@@ -121,6 +123,7 @@ class CryptoChatbotAgent:
 사용 가능한 도구:
 - crypto_news_search: 특정 키워드로 뉴스 검색
 - latest_news_lookup: 최신 뉴스 조회
+- news_link_lookup: 뉴스 기사 링크 제공
 - crypto_price_checker: 개별 코인 가격 조회
 - multi_coin_price_checker: 여러 코인 가격 한번에 조회
 - coinmarketcap_info: 시가총액 정보 조회
@@ -131,17 +134,18 @@ class CryptoChatbotAgent:
 - 중요한 정보는 **굵게** 표시하세요
 - 숫자와 날짜는 한국어 형식으로 표시하세요"""
 
-            # Agent 초기화 (시스템 메시지 포함)
+            # Agent 초기화 (더 단순한 타입으로 변경)
             self.agent = initialize_agent(
                 tools=self.tools,
                 llm=self.llm,
-                agent=AgentType.CHAT_CONVERSATIONAL_REACT_DESCRIPTION,
+                agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,  # 더 단순한 타입
                 memory=self.memory,
                 verbose=True,  # 디버깅용 로그
-                max_iterations=3,  # 무한 루프 방지
+                max_iterations=5,  # 반복 횟수 증가
+                max_execution_time=60,  # 최대 실행 시간 60초
                 handle_parsing_errors=True,  # 파싱 오류 처리
                 agent_kwargs={
-                    "system_message": system_message
+                    "prefix": system_message
                 }
             )
 
@@ -193,17 +197,14 @@ class CryptoChatbotAgent:
             return error_response
 
     def _manage_session_memory(self, session_id: str):
-        """세션별 메모리 관리"""
-        if session_id not in self.session_memories:
-            # 새로운 세션에 대한 메모리 생성
-            self.session_memories[session_id] = ConversationBufferMemory(
-                memory_key="chat_history",
-                return_messages=True
-            )
-            logger.debug(f"🆕 새로운 세션 메모리 생성: {session_id}")
-
-        # 현재 세션의 메모리를 에이전트에 설정
-        self.agent.memory = self.session_memories[session_id]
+        """세션별 메모리 관리 (임시로 메모리 비활성화)"""
+        # 메모리 문제 디버깅을 위해 임시로 메모리를 매번 새로 생성
+        fresh_memory = ConversationBufferMemory(
+            memory_key="chat_history",
+            return_messages=True
+        )
+        self.agent.memory = fresh_memory
+        logger.info(f"🔄 세션 {session_id}: 새로운 메모리 생성 (디버깅용)")
 
     async def _process_with_rag(self, message: str) -> str:
         """RAG를 사용한 메시지 처리"""
@@ -278,31 +279,17 @@ class CryptoChatbotAgent:
     def _clean_response(self, response: str) -> str:
         """응답 후처리 및 정리"""
         try:
-            # 기본 정리
+            # 기본 정리만 수행 (디버깅용)
             cleaned = response.strip()
+            
+            # 디버깅: 원본 응답 로깅
+            logger.info(f"🔍 원본 응답 길이: {len(response)}자")
+            logger.info(f"🔍 원본 응답 내용: {response[:200]}...")
 
-            # LangChain 메타데이터 제거
-            patterns_to_remove = [
-                '***',
-                '```json',
-                '```',
-                'Action:',
-                'Action Input:',
-                'Observation:',
-                'Thought:'
-            ]
-
-            for pattern in patterns_to_remove:
-                cleaned = cleaned.replace(pattern, '')
-
-            # 빈 줄 정리
-            lines = cleaned.split('\n')
-            cleaned_lines = [line.strip() for line in lines if line.strip()]
-            cleaned = '\n'.join(cleaned_lines)
-
-            # 최소 길이 보장
+            # 최소한의 정리만 수행
             if len(cleaned) < 10:
                 cleaned = "죄송합니다. 적절한 응답을 생성하지 못했습니다. 다시 시도해주세요."
+                logger.warning(f"⚠️ 응답이 너무 짧음: {len(response)}자")
 
             return cleaned
 

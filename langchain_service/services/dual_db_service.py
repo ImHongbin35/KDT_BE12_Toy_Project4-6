@@ -15,6 +15,10 @@ from datetime import datetime
 import numpy as np
 from openai import OpenAI
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()
+
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
@@ -207,52 +211,12 @@ class DualDatabaseService:
             self.logger.error(f"OpenAI embedding generation failed: {e}")
             return [0.0] * self.embedding_dimension
     
-    def insert_news_article(self, article_data: Dict[str, Any]) -> bool:
-        """뉴스 기사를 두 데이터베이스에 분리 저장"""
+    def insert_content_only(self, article_data: Dict[str, Any]) -> bool:
+        """뉴스 기사 본문을 PostgreSQL에만 저장"""
         url = article_data['url']
-        success_summary = False
-        success_content = False
         
         try:
-            # 1. 요약을 PgVector에 저장
-            with self.get_pgvector_connection() as conn:
-                with conn.cursor() as cur:
-                    # 중복 확인
-                    cur.execute("SELECT id FROM crypto_news_summary WHERE url = %s", (url,))
-                    if not cur.fetchone():
-                        # 임베딩 생성 (제목 + 요약)
-                        embedding_text = f"{article_data.get('title', '')} {article_data.get('summary', '')}"
-                        embedding = self.generate_embedding(embedding_text)
-                        
-                        # 날짜 처리
-                        published_date = self._process_date(article_data.get('published_date'))
-                        
-                        # 요약 데이터 삽입
-                        cur.execute("""
-                            INSERT INTO crypto_news_summary 
-                            (title, summary, url, source, published_date, 
-                             keywords, sentiment, embedding, metadata)
-                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s::vector, %s)
-                        """, (
-                            article_data.get('title', ''),
-                            article_data.get('summary', ''),
-                            url,
-                            article_data.get('source', ''),
-                            published_date,
-                            article_data.get('keywords', []),
-                            article_data.get('sentiment', 'neutral'),
-                            embedding,
-                            json.dumps({
-                                'summary_length': len(article_data.get('summary', '')),
-                                'keyword_count': len(article_data.get('keywords', []))
-                            })
-                        ))
-                        
-                        conn.commit()
-                        success_summary = True
-                        self.logger.info(f"Summary saved to PgVector: {article_data.get('title', '')[:50]}...")
-            
-            # 2. 본문을 PostgreSQL에 저장 (백업으로 PgVector 사용)
+            # PostgreSQL에 본문 저장 (백업으로 PgVector 사용)
             try:
                 with self.get_postgres_connection() as conn:
                     with conn.cursor() as cur:
@@ -278,8 +242,12 @@ class DualDatabaseService:
                             ))
                             
                             conn.commit()
-                            success_content = True
                             self.logger.info(f"Content saved to PostgreSQL: {article_data.get('title', '')[:50]}...")
+                            return True
+                        else:
+                            self.logger.info(f"Content already exists: {article_data.get('title', '')[:50]}...")
+                            return True
+                            
             except Exception as postgres_error:
                 self.logger.warning(f"PostgreSQL 저장 실패, 백업 사용: {postgres_error}")
                 # 백업: PgVector 컨테이너의 별도 DB 사용
@@ -304,17 +272,89 @@ class DualDatabaseService:
                                     json.dumps(article_data.get('raw_data', {}))
                                 ))
                                 backup_conn.commit()
-                                success_content = True
                                 self.logger.info(f"Content saved to backup DB: {article_data.get('title', '')[:50]}...")
+                                return True
                     backup_conn.close()
                 except Exception as backup_error:
                     self.logger.error(f"백업 저장도 실패: {backup_error}")
+                    return False
             
-            return success_summary and success_content
+            return False
                     
         except Exception as e:
-            self.logger.error(f"Failed to insert article: {e}")
+            self.logger.error(f"Failed to insert content: {e}")
             return False
+    
+    def insert_summary_with_embedding(self, url: str, summary_data: Dict[str, Any]) -> bool:
+        """RDB에서 본문을 읽어서 요약과 임베딩을 PgVector에 저장"""
+        try:
+            # 1. RDB에서 기사 본문 조회
+            content_data = self.get_article_content(url)
+            if not content_data:
+                self.logger.error(f"Content not found for URL: {url}")
+                return False
+            
+            # 2. PgVector에 요약 저장
+            with self.get_pgvector_connection() as conn:
+                with conn.cursor() as cur:
+                    # 중복 확인
+                    cur.execute("SELECT id FROM crypto_news_summary WHERE url = %s", (url,))
+                    if not cur.fetchone():
+                        # 임베딩 생성 (제목 + 요약)
+                        embedding_text = f"{content_data.get('title', '')} {summary_data.get('summary', '')}"
+                        embedding = self.generate_embedding(embedding_text)
+                        
+                        # 요약 데이터 삽입
+                        cur.execute("""
+                            INSERT INTO crypto_news_summary 
+                            (title, summary, url, source, published_date, 
+                             keywords, sentiment, embedding, metadata)
+                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s::vector, %s)
+                        """, (
+                            content_data.get('title', ''),
+                            summary_data.get('summary', ''),
+                            url,
+                            content_data.get('source', ''),
+                            content_data.get('published_date'),
+                            summary_data.get('keywords', []),
+                            summary_data.get('sentiment', 'neutral'),
+                            embedding,
+                            json.dumps({
+                                'summary_length': len(summary_data.get('summary', '')),
+                                'keyword_count': len(summary_data.get('keywords', [])),
+                                'content_length': len(content_data.get('content', ''))
+                            })
+                        ))
+                        
+                        conn.commit()
+                        self.logger.info(f"Summary saved to PgVector: {content_data.get('title', '')[:50]}...")
+                        return True
+                    else:
+                        self.logger.info(f"Summary already exists: {content_data.get('title', '')[:50]}...")
+                        return True
+                        
+        except Exception as e:
+            self.logger.error(f"Failed to insert summary for {url}: {e}")
+            return False
+    
+    def insert_news_article(self, article_data: Dict[str, Any]) -> bool:
+        """뉴스 기사를 두 데이터베이스에 분리 저장 (하위 호환성)"""
+        url = article_data['url']
+        
+        # 1단계: 본문만 저장
+        success_content = self.insert_content_only(article_data)
+        
+        # 2단계: 요약 데이터가 있으면 요약도 저장
+        if success_content and 'summary' in article_data:
+            summary_data = {
+                'summary': article_data.get('summary', ''),
+                'keywords': article_data.get('keywords', []),
+                'sentiment': article_data.get('sentiment', 'neutral')
+            }
+            success_summary = self.insert_summary_with_embedding(url, summary_data)
+            return success_summary
+        
+        return success_content
     
     def _process_date(self, published_date):
         """날짜 처리 헬퍼 함수"""

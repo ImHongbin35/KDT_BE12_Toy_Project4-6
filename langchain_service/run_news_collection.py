@@ -8,6 +8,10 @@ import sys
 import logging
 from datetime import datetime
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()
+
 # 현재 디렉토리를 Python 경로에 추가
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 

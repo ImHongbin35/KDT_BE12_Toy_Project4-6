@@ -40,8 +40,8 @@ class CryptoNewsSearchTool(BaseTool):
                 dual_db_service = DualDatabaseService()
                 results = dual_db_service.search_similar_articles(
                     query=query, 
-                    limit=3,
-                    similarity_threshold=0.1
+                    limit=10,
+                    similarity_threshold=0.3
                 )
             except Exception as import_error:
                 logger.error(f"DualDatabaseService import 실패: {import_error}")
@@ -111,6 +111,7 @@ class CryptoNewsSearchTool(BaseTool):
                 title = result.get('title', '제목 없음')
                 summary = result.get('summary') or result.get('content', '')
                 source = result.get('source', '출처 미상')
+                url = result.get('url', '')
                 published_date = result.get('published_date', '')
                 
                 # 제목 정리
@@ -142,7 +143,10 @@ class CryptoNewsSearchTool(BaseTool):
                 if published_date:
                     formatted_results += f"   📅 {published_date}\n"
                 formatted_results += f"   📖 {summary}\n"
-                formatted_results += f"   🔗 출처: {source}\n\n"
+                formatted_results += f"   🔗 출처: {source}\n"
+                if url:
+                    formatted_results += f"   🌐 링크: {url}\n"
+                formatted_results += "\n"
             
             formatted_results += f"💡 총 {len(results)}개의 관련 뉴스를 찾았습니다."
             
@@ -218,6 +222,7 @@ class LatestNewsLookupTool(BaseTool):
                 title = result.get('title', '제목 없음')
                 summary = result.get('summary') or result.get('content', '')
                 source = result.get('source', '출처 미상')
+                url = result.get('url', '')
                 published_date = result.get('published_date', '')
                 
                 # 제목 정리
@@ -244,7 +249,10 @@ class LatestNewsLookupTool(BaseTool):
                 if published_date:
                     formatted_results += f"   📅 {published_date}\n"
                 formatted_results += f"   📖 {summary}\n"
-                formatted_results += f"   🔗 출처: {source}\n\n"
+                formatted_results += f"   🔗 출처: {source}\n"
+                if url:
+                    formatted_results += f"   🌐 링크: {url}\n"
+                formatted_results += "\n"
             
             formatted_results += f"💡 총 {len(results)}개의 최신 뉴스를 찾았습니다."
             
@@ -257,6 +265,89 @@ class LatestNewsLookupTool(BaseTool):
     
     async def _arun(self, query: str = "최신") -> str:
         """비동기 최신 뉴스 조회 실행"""
+        return self._run(query)
+
+
+class NewsLinkTool(BaseTool):
+    """뉴스 기사 링크 조회 도구"""
+    
+    name: str = "news_link_lookup"
+    description: str = """
+    암호화폐 관련 뉴스의 원문 링크를 제공합니다.
+    
+    사용 예시:
+    - "기사 링크 줘"
+    - "뉴스 원문 링크"
+    - "기사 본문 링크"
+    
+    입력: "링크" 또는 "원문" 등의 키워드
+    출력: 최신 뉴스들의 원문 링크 목록
+    """
+    
+    vector_service: Any = Field(description="벡터 서비스 인스턴스")
+    
+    def _run(self, query: str = "링크") -> str:
+        """뉴스 링크 조회 실행"""
+        try:
+            logger.info(f"🔗 뉴스 링크 조회 실행: {query}")
+            
+            # DualDatabaseService를 통한 최신 뉴스 조회 (더 많은 개수)
+            try:
+                from services.dual_db_service import DualDatabaseService
+                dual_db_service = DualDatabaseService()
+                results = dual_db_service.get_recent_articles(hours=48, limit=15)
+            except Exception as import_error:
+                logger.error(f"DualDatabaseService import 실패: {import_error}")
+                results = []
+            
+            if not results:
+                return "최신 뉴스 링크를 찾을 수 없습니다. 데이터베이스에 뉴스가 없거나 연결에 문제가 있을 수 있습니다."
+            
+            # 링크가 있는 기사들만 필터링
+            articles_with_links = [r for r in results if r.get('url')]
+            
+            if not articles_with_links:
+                return "링크 정보가 있는 뉴스를 찾을 수 없습니다."
+            
+            # 결과 포맷팅 (링크 중심)
+            formatted_results = "🔗 최신 암호화폐 뉴스 링크 (최근 48시간):\n\n"
+            
+            for i, result in enumerate(articles_with_links[:10], 1):
+                title = result.get('title', '제목 없음')
+                url = result.get('url', '')
+                source = result.get('source', '출처 미상')
+                published_date = result.get('published_date', '')
+                
+                # 제목 정리 (더 짧게)
+                if len(title) > 60:
+                    title = title[:60] + "..."
+                
+                # 날짜 포맷팅
+                if published_date and isinstance(published_date, str):
+                    try:
+                        if 'T' in published_date:
+                            date_part = published_date.split('T')[0]
+                            published_date = date_part
+                    except:
+                        pass
+                
+                formatted_results += f"{i}. **{title}**\n"
+                if published_date:
+                    formatted_results += f"   📅 {published_date}\n"
+                formatted_results += f"   🔗 출처: {source}\n"
+                formatted_results += f"   🌐 **링크**: {url}\n\n"
+            
+            formatted_results += f"💡 총 {len(articles_with_links[:10])}개의 뉴스 링크를 찾았습니다."
+            
+            logger.info(f"✅ 뉴스 링크 조회 완료: {len(articles_with_links[:10])}개 결과")
+            return formatted_results
+            
+        except Exception as e:
+            logger.error(f"❌ 뉴스 링크 조회 실패: {e}")
+            return f"뉴스 링크 조회 중 오류가 발생했습니다: {str(e)}"
+    
+    async def _arun(self, query: str = "링크") -> str:
+        """비동기 뉴스 링크 조회 실행"""
         return self._run(query)
 
 

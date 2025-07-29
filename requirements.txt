@@ -30,7 +30,6 @@ python-multipart>=0.0.9
 
 # 추가 도구들
 redis>=5.0.0  # 캐싱용
-schedule>=1.2.0  # 스케줄링용
 pydantic>=2.5.0  # 데이터 검증용
 
 # 뉴스 수집 & 전처리용

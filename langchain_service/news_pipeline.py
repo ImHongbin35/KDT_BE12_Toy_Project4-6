@@ -15,6 +15,10 @@ import logging
 from datetime import datetime
 from typing import List, Dict, Any
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()
+
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     import codecs
@@ -117,48 +121,93 @@ class NewsPipeline:
                 self.logger.warning("수집된 뉴스가 없습니다")
                 return results
             
-            # 2단계: 뉴스 전처리
-            self.logger.info("2단계: 뉴스 전처리 시작")
+            # 2단계: 뉴스 기본 전처리 (요약 제외)
+            self.logger.info("2단계: 뉴스 기본 전처리 시작")
             
             processed_articles = []
             for i, article_data in enumerate(raw_articles):
                 try:
-                    processed_article = self.preprocessor.preprocess_article(article_data)
+                    processed_article = self.preprocessor.preprocess_article_basic(article_data)
                     
-                    # 처리된 기사를 딕셔너리로 변환
+                    # 처리된 기사를 딕셔너리로 변환 (요약 없이)
                     article_dict = {
                         'title': processed_article.title,
                         'content': processed_article.content,
-                        'summary': processed_article.summary,
                         'url': processed_article.url,
                         'source': processed_article.source,
                         'published_date': processed_article.published_date.isoformat(),
-                        'keywords': processed_article.keywords or [],
-                        'sentiment': processed_article.sentiment,
                         'raw_data': article_data.get('raw_data', {})
                     }
                     
                     processed_articles.append(article_dict)
                     
                     if (i + 1) % 10 == 0:
-                        self.logger.info(f"전처리 진행률: {i + 1}/{len(raw_articles)}")
+                        self.logger.info(f"기본 전처리 진행률: {i + 1}/{len(raw_articles)}")
                     
                 except Exception as e:
-                    error_msg = f"기사 전처리 실패 (index {i}): {e}"
+                    error_msg = f"기사 기본 전처리 실패 (index {i}): {e}"
                     self.logger.error(error_msg)
                     results['errors'].append(error_msg)
                     continue
             
             results['processed_count'] = len(processed_articles)
-            self.logger.info(f"총 {len(processed_articles)}개 뉴스 전처리 완료")
+            self.logger.info(f"총 {len(processed_articles)}개 뉴스 기본 전처리 완료")
             
-            # 3단계: 데이터베이스 저장
-            self.logger.info("3단계: 데이터베이스 저장 시작")
+            # 3단계: PostgreSQL에 본문 저장
+            self.logger.info("3단계: PostgreSQL에 본문 저장 시작")
             
-            saved_count = self.dual_db_service.batch_insert_articles(processed_articles)
-            results['saved_count'] = saved_count
+            content_saved_count = 0
+            saved_urls = []
             
-            self.logger.info(f"총 {saved_count}개 뉴스 저장 완료")
+            for i, article_dict in enumerate(processed_articles):
+                try:
+                    if self.dual_db_service.insert_content_only(article_dict):
+                        content_saved_count += 1
+                        saved_urls.append(article_dict['url'])
+                    
+                    if (i + 1) % 10 == 0:
+                        self.logger.info(f"본문 저장 진행률: {i + 1}/{len(processed_articles)}")
+                        
+                except Exception as e:
+                    error_msg = f"본문 저장 실패 (URL: {article_dict.get('url', 'unknown')}): {e}"
+                    self.logger.error(error_msg)
+                    results['errors'].append(error_msg)
+                    continue
+            
+            self.logger.info(f"총 {content_saved_count}개 뉴스 본문 저장 완료")
+            
+            # 4단계: 저장된 기사들의 요약 생성 및 PgVector 저장
+            self.logger.info("4단계: 요약 생성 및 PgVector 저장 시작")
+            
+            summary_saved_count = 0
+            for i, url in enumerate(saved_urls):
+                try:
+                    # RDB에서 본문 조회
+                    content_data = self.dual_db_service.get_article_content(url)
+                    if not content_data:
+                        continue
+                    
+                    # 본문에서 요약 생성
+                    summary_data = self.preprocessor.generate_summary_from_content(
+                        content_data.get('content', ''),
+                        content_data.get('title', '')
+                    )
+                    
+                    # PgVector에 요약 저장
+                    if self.dual_db_service.insert_summary_with_embedding(url, summary_data):
+                        summary_saved_count += 1
+                    
+                    if (i + 1) % 10 == 0:
+                        self.logger.info(f"요약 저장 진행률: {i + 1}/{len(saved_urls)}")
+                        
+                except Exception as e:
+                    error_msg = f"요약 생성/저장 실패 (URL: {url}): {e}"
+                    self.logger.error(error_msg)
+                    results['errors'].append(error_msg)
+                    continue
+            
+            results['saved_count'] = summary_saved_count
+            self.logger.info(f"총 {summary_saved_count}개 뉴스 요약 저장 완료")
             
             # 완료 처리
             end_time = datetime.now()
@@ -170,8 +219,9 @@ class NewsPipeline:
             self.logger.info("뉴스 파이프라인 완료")
             self.logger.info(f"실행 시간: {duration:.2f}초")
             self.logger.info(f"수집: {results['collected_count']}개")
-            self.logger.info(f"전처리: {results['processed_count']}개")
-            self.logger.info(f"저장: {results['saved_count']}개")
+            self.logger.info(f"기본 전처리: {results['processed_count']}개")
+            self.logger.info(f"본문 저장: {content_saved_count}개")
+            self.logger.info(f"요약 저장: {results['saved_count']}개")
             if results['errors']:
                 self.logger.info(f"오류: {len(results['errors'])}개")
             self.logger.info("=" * 50)

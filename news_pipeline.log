@@ -651,3 +651,1044 @@ HINT:  No operator matches the given name and argument types. You might need to 
 2025-07-28 12:05:18,509 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
 2025-07-28 12:05:18,516 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 205자 응답
 2025-07-28 12:05:18,517 - main - INFO - ✅ 채팅 응답 생성 완료: 205자
+2025-07-29 14:13:48,331 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:13:48,331 - __main__ - ERROR - 뉴스 파이프라인 초기화 실패: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+2025-07-29 14:15:41,717 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:15:41,717 - __main__ - ERROR - 뉴스 파이프라인 초기화 실패: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+2025-07-29 14:19:04,506 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:19:04,507 - __main__ - ERROR - 뉴스 파이프라인 초기화 실패: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+2025-07-29 14:20:16,602 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:20:16,860 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:20:16,911 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:20:16,911 - __main__ - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:20:16,911 - __main__ - INFO - ==================================================
+2025-07-29 14:20:16,911 - __main__ - INFO - 뉴스 파이프라인 시작
+2025-07-29 14:20:16,912 - __main__ - INFO - ==================================================
+2025-07-29 14:20:16,912 - __main__ - INFO - 1단계: 뉴스 수집 시작
+2025-07-29 14:20:16,913 - services.news_collector - INFO - Collecting from NewsData.io API
+2025-07-29 14:20:17,796 - services.news_collector - ERROR - NewsData.io API request failed: 422
+2025-07-29 14:20:19,799 - services.news_collector - INFO - Collecting from RSS: coindesk
+2025-07-29 14:20:20,036 - services.news_collector - INFO - Collected 25 articles from coindesk
+2025-07-29 14:20:22,036 - services.news_collector - INFO - Collecting from RSS: cointelegraph
+2025-07-29 14:20:23,105 - services.news_collector - INFO - Collected 31 articles from cointelegraph
+2025-07-29 14:20:25,106 - services.news_collector - INFO - Collecting from RSS: bitcoin_magazine
+2025-07-29 14:20:25,341 - services.news_collector - INFO - Collected 0 articles from bitcoin_magazine
+2025-07-29 14:20:27,341 - services.news_collector - INFO - Collecting from RSS: decrypt
+2025-07-29 14:20:27,860 - services.news_collector - INFO - Collected 50 articles from decrypt
+2025-07-29 14:20:29,861 - services.news_collector - INFO - Total collected articles: 56
+2025-07-29 14:20:29,877 - services.news_collector - INFO - Saved 56 articles to cache
+2025-07-29 14:20:29,877 - __main__ - INFO - 총 56개 뉴스 수집 완료
+2025-07-29 14:20:29,877 - __main__ - INFO - 2단계: 뉴스 기본 전처리 시작
+2025-07-29 14:20:29,878 - services.news_preprocessor - INFO - Article not crypto-related: XRP Accumulation Plan Boosts Hyperscale Data Stock...
+2025-07-29 14:20:29,880 - __main__ - INFO - 기본 전처리 진행률: 10/56
+2025-07-29 14:20:29,883 - __main__ - INFO - 기본 전처리 진행률: 20/56
+2025-07-29 14:20:29,884 - __main__ - INFO - 기본 전처리 진행률: 30/56
+2025-07-29 14:20:29,884 - services.news_preprocessor - INFO - Article not crypto-related: SOL bears are gone: Heres what it takes to send So...
+2025-07-29 14:20:29,884 - services.news_preprocessor - INFO - Article not crypto-related: How high can BNB price go? Market analyst predicts...
+2025-07-29 14:20:29,885 - __main__ - INFO - 기본 전처리 진행률: 40/56
+2025-07-29 14:20:29,885 - services.news_preprocessor - INFO - Article not crypto-related: US Taps Swiss Firm for Massive AI Drone Shipment t...
+2025-07-29 14:20:29,885 - services.news_preprocessor - INFO - Article not crypto-related: Chinas Z.ai Scoffs at US Sanctions, Launches Super...
+2025-07-29 14:20:29,886 - services.news_preprocessor - INFO - Article not crypto-related: $17 Million in XRP Allegedly Stolen From Widow of ...
+2025-07-29 14:20:29,886 - __main__ - INFO - 기본 전처리 진행률: 50/56
+2025-07-29 14:20:29,887 - services.news_preprocessor - INFO - Article not crypto-related: Pump.fun Revenue Plummets as Meme Coin Traders Tap...
+2025-07-29 14:20:29,887 - __main__ - INFO - 총 56개 뉴스 기본 전처리 완료
+2025-07-29 14:20:29,887 - __main__ - INFO - 3단계: PostgreSQL에 본문 저장 시작
+2025-07-29 14:20:29,962 - services.dual_db_service - INFO - Content saved to PostgreSQL: Bitcoin Demand Shift: Coinbases 60-Day BTC Premium...
+2025-07-29 14:20:30,152 - services.dual_db_service - INFO - Content saved to PostgreSQL: DOGE Plunges 9% in Steep Sell-Off, But Rebounds fr...
+2025-07-29 14:20:30,219 - services.dual_db_service - INFO - Content saved to PostgreSQL: Billionaire Ray Dalio Backs 15% Allocation to Bitc...
+2025-07-29 14:20:30,364 - services.dual_db_service - INFO - Content saved to PostgreSQL: XRP Accumulation Plan Boosts Hyperscale Data Stock...
+2025-07-29 14:20:30,519 - services.dual_db_service - INFO - Content saved to PostgreSQL: Asia Morning Briefing: Crypto Rally Stalls, ETH Fl...
+2025-07-29 14:20:30,562 - services.dual_db_service - INFO - Content saved to PostgreSQL: Bakkt Sells Loyalty Business and Pivots to Pure-Pl...
+2025-07-29 14:20:30,606 - services.dual_db_service - INFO - Content saved to PostgreSQL: Quintenz, Trumps Pick as Potential U.S. Crypto Wat...
+2025-07-29 14:20:30,756 - services.dual_db_service - INFO - Content saved to PostgreSQL: Trump Eyes Moving U.S. Economy Further Into Crypto...
+2025-07-29 14:20:30,801 - services.dual_db_service - INFO - Content saved to PostgreSQL: SUI Token Drops Nearly 6% After Brief Spike as Str...
+2025-07-29 14:20:30,849 - services.dual_db_service - INFO - Content saved to PostgreSQL: BNB Token Rallies to Record High as CEA Industries...
+2025-07-29 14:20:30,849 - __main__ - INFO - 본문 저장 진행률: 10/56
+2025-07-29 14:20:30,995 - services.dual_db_service - INFO - Content saved to PostgreSQL: Nasdaq-Listed Upexi Secures $500M Equity Line to E...
+2025-07-29 14:20:31,039 - services.dual_db_service - INFO - Content saved to PostgreSQL: SEC Delays Decision on Trump-Linked Truth Social B...
+2025-07-29 14:20:31,083 - services.dual_db_service - INFO - Content saved to PostgreSQL: NEAR Slides 4% After Hitting Resistance, Signaling...
+2025-07-29 14:20:31,126 - services.dual_db_service - INFO - Content saved to PostgreSQL: ATOM Climbs 4% Amid Bullish Momentum and Consolida...
+2025-07-29 14:20:31,185 - services.dual_db_service - INFO - Content saved to PostgreSQL: Ethereum Turns 10  Time to Leave the Trilemma Behi...
+2025-07-29 14:20:31,235 - services.dual_db_service - INFO - Content saved to PostgreSQL: Still Loving My If It Went to Zero NFT...
+2025-07-29 14:20:31,279 - services.dual_db_service - INFO - Content saved to PostgreSQL: BONK Surges 6% as Solana Ecosystem Momentum Sparks...
+2025-07-29 14:20:31,322 - services.dual_db_service - INFO - Content saved to PostgreSQL: PayPal Expands Crypto Payments for U.S. Merchants ...
+2025-07-29 14:20:31,369 - services.dual_db_service - INFO - Content saved to PostgreSQL: Stablecoin-Focused Bitcoin Sidechain Plasma Draws ...
+2025-07-29 14:20:31,527 - services.dual_db_service - INFO - Content saved to PostgreSQL: BitMine tanks 27% despite touting ETHs implied val...
+2025-07-29 14:20:31,527 - __main__ - INFO - 본문 저장 진행률: 20/56
+2025-07-29 14:20:31,570 - services.dual_db_service - INFO - Content saved to PostgreSQL: Nasdaq-listed Mill City Ventures earmarks $441M to...
+2025-07-29 14:20:31,614 - services.dual_db_service - INFO - Content saved to PostgreSQL: Update: CoinDCX denies its in talks to be acquired...
+2025-07-29 14:20:31,658 - services.dual_db_service - INFO - Content saved to PostgreSQL: Canadian vape company jumps 550% in pivot to BNB t...
+2025-07-29 14:20:31,708 - services.dual_db_service - INFO - Content saved to PostgreSQL: Evolving ETH futures data hints a potential rally ...
+2025-07-29 14:20:31,752 - services.dual_db_service - INFO - Content saved to PostgreSQL: Ray Dalio suggests putting 15% in Bitcoin, gold am...
+2025-07-29 14:20:31,798 - services.dual_db_service - INFO - Content saved to PostgreSQL: Crypto on deck? Interactive Brokers explores stabl...
+2025-07-29 14:20:31,950 - services.dual_db_service - INFO - Content saved to PostgreSQL: Heres what happened in crypto today...
+2025-07-29 14:20:31,994 - services.dual_db_service - INFO - Content saved to PostgreSQL: Trumps Truth Social Bitcoin ETF among multiple cry...
+2025-07-29 14:20:32,144 - services.dual_db_service - INFO - Content saved to PostgreSQL: ETH traders predict lower support retest before br...
+2025-07-29 14:20:32,187 - services.dual_db_service - INFO - Content saved to PostgreSQL: Anti-CBDC bill could curb Feds power over digital ...
+2025-07-29 14:20:32,188 - __main__ - INFO - 본문 저장 진행률: 30/56
+2025-07-29 14:20:32,241 - services.dual_db_service - INFO - Content saved to PostgreSQL: PayPal launches crypto checkout tool, adds support...
+2025-07-29 14:20:32,286 - services.dual_db_service - INFO - Content saved to PostgreSQL: SOL bears are gone: Heres what it takes to send So...
+2025-07-29 14:20:32,331 - services.dual_db_service - INFO - Content saved to PostgreSQL: Price predictions 728: SPX, DXY, BTC, ETH, XRP, BN...
+2025-07-29 14:20:32,375 - services.dual_db_service - INFO - Content saved to PostgreSQL: How to use cryptocurrency to buy a home in Dubai (...
+2025-07-29 14:20:32,525 - services.dual_db_service - INFO - Content saved to PostgreSQL: Tron Inc. seeks $1B to grow TRX holdings as stock ...
+2025-07-29 14:20:32,579 - services.dual_db_service - INFO - Content saved to PostgreSQL: Cathie Wood039;s ARK partners with SOL Strategies ...
+2025-07-29 14:20:32,648 - services.dual_db_service - INFO - Content saved to PostgreSQL: How high can BNB price go? Market analyst predicts...
+2025-07-29 14:20:32,720 - services.dual_db_service - INFO - Content saved to PostgreSQL: Ether price headed for $4K showdown: Is this time ...
+2025-07-29 14:20:32,799 - services.dual_db_service - INFO - Content saved to PostgreSQL: Big brands are sleepwalking when it comes to stabl...
+2025-07-29 14:20:32,883 - services.dual_db_service - INFO - Content saved to PostgreSQL: Tron Inc. Files to Sell Up to $1 Billion in Securi...
+2025-07-29 14:20:32,883 - __main__ - INFO - 본문 저장 진행률: 40/56
+2025-07-29 14:20:32,953 - services.dual_db_service - INFO - Content saved to PostgreSQL: US Taps Swiss Firm for Massive AI Drone Shipment t...
+2025-07-29 14:20:33,016 - services.dual_db_service - INFO - Content saved to PostgreSQL: Chinas Z.ai Scoffs at US Sanctions, Launches Super...
+2025-07-29 14:20:33,082 - services.dual_db_service - INFO - Content saved to PostgreSQL: SEC Delays Decision on Trump-Linked Bitcoin, Grays...
+2025-07-29 14:20:33,146 - services.dual_db_service - INFO - Content saved to PostgreSQL: $17 Million in XRP Allegedly Stolen From Widow of ...
+2025-07-29 14:20:33,207 - services.dual_db_service - INFO - Content saved to PostgreSQL: Ethereum Treasuries Face Unique Risks Compared to ...
+2025-07-29 14:20:33,263 - services.dual_db_service - INFO - Content saved to PostgreSQL: Bitcoin Miner MARA Boosts BTC Buying Power With Ne...
+2025-07-29 14:20:33,321 - services.dual_db_service - INFO - Content saved to PostgreSQL: Strategy Now Holds $71 Billion in BitcoinThese Are...
+2025-07-29 14:20:33,376 - services.dual_db_service - INFO - Content saved to PostgreSQL: You Can Now Buy NBA Top Shot NFTs From Vending Mac...
+2025-07-29 14:20:33,430 - services.dual_db_service - INFO - Content saved to PostgreSQL: DOJ Seeks Forfeiture of Bitcoin Tied to Chaos Rans...
+2025-07-29 14:20:33,482 - services.dual_db_service - INFO - Content saved to PostgreSQL: Sui Spotlighted as Nasdaq-Listed Lender Raises $45...
+2025-07-29 14:20:33,482 - __main__ - INFO - 본문 저장 진행률: 50/56
+2025-07-29 14:20:33,534 - services.dual_db_service - INFO - Content saved to PostgreSQL: XRP and Dogecoin Erase Explosive Weekly GainsShoul...
+2025-07-29 14:20:33,593 - services.dual_db_service - INFO - Content saved to PostgreSQL: Steam Game Loaded With Malware That Targets Crypto...
+2025-07-29 14:20:33,641 - services.dual_db_service - INFO - Content saved to PostgreSQL: VAPE Stock Skyrockets 700% on $500 Million BNB Cry...
+2025-07-29 14:20:33,692 - services.dual_db_service - INFO - Content saved to PostgreSQL: Pump.fun Revenue Plummets as Meme Coin Traders Tap...
+2025-07-29 14:20:33,748 - services.dual_db_service - INFO - Content saved to PostgreSQL: ALTCOINS LEAD RALLY, US-EU TRADE DEAL, NFTS  MEMEC...
+2025-07-29 14:20:33,795 - services.dual_db_service - INFO - Content saved to PostgreSQL: Billionaire Ray Dalio Urges Investors to Allocate ...
+2025-07-29 14:20:33,795 - __main__ - INFO - 총 56개 뉴스 본문 저장 완료
+2025-07-29 14:20:33,796 - __main__ - INFO - 4단계: 요약 생성 및 PgVector 저장 시작
+2025-07-29 14:20:33,956 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:35,018 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:35,082 - services.dual_db_service - INFO - Summary saved to PgVector: Bitcoin Demand Shift: Coinbases 60-Day BTC Premium...
+2025-07-29 14:20:35,132 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:35,470 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:35,529 - services.dual_db_service - INFO - Summary saved to PgVector: DOGE Plunges 9% in Steep Sell-Off, But Rebounds fr...
+2025-07-29 14:20:35,572 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:35,900 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:35,955 - services.dual_db_service - INFO - Summary saved to PgVector: Billionaire Ray Dalio Backs 15% Allocation to Bitc...
+2025-07-29 14:20:35,998 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:36,448 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:36,510 - services.dual_db_service - INFO - Summary saved to PgVector: XRP Accumulation Plan Boosts Hyperscale Data Stock...
+2025-07-29 14:20:36,563 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:37,050 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:37,110 - services.dual_db_service - INFO - Summary saved to PgVector: Asia Morning Briefing: Crypto Rally Stalls, ETH Fl...
+2025-07-29 14:20:37,148 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:37,533 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:37,586 - services.dual_db_service - INFO - Summary saved to PgVector: Bakkt Sells Loyalty Business and Pivots to Pure-Pl...
+2025-07-29 14:20:37,638 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:38,110 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:38,171 - services.dual_db_service - INFO - Summary saved to PgVector: Quintenz, Trumps Pick as Potential U.S. Crypto Wat...
+2025-07-29 14:20:38,319 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:38,774 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:38,825 - services.dual_db_service - INFO - Summary saved to PgVector: Trump Eyes Moving U.S. Economy Further Into Crypto...
+2025-07-29 14:20:38,877 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:39,285 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:39,358 - services.dual_db_service - INFO - Summary saved to PgVector: SUI Token Drops Nearly 6% After Brief Spike as Str...
+2025-07-29 14:20:39,439 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:39,896 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:39,960 - services.dual_db_service - INFO - Summary saved to PgVector: BNB Token Rallies to Record High as CEA Industries...
+2025-07-29 14:20:39,960 - __main__ - INFO - 요약 저장 진행률: 10/56
+2025-07-29 14:20:40,005 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:40,509 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:40,571 - services.dual_db_service - INFO - Summary saved to PgVector: Nasdaq-Listed Upexi Secures $500M Equity Line to E...
+2025-07-29 14:20:40,618 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:40,995 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:41,054 - services.dual_db_service - INFO - Summary saved to PgVector: SEC Delays Decision on Trump-Linked Truth Social B...
+2025-07-29 14:20:41,108 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:41,583 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:41,640 - services.dual_db_service - INFO - Summary saved to PgVector: NEAR Slides 4% After Hitting Resistance, Signaling...
+2025-07-29 14:20:41,686 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:42,138 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:42,199 - services.dual_db_service - INFO - Summary saved to PgVector: ATOM Climbs 4% Amid Bullish Momentum and Consolida...
+2025-07-29 14:20:42,255 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:42,644 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:42,712 - services.dual_db_service - INFO - Summary saved to PgVector: Ethereum Turns 10  Time to Leave the Trilemma Behi...
+2025-07-29 14:20:42,769 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:43,136 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:43,200 - services.dual_db_service - INFO - Summary saved to PgVector: Still Loving My If It Went to Zero NFT...
+2025-07-29 14:20:43,249 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:43,668 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:43,734 - services.dual_db_service - INFO - Summary saved to PgVector: BONK Surges 6% as Solana Ecosystem Momentum Sparks...
+2025-07-29 14:20:43,786 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:44,209 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:44,263 - services.dual_db_service - INFO - Summary saved to PgVector: PayPal Expands Crypto Payments for U.S. Merchants ...
+2025-07-29 14:20:44,313 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:44,926 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:44,984 - services.dual_db_service - INFO - Summary saved to PgVector: Stablecoin-Focused Bitcoin Sidechain Plasma Draws ...
+2025-07-29 14:20:45,032 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:45,367 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:45,429 - services.dual_db_service - INFO - Summary saved to PgVector: BitMine tanks 27% despite touting ETHs implied val...
+2025-07-29 14:20:45,430 - __main__ - INFO - 요약 저장 진행률: 20/56
+2025-07-29 14:20:45,475 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:45,880 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:45,941 - services.dual_db_service - INFO - Summary saved to PgVector: Nasdaq-listed Mill City Ventures earmarks $441M to...
+2025-07-29 14:20:46,101 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:46,597 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:46,659 - services.dual_db_service - INFO - Summary saved to PgVector: Update: CoinDCX denies its in talks to be acquired...
+2025-07-29 14:20:46,705 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:47,187 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:47,245 - services.dual_db_service - INFO - Summary saved to PgVector: Canadian vape company jumps 550% in pivot to BNB t...
+2025-07-29 14:20:47,291 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:47,784 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:47,840 - services.dual_db_service - INFO - Summary saved to PgVector: Evolving ETH futures data hints a potential rally ...
+2025-07-29 14:20:47,885 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:48,355 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:48,415 - services.dual_db_service - INFO - Summary saved to PgVector: Ray Dalio suggests putting 15% in Bitcoin, gold am...
+2025-07-29 14:20:48,458 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:48,837 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:48,898 - services.dual_db_service - INFO - Summary saved to PgVector: Crypto on deck? Interactive Brokers explores stabl...
+2025-07-29 14:20:48,951 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:49,675 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:49,737 - services.dual_db_service - INFO - Summary saved to PgVector: Heres what happened in crypto today...
+2025-07-29 14:20:49,774 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:50,152 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:50,219 - services.dual_db_service - INFO - Summary saved to PgVector: Trumps Truth Social Bitcoin ETF among multiple cry...
+2025-07-29 14:20:50,262 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:50,598 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:50,659 - services.dual_db_service - INFO - Summary saved to PgVector: ETH traders predict lower support retest before br...
+2025-07-29 14:20:50,808 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:51,312 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:51,369 - services.dual_db_service - INFO - Summary saved to PgVector: Anti-CBDC bill could curb Feds power over digital ...
+2025-07-29 14:20:51,369 - __main__ - INFO - 요약 저장 진행률: 30/56
+2025-07-29 14:20:51,416 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:51,775 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:51,839 - services.dual_db_service - INFO - Summary saved to PgVector: PayPal launches crypto checkout tool, adds support...
+2025-07-29 14:20:51,886 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:52,259 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:52,320 - services.dual_db_service - INFO - Summary saved to PgVector: SOL bears are gone: Heres what it takes to send So...
+2025-07-29 14:20:52,366 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:52,721 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:52,807 - services.dual_db_service - INFO - Summary saved to PgVector: Price predictions 728: SPX, DXY, BTC, ETH, XRP, BN...
+2025-07-29 14:20:52,896 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:53,282 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:53,340 - services.dual_db_service - INFO - Summary saved to PgVector: How to use cryptocurrency to buy a home in Dubai (...
+2025-07-29 14:20:53,407 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:53,876 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:53,939 - services.dual_db_service - INFO - Summary saved to PgVector: Tron Inc. seeks $1B to grow TRX holdings as stock ...
+2025-07-29 14:20:53,988 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:54,513 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:54,569 - services.dual_db_service - INFO - Summary saved to PgVector: Cathie Wood039;s ARK partners with SOL Strategies ...
+2025-07-29 14:20:54,610 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:55,010 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:55,062 - services.dual_db_service - INFO - Summary saved to PgVector: How high can BNB price go? Market analyst predicts...
+2025-07-29 14:20:55,113 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:55,583 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:55,633 - services.dual_db_service - INFO - Summary saved to PgVector: Ether price headed for $4K showdown: Is this time ...
+2025-07-29 14:20:55,672 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:55,954 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:56,018 - services.dual_db_service - INFO - Summary saved to PgVector: Big brands are sleepwalking when it comes to stabl...
+2025-07-29 14:20:56,065 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:56,446 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:56,505 - services.dual_db_service - INFO - Summary saved to PgVector: Tron Inc. Files to Sell Up to $1 Billion in Securi...
+2025-07-29 14:20:56,506 - __main__ - INFO - 요약 저장 진행률: 40/56
+2025-07-29 14:20:56,552 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:56,837 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:56,899 - services.dual_db_service - INFO - Summary saved to PgVector: US Taps Swiss Firm for Massive AI Drone Shipment t...
+2025-07-29 14:20:56,941 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:57,278 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:57,338 - services.dual_db_service - INFO - Summary saved to PgVector: Chinas Z.ai Scoffs at US Sanctions, Launches Super...
+2025-07-29 14:20:57,377 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:57,759 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:57,812 - services.dual_db_service - INFO - Summary saved to PgVector: SEC Delays Decision on Trump-Linked Bitcoin, Grays...
+2025-07-29 14:20:57,859 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:58,247 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:58,309 - services.dual_db_service - INFO - Summary saved to PgVector: $17 Million in XRP Allegedly Stolen From Widow of ...
+2025-07-29 14:20:58,348 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:58,666 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:58,729 - services.dual_db_service - INFO - Summary saved to PgVector: Ethereum Treasuries Face Unique Risks Compared to ...
+2025-07-29 14:20:58,779 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:59,145 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:59,203 - services.dual_db_service - INFO - Summary saved to PgVector: Bitcoin Miner MARA Boosts BTC Buying Power With Ne...
+2025-07-29 14:20:59,256 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:20:59,562 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:20:59,617 - services.dual_db_service - INFO - Summary saved to PgVector: Strategy Now Holds $71 Billion in BitcoinThese Are...
+2025-07-29 14:20:59,762 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:00,112 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:00,163 - services.dual_db_service - INFO - Summary saved to PgVector: You Can Now Buy NBA Top Shot NFTs From Vending Mac...
+2025-07-29 14:21:00,215 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:00,566 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:00,623 - services.dual_db_service - INFO - Summary saved to PgVector: DOJ Seeks Forfeiture of Bitcoin Tied to Chaos Rans...
+2025-07-29 14:21:00,678 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:01,171 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:01,254 - services.dual_db_service - INFO - Summary saved to PgVector: Sui Spotlighted as Nasdaq-Listed Lender Raises $45...
+2025-07-29 14:21:01,255 - __main__ - INFO - 요약 저장 진행률: 50/56
+2025-07-29 14:21:01,325 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:01,847 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:01,903 - services.dual_db_service - INFO - Summary saved to PgVector: XRP and Dogecoin Erase Explosive Weekly GainsShoul...
+2025-07-29 14:21:01,953 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:02,562 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:02,619 - services.dual_db_service - INFO - Summary saved to PgVector: Steam Game Loaded With Malware That Targets Crypto...
+2025-07-29 14:21:02,670 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:02,987 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:03,052 - services.dual_db_service - INFO - Summary saved to PgVector: VAPE Stock Skyrockets 700% on $500 Million BNB Cry...
+2025-07-29 14:21:03,101 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:03,424 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:03,484 - services.dual_db_service - INFO - Summary saved to PgVector: Pump.fun Revenue Plummets as Meme Coin Traders Tap...
+2025-07-29 14:21:03,530 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:03,927 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:03,988 - services.dual_db_service - INFO - Summary saved to PgVector: ALTCOINS LEAD RALLY, US-EU TRADE DEAL, NFTS  MEMEC...
+2025-07-29 14:21:04,036 - services.news_preprocessor - ERROR - OpenAI summarization failed: 
+
+You tried to access openai.ChatCompletion, but this is no longer supported in openai>=1.0.0 - see the README at https://github.com/openai/openai-python for the API.
+
+You can run `openai migrate` to automatically upgrade your codebase to use the 1.0.0 interface. 
+
+Alternatively, you can pin your installation to the old version, e.g. `pip install openai==0.28`
+
+A detailed migration guide is available here: https://github.com/openai/openai-python/discussions/742
+
+2025-07-29 14:21:04,519 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:21:04,580 - services.dual_db_service - INFO - Summary saved to PgVector: Billionaire Ray Dalio Urges Investors to Allocate ...
+2025-07-29 14:21:04,581 - __main__ - INFO - 총 56개 뉴스 요약 저장 완료
+2025-07-29 14:21:04,581 - __main__ - INFO - ==================================================
+2025-07-29 14:21:04,582 - __main__ - INFO - 뉴스 파이프라인 완료
+2025-07-29 14:21:04,582 - __main__ - INFO - 실행 시간: 47.67초
+2025-07-29 14:21:04,582 - __main__ - INFO - 수집: 56개
+2025-07-29 14:21:04,582 - __main__ - INFO - 기본 전처리: 56개
+2025-07-29 14:21:04,582 - __main__ - INFO - 본문 저장: 56개
+2025-07-29 14:21:04,583 - __main__ - INFO - 요약 저장: 56개
+2025-07-29 14:21:04,583 - __main__ - INFO - ==================================================
+2025-07-29 14:30:13,205 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:30:13,428 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:13,465 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:13,465 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:30:13,466 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 14:30:13,466 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 14:30:34,661 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:34,710 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:35,508 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:40,831 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:40,868 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:41,854 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:41,883 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-29 14:30:41,883 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-29 14:30:42,793 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:42,795 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-29 14:30:43,050 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:43,093 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:43,721 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:30:43,751 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 3개 결과
+2025-07-29 14:30:45,767 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:45,777 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 372자 응답
+2025-07-29 14:30:45,777 - main - INFO - ✅ 채팅 응답 생성 완료: 372자
+2025-07-29 14:30:54,245 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:54,288 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:54,925 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:54,932 - main - INFO - 💬 채팅 요청 수신: 기사 본문 링크 줘...
+2025-07-29 14:30:54,932 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 기사 본문 링크 줘...
+2025-07-29 14:30:55,596 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:55,600 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 기사 본문
+2025-07-29 14:30:55,863 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:30:55,901 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:30:56,454 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:30:56,476 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 3개 결과
+2025-07-29 14:30:58,223 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:30:58,232 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 411자 응답
+2025-07-29 14:30:58,233 - main - INFO - ✅ 채팅 응답 생성 완료: 411자
+2025-07-29 14:41:04,383 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:41:04,586 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:04,625 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:04,626 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:41:04,626 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 14:41:04,626 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 14:41:10,888 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:10,951 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:11,679 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:20,358 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:20,398 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:21,142 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:21,164 - main - INFO - 💬 채팅 요청 수신: 비트코인 관련 최신 뉴스 알려줘...
+2025-07-29 14:41:21,165 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 관련 최신 뉴스 알려줘...
+2025-07-29 14:41:21,926 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:21,931 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-29 14:41:22,164 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:22,202 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:22,470 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:41:22,512 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 10개 결과
+2025-07-29 14:41:23,403 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:23,408 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 33자 응답
+2025-07-29 14:41:23,408 - main - INFO - ✅ 채팅 응답 생성 완료: 33자
+2025-07-29 14:41:30,541 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:30,581 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:31,645 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:31,652 - main - INFO - 💬 채팅 요청 수신: 비트코인 뉴스...
+2025-07-29 14:41:31,653 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 뉴스...
+2025-07-29 14:41:32,268 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:32,281 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인
+2025-07-29 14:41:32,496 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:32,535 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:32,880 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:41:32,934 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 10개 결과
+2025-07-29 14:41:34,115 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:34,120 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 33자 응답
+2025-07-29 14:41:34,121 - main - INFO - ✅ 채팅 응답 생성 완료: 33자
+2025-07-29 14:41:39,112 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:39,152 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:39,856 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:39,871 - main - INFO - 💬 채팅 요청 수신: 뉴스 링크줘...
+2025-07-29 14:41:39,872 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 뉴스 링크줘...
+2025-07-29 14:41:40,849 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:40,854 - langchain_service.tools.news_tools - INFO - 🔗 뉴스 링크 조회 실행: 링크
+2025-07-29 14:41:41,115 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:41:41,154 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:41:41,178 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 링크 조회 완료: 10개 결과
+2025-07-29 14:41:42,825 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:41:42,830 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 142자 응답
+2025-07-29 14:41:42,831 - main - INFO - ✅ 채팅 응답 생성 완료: 142자
+2025-07-29 14:44:09,248 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:44:09,469 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:09,503 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:09,504 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:44:09,504 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 14:44:09,504 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 14:44:13,077 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:13,112 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:13,894 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:19,171 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:19,215 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:20,925 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:20,954 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-29 14:44:20,954 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-29 14:44:21,643 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:21,649 - langchain_service.tools.news_tools - INFO - 📰 뉴스 검색 실행: 비트코인 최신 뉴스
+2025-07-29 14:44:21,944 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:21,984 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:22,414 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-07-29 14:44:22,474 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 검색 완료: 10개 결과
+2025-07-29 14:44:25,112 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:25,128 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 300자
+2025-07-29 14:44:25,128 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 비트코인에 관한 다양한 뉴스가 있습니다. 최근에는 암호화폐 랠리가 지연되고, 이더리움의 흐름이 이후의 방향을 결정할 수 있습니다. 또한, 알트코인들이 랠리를 이끌고 있으며, 미국과 EU의 무역 협정으로 크립토 시장이 활기를 띠고 있습니다. 또한, 코인베이스의 60일간의 BTC 프리미엄이 위험에 처해있고, 비트코인 마이너 회사 MARA가 거의 10억 달러를 ...
+2025-07-29 14:44:25,129 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 300자 응답
+2025-07-29 14:44:25,129 - main - INFO - ✅ 채팅 응답 생성 완료: 300자
+2025-07-29 14:44:40,678 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:40,715 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:41,483 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:41,501 - main - INFO - 💬 채팅 요청 수신: 비트코인 관련 최신 뉴스 알려줘...
+2025-07-29 14:44:41,501 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 관련 최신 뉴스 알려줘...
+2025-07-29 14:44:42,118 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:42,121 - langchain_service.tools.news_tools - INFO - 📅 최신 뉴스 조회 실행: 최신 뉴스
+2025-07-29 14:44:42,352 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:42,390 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:42,404 - langchain_service.tools.news_tools - INFO - ✅ 최신 뉴스 조회 완료: 5개 결과
+2025-07-29 14:44:44,275 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:44,283 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 272자
+2025-07-29 14:44:44,284 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 비트코인에 관한 최신 뉴스 중 일부는 'BitMine stocks fall despite touting ETH's implied value at $60K', 'Coinbase의 60일간의 BTC 프리미엄이 위험에 처해있음', 'Nasdaq 상장사 Mill City Ventures가 Sui 트레저리에 4억 4100만 달러 투자', 'Tron Inc.이 TRX...
+2025-07-29 14:44:44,284 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 272자 응답
+2025-07-29 14:44:44,284 - main - INFO - ✅ 채팅 응답 생성 완료: 272자
+2025-07-29 14:44:52,982 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:53,134 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:54,083 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:54,092 - main - INFO - 💬 채팅 요청 수신: 그 기사 링크 줘...
+2025-07-29 14:44:54,092 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 그 기사 링크 줘...
+2025-07-29 14:44:54,673 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:54,676 - langchain_service.tools.news_tools - INFO - 🔗 뉴스 링크 조회 실행: 링크
+2025-07-29 14:44:54,935 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:44:54,975 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:44:54,992 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 링크 조회 완료: 10개 결과
+2025-07-29 14:44:56,807 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:44:56,811 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 272자
+2025-07-29 14:44:56,811 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 비트코인에 관한 최신 뉴스 중 일부는 'BitMine stocks fall despite touting ETH's implied value at $60K', 'Coinbase의 60일간의 BTC 프리미엄이 위험에 처해있음', 'Nasdaq 상장사 Mill City Ventures가 Sui 트레저리에 4억 4100만 달러 투자', 'Tron Inc.이 TRX...
+2025-07-29 14:44:56,812 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 272자 응답
+2025-07-29 14:44:56,812 - main - INFO - ✅ 채팅 응답 생성 완료: 272자
+2025-07-29 14:45:13,328 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:45:13,369 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:45:14,195 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:45:14,214 - main - INFO - 💬 채팅 요청 수신: 링크는 왜 안알려줘? 답변이 너무 이상한데?...
+2025-07-29 14:45:14,214 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 링크는 왜 안알려줘? 답변이 너무 이상한데?...
+2025-07-29 14:45:15,024 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:45:15,028 - langchain_service.tools.news_tools - INFO - 🔗 뉴스 링크 조회 실행: 링크
+2025-07-29 14:45:15,309 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:45:15,345 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:45:15,362 - langchain_service.tools.news_tools - INFO - ✅ 뉴스 링크 조회 완료: 10개 결과
+2025-07-29 14:45:16,441 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:45:16,444 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 24자
+2025-07-29 14:45:16,444 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 링크는 왜 안알려줘? 답변이 너무 이상한데?...
+2025-07-29 14:45:16,444 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 24자 응답
+2025-07-29 14:45:16,444 - main - INFO - ✅ 채팅 응답 생성 완료: 24자
+2025-07-29 14:45:21,557 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:45:21,598 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:45:22,685 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:45:22,694 - main - INFO - 💬 채팅 요청 수신: 왜 따라해?...
+2025-07-29 14:45:22,695 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 왜 따라해?...
+2025-07-29 14:45:24,004 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 14:45:24,009 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 86자
+2025-07-29 14:45:24,010 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 저는 사용자의 질문에 최신 정보와 전문적인 답변을 제공하기 위해 도구를 활용하고 있습니다. 이를 통해 사용자분들께 빠르고 정확한 정보를 전달하고자 합니다....
+2025-07-29 14:45:24,011 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 86자 응답
+2025-07-29 14:45:24,012 - main - INFO - ✅ 채팅 응답 생성 완료: 86자
+2025-07-29 14:52:12,741 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:52:12,952 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:52:12,994 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:52:12,994 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:52:12,994 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 14:52:12,995 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 14:58:12,807 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 14:58:13,038 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 14:58:13,086 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 14:58:13,086 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 14:58:13,086 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 14:58:13,087 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 15:00:05,589 - services.news_collector - INFO - Redis connected successfully
+2025-07-29 15:00:05,806 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:00:05,846 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:00:05,847 - news_pipeline - INFO - 뉴스 파이프라인 초기화 완료
+2025-07-29 15:00:05,847 - main - INFO - ✅ 뉴스 파이프라인 초기화 완료
+2025-07-29 15:00:05,847 - main - INFO - 🎉 LangChain 서비스 초기화 완료!
+2025-07-29 15:00:24,994 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:00:25,033 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:00:26,104 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:00:31,749 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:00:31,789 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:00:33,016 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:00:33,044 - main - INFO - 💬 채팅 요청 수신: 비트코인 최신 뉴스 알려줘...
+2025-07-29 15:00:33,045 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 최신 뉴스 알려줘...
+2025-07-29 15:00:33,045 - langchain_service.services.chatbot_agent - INFO - 🔄 세션 session_1rcjvipeh_1753768824331: 새로운 메모리 생성 (디버깅용)
+2025-07-29 15:00:34,963 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:00:34,966 - langchain_service.tools.news_tools - INFO - 📅 최신 뉴스 조회 실행: 최신
+2025-07-29 15:00:35,207 - services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:00:35,243 - services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:00:35,268 - langchain_service.tools.news_tools - INFO - ✅ 최신 뉴스 조회 완료: 5개 결과
+2025-07-29 15:00:53,993 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:00:53,995 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 1468자
+2025-07-29 15:00:53,996 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: 비트코인에 대한 **최신 뉴스**는 다음과 같습니다! 📈
+
+1. **비트코인 수요 변화: Coinbase의 60일 BTC 프리미엄이 위험에 처함**  
+   📅 2025년 7월 29일  
+   📖 비트코인의 프리미엄이 역사적인 60일 간의 상승세를 보였으나, 현재 투자자 수요의 감소로 인해 위험에 처해 있습니다.  
+   🔗 [기사 링크](https://w...
+2025-07-29 15:00:53,996 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 1468자 응답
+2025-07-29 15:00:53,996 - main - INFO - ✅ 채팅 응답 생성 완료: 1468자
+2025-07-29 15:01:04,867 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:01:04,906 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:01:06,264 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:06,275 - main - INFO - 💬 채팅 요청 수신: 비트코인 가격 얼마야?...
+2025-07-29 15:01:06,275 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: 비트코인 가격 얼마야?...
+2025-07-29 15:01:06,275 - langchain_service.services.chatbot_agent - INFO - 🔄 세션 session_1rcjvipeh_1753768824331: 새로운 메모리 생성 (디버깅용)
+2025-07-29 15:01:09,877 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:09,879 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-29 15:01:09,879 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-29 15:01:09,895 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-29 15:01:09,896 - services.redis_price_service - INFO - 🔄 API 호출: BTC
+2025-07-29 15:01:10,171 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-29 15:01:12,259 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:12,269 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-29 15:01:12,270 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-29 15:01:12,293 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-29 15:01:12,295 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-29 15:01:12,296 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 51자
+2025-07-29 15:01:12,297 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: Agent stopped due to iteration limit or time limit....
+2025-07-29 15:01:12,297 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 51자 응답
+2025-07-29 15:01:12,297 - main - INFO - ✅ 채팅 응답 생성 완료: 51자
+2025-07-29 15:01:18,231 - langchain_service.services.dual_db_service - INFO - PgVector database initialized successfully
+2025-07-29 15:01:18,270 - langchain_service.services.dual_db_service - INFO - PostgreSQL database initialized successfully
+2025-07-29 15:01:18,984 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:19,012 - main - INFO - 💬 채팅 요청 수신: ?...
+2025-07-29 15:01:19,013 - langchain_service.services.chatbot_agent - INFO - 💬 메시지 처리 시작: ?...
+2025-07-29 15:01:19,013 - langchain_service.services.chatbot_agent - INFO - 🔄 세션 session_1rcjvipeh_1753768824331: 새로운 메모리 생성 (디버깅용)
+2025-07-29 15:01:21,300 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:21,305 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-29 15:01:21,306 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-29 15:01:21,328 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-29 15:01:21,330 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-29 15:01:22,808 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-07-29 15:01:22,818 - langchain_service.tools.price_tools - INFO - 💰 가격 조회 실행: BTC
+2025-07-29 15:01:22,818 - langchain_service.tools.price_tools - INFO - 🔄 Redis 캐싱을 통한 가격 조회: BTC
+2025-07-29 15:01:22,840 - services.redis_price_service - INFO - ✅ Redis 연결 성공
+2025-07-29 15:01:22,841 - langchain_service.tools.price_tools - INFO - ✅ Redis 캐싱 가격 조회 완료: BTC
+2025-07-29 15:01:22,841 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 길이: 51자
+2025-07-29 15:01:22,842 - langchain_service.services.chatbot_agent - INFO - 🔍 원본 응답 내용: Agent stopped due to iteration limit or time limit....
+2025-07-29 15:01:22,842 - langchain_service.services.chatbot_agent - INFO - ✅ 메시지 처리 완료: 51자 응답
+2025-07-29 15:01:22,843 - main - INFO - ✅ 채팅 응답 생성 완료: 51자

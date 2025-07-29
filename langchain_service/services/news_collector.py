@@ -11,6 +11,10 @@ import json
 import redis
 from dataclasses import asdict
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()
+
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
@@ -39,8 +43,9 @@ class NewsCollector:
                 'type': 'api',
                 'params': {
                     'apikey': self.newsdata_api_key,
-                    'q': 'bitcoin OR cryptocurrency OR crypto OR ethereum OR blockchain',
-                    'language': 'en',
+                    'q': 'bitcoin OR BTC OR 비트코인 OR 도미넌스 OR cryptocurrency OR crypto OR ethereum OR blockchain',
+                    'language': 'ko',
+                    'country': 'kr',
                     'category': 'business,technology',
                     'size': 50
                 }
@@ -81,20 +86,14 @@ class NewsCollector:
         }
     
     def is_duplicate(self, article_url: str) -> bool:
-        """중복 기사 확인"""
-        if not self.redis_client:
-            return False
-        
-        key = f"news:url:{hash(article_url)}"
-        return self.redis_client.exists(key)
+        """중복 기사 확인 (Redis 비활성화)"""
+        # Redis 캐시 비활성화 - 코인 가격 전용으로 사용
+        return False
     
     def mark_as_processed(self, article_url: str, expiry_hours: int = 168):  # 7일
-        """처리된 기사로 표시"""
-        if not self.redis_client:
-            return
-        
-        key = f"news:url:{hash(article_url)}"
-        self.redis_client.setex(key, timedelta(hours=expiry_hours), "processed")
+        """처리된 기사로 표시 (Redis 비활성화)"""
+        # Redis 캐시 비활성화 - 코인 가격 전용으로 사용
+        return
     
     def collect_from_rss(self, source_name: str, rss_url: str, limit: int = 50) -> List[Dict[str, Any]]:
         """RSS 피드에서 뉴스 수집"""

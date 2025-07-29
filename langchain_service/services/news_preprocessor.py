@@ -10,6 +10,10 @@ from datetime import datetime
 import openai
 from dataclasses import dataclass
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()
+
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
@@ -110,7 +114,8 @@ class NewsPreprocessor:
                 messages=[
                     {
                         "role": "system",
-                        "content": "당신은 암호화폐 뉴스 전문 요약가입니다. 주어진 뉴스를 2-3문장으로 핵심 내용만 요약해주세요."
+                        "content": "당신은 암호화폐 뉴스 전문 요약가입니다. 주어진 뉴스를 2-3문장으로 핵심 내용만 요약해주세"
+                                   "요."
                     },
                     {
                         "role": "user",
@@ -142,8 +147,61 @@ class NewsPreprocessor:
         text_lower = text.lower()
         return any(keyword in text_lower for keyword in self.crypto_keywords)
     
+    def preprocess_article_basic(self, article_data: Dict[str, Any]) -> NewsArticle:
+        """뉴스 기사 기본 전처리 (요약 제외)"""
+        # 기본 정보 추출
+        title = self.clean_text(article_data.get('title', ''))
+        content = self.clean_text(article_data.get('content', ''))
+        url = article_data.get('url', '')
+        source = article_data.get('source', '')
+        
+        # 날짜 처리
+        published_date = article_data.get('published_date')
+        if isinstance(published_date, str):
+            try:
+                published_date = datetime.fromisoformat(published_date.replace('Z', '+00:00'))
+            except:
+                published_date = datetime.now()
+        elif published_date is None:
+            published_date = datetime.now()
+        
+        # 암호화폐 관련성 확인
+        full_text = f"{title} {content}"
+        if not self.is_crypto_related(full_text):
+            self.logger.info(f"Article not crypto-related: {title[:50]}...")
+        
+        return NewsArticle(
+            title=title,
+            content=content,
+            url=url,
+            published_date=published_date,
+            source=source,
+            summary="",  # 요약은 나중에 별도 처리
+            keywords=[],  # 키워드도 나중에 별도 처리
+            sentiment=""  # 감정분석도 나중에 별도 처리
+        )
+    
+    def generate_summary_from_content(self, content: str, title: str = "") -> Dict[str, Any]:
+        """본문에서 요약, 키워드, 감정분석 생성"""
+        full_text = f"{title} {content}"
+        
+        # 키워드 추출
+        keywords = self.extract_keywords(full_text)
+        
+        # 감정 분석
+        sentiment = self.analyze_sentiment(full_text)
+        
+        # 요약 생성
+        summary = self.summarize_with_openai(content) if content else title
+        
+        return {
+            'summary': summary,
+            'keywords': keywords,
+            'sentiment': sentiment
+        }
+    
     def preprocess_article(self, article_data: Dict[str, Any]) -> NewsArticle:
-        """뉴스 기사 전처리"""
+        """뉴스 기사 전처리 (하위 호환성 - 전체 처리)"""
         # 기본 정보 추출
         title = self.clean_text(article_data.get('title', ''))
         content = self.clean_text(article_data.get('content', ''))

@@ -457,11 +457,11 @@ if __name__ == "__main__":
     logger.info("🌟 LangChain 서비스 시작...")
     print("=" * 60)
     print("🤖 Crypto Chatbot LangChain Service")
-    print("📡 서버 주소: http://localhost:8001")
-    print("📚 API 문서: http://localhost:8001/docs")
-    print("🔧 서비스 상태: http://localhost:8001/health")
-    print("📊 통계 정보: http://localhost:8001/stats")
-    print("🛠️ 도구 목록: http://localhost:8001/tools")
+    print("📡 서버 주소: http://localhost:8002")
+    print("📚 API 문서: http://localhost:8002/docs")
+    print("🔧 서비스 상태: http://localhost:8002/health")
+    print("📊 통계 정보: http://localhost:8002/stats")
+    print("🛠️ 도구 목록: http://localhost:8002/tools")
     print("=" * 60)
     
     # 포트 8001이 사용 중인 경우 8002로 대체
@@ -470,10 +470,7 @@ if __name__ == "__main__":
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             return s.connect_ex(('localhost', port)) == 0
     
-    port = 8001
-    if is_port_in_use(port):
-        port = 8002
-        print(f"⚠️ 포트 8001이 사용 중입니다. 포트 {port}로 시작합니다.")
+    port = 8002
     
     try:
         uvicorn.run(
