@@ -35,6 +35,9 @@ class CustomCryptoAgent:
         # 세션별 메모리 (간단한 대화 기록)
         self.session_histories = {}
         
+        # 세션별 언어 설정 (기본값: 한글)
+        self.session_languages = {}
+        
         # Intent 분류를 위한 예시 문장들 (Sentence Embedding용)
         self.intent_examples = {
             'news_sentiment': [
@@ -88,6 +91,14 @@ class CustomCryptoAgent:
                 'Thank you so much',
                 'Good morning',
                 'How are you?'
+            ],
+            'language_change': [
+                '아니 한글말고 영어로 대답해줘',
+                '영어로 답변해줘',
+                '영어로 말해줘',
+                'Please answer in English',
+                'Switch to English',
+                'Respond in English'
             ]
         }
         
@@ -271,8 +282,11 @@ class CustomCryptoAgent:
         """키워드 기반 폴백 분류 (간단한 규칙)"""
         user_input_lower = user_input.lower()
         
+        # 특정 문장 정확히 매칭 (언어 변경)
+        if user_input.strip() == "아니 한글말고 영어로 대답해줘":
+            intent = 'language_change'
         # 간단한 키워드 매칭
-        if any(word in user_input_lower for word in ['뉴스', 'news', '소식', '기사', '트럼프']):
+        elif any(word in user_input_lower for word in ['뉴스', 'news', '소식', '기사', '트럼프']):
             intent = 'news_sentiment'
         elif any(word in user_input_lower for word in ['가격', '얼마', '시세', 'price', 'btc', '비트코인']):
             intent = 'price_lookup' 
@@ -341,7 +355,7 @@ class CustomCryptoAgent:
         """Intent별 직접 처리"""
         
         if intent == 'news_sentiment':
-            return self._handle_news_query(message)
+            return self._handle_news_query(message, session_id)
         
         elif intent == 'price_lookup':
             return self._handle_price_query(message)
@@ -355,10 +369,13 @@ class CustomCryptoAgent:
         elif intent == 'casual_chat':
             return self._handle_casual_chat(message, session_id)
         
+        elif intent == 'language_change':
+            return self._handle_language_change(message, session_id)
+        
         else:
             return "죄송합니다. 질문을 이해하지 못했습니다. 다시 한번 말씀해주세요."
 
-    def _handle_news_query(self, message: str) -> str:
+    def _handle_news_query(self, message: str, session_id: str) -> str:
         """뉴스 관련 질문 처리 - 뉴스만 응답"""
         try:
             logger.info(f"📰 뉴스 쿼리 처리: {message}")
@@ -370,8 +387,11 @@ class CustomCryptoAgent:
             # 뉴스만 검색
             raw_news_data = self.news_search_tool._run(message)
             
+            # 세션 언어 확인
+            session_language = self.session_languages.get(session_id, 'ko')  # 기본값: 한글
+            
             # ChatGPT 스타일로 뉴스 재구성
-            enhanced_response = self._enhance_news_response(raw_news_data, message)
+            enhanced_response = self._enhance_news_response(raw_news_data, message, session_language)
             
             return enhanced_response
             
@@ -576,6 +596,20 @@ class CustomCryptoAgent:
             logger.error(f"❌ 일반 대화 처리 실패: {e}")
             return "안녕하세요! 😊 무엇을 도와드릴까요?"
 
+    def _handle_language_change(self, message: str, session_id: str) -> str:
+        """언어 변경 처리"""
+        try:
+            logger.info(f"🌐 언어 변경 요청: {message} (세션: {session_id})")
+            
+            # 세션의 언어를 영어로 변경
+            self.session_languages[session_id] = 'en'
+            
+            return "Sure! I'll respond in English from now on. Feel free to ask me about cryptocurrency news, prices, or technical analysis! 🚀"
+            
+        except Exception as e:
+            logger.error(f"❌ 언어 변경 처리 실패: {e}")
+            return "알겠습니다! 앞으로 영어로 대답하겠습니다."
+
     def _extract_coin_name(self, message: str) -> str:
         """메시지에서 코인 이름 추출"""
         message_lower = message.lower()
@@ -668,10 +702,10 @@ class CustomCryptoAgent:
             logger.error(f"통합 분석 생성 실패: {e}")
             return news_data  # 실패 시 기본 뉴스 데이터 반환
 
-    def _enhance_news_response(self, raw_news_data: str, user_query: str) -> str:
+    def _enhance_news_response(self, raw_news_data: str, user_query: str, language: str = 'ko') -> str:
         """뉴스 데이터를 ChatGPT 스타일로 고급화"""
         try:
-            logger.info("🎨 뉴스 응답 고급화 시작")
+            logger.info(f"🎨 뉴스 응답 고급화 시작 (언어: {language})")
             
             # LLM이 없으면 원본 반환
             if not self.llm:
@@ -679,10 +713,41 @@ class CustomCryptoAgent:
                 return raw_news_data
             
             # 현재 날짜 가져오기
-            current_date = datetime.now().strftime("%Y년 %m월 %d일")
+            if language == 'en':
+                current_date = datetime.now().strftime("%B %d, %Y")
+            else:
+                current_date = datetime.now().strftime("%Y년 %m월 %d일")
             
-            # ChatGPT 스타일 변환 프롬프트
-            enhancement_prompt = f"""다음 비트코인 뉴스 데이터를 ChatGPT 스타일로 전문적이고 예쁘게 재구성해주세요.
+            # 언어별 ChatGPT 스타일 변환 프롬프트
+            if language == 'en':
+                enhancement_prompt = f"""Please reorganize the following Bitcoin news data in a professional ChatGPT style.
+
+User Question: "{user_query}"
+Raw News Data:
+{raw_news_data}
+
+**Requirements:**
+1. Write an intro based on today's date ({current_date})
+2. Structure as follows:
+   - Intro: "Here's a summary of the latest Bitcoin-related news as of {current_date}:"
+   - Divider: "⸻"
+   - "📰 Latest News Headlines" section
+   - Summarize each news item with numbers (1-2 sentences, concise)
+   - Add insights with "→" arrows for important points
+   - Divider: "⸻"  
+   - "📈 Market Trends & Insights" section
+   - Summarize overall trends in 2-3 bullet points
+
+3. **Style Guide:**
+   - Use emojis appropriately (📰, 📈, →, •)
+   - Clean structure and spacing
+   - Professional and trustworthy tone
+   - Concise key information only
+   - Keep original news links/sources but integrate naturally
+
+Please respond in English only."""
+            else:
+                enhancement_prompt = f"""다음 비트코인 뉴스 데이터를 ChatGPT 스타일로 전문적이고 예쁘게 재구성해주세요.
 
 사용자 질문: "{user_query}"
 원본 뉴스 데이터:
@@ -699,7 +764,7 @@ class CustomCryptoAgent:
    - 구분선: "⸻"
    - "📈 시장 동향 & 인사이트" 섹션
    - 전체적인 트렌드를 2-3개 불릿 포인트로 요약
-   
+
 3. **스타일 가이드:**
    - 이모지 적절히 사용 (📰, 📈, →, •)
    - 깔끔한 구조와 간격
