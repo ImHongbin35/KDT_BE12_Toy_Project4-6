@@ -278,7 +278,7 @@ class CustomCryptoAgent:
             intent = 'price_lookup' 
         elif any(word in user_input_lower for word in ['어제', '과거', 'yesterday', 'historical']):
             intent = 'historical_data'
-        elif any(word in user_input_lower for word in ['차트', '분석', 'chart', 'technical', '이평선']):
+        elif any(word in user_input_lower for word in ['차트', '분석', 'chart', 'technical', '이평선', '종합', 'rsi', 'macd', '그래프', '캔들', '거래량']):
             intent = 'technical_analysis'
         elif any(word in user_input_lower for word in ['안녕', 'hello', '감사', 'thank', '고마워']):
             intent = 'casual_chat'
@@ -350,7 +350,7 @@ class CustomCryptoAgent:
             return self._handle_historical_query(message)
         
         elif intent == 'technical_analysis':
-            return self._handle_technical_query(message)
+            return self._handle_chart_query(message)
         
         elif intent == 'casual_chat':
             return self._handle_casual_chat(message, session_id)
@@ -359,14 +359,16 @@ class CustomCryptoAgent:
             return "죄송합니다. 질문을 이해하지 못했습니다. 다시 한번 말씀해주세요."
 
     def _handle_news_query(self, message: str) -> str:
-        """뉴스 관련 질문 처리 - ChatGPT 스타일 고급화"""
+        """뉴스 관련 질문 처리 - 뉴스만 응답"""
         try:
             logger.info(f"📰 뉴스 쿼리 처리: {message}")
             
-            # 뉴스 검색 도구 직접 호출
-            raw_news_data = self.news_search_tool._run(message)
+            # 차트 관련 키워드가 있으면 차트 생성
+            if any(keyword in message.lower() for keyword in ['차트', 'chart', '그래프', '이동평균', 'rsi', 'macd']):
+                return self._handle_chart_query(message)
             
-            logger.info(f"✅ 뉴스 도구 결과 길이: {len(raw_news_data)}자")
+            # 뉴스만 검색
+            raw_news_data = self.news_search_tool._run(message)
             
             # ChatGPT 스타일로 뉴스 재구성
             enhanced_response = self._enhance_news_response(raw_news_data, message)
@@ -376,6 +378,125 @@ class CustomCryptoAgent:
         except Exception as e:
             logger.error(f"❌ 뉴스 처리 실패: {e}")
             return f"죄송합니다. 뉴스 검색 중 오류가 발생했습니다: {str(e)}"
+    
+    def _handle_chart_query(self, message: str) -> str:
+        """차트 관련 질문 처리 - Upbit API + Plotly 전문 차트"""
+        try:
+            logger.info(f"📊 차트 쿼리 처리: {message}")
+            
+            from langchain_service.services.upbit_chart_generator import UpbitChartGenerator
+            from datetime import datetime
+            
+            chart_gen = UpbitChartGenerator()
+            
+            # 차트 기간 결정
+            days = 30  # 기본값
+            if '1년' in message or '365일' in message or '12개월' in message:
+                days = 365
+            elif '6개월' in message or '180일' in message:
+                days = 180
+            elif '3개월' in message or '90일' in message:
+                days = 90
+            elif '1개월' in message or '30일' in message:
+                days = 30
+            elif '1주일' in message or '7일' in message:
+                days = 7
+            
+            # 차트 타입 결정
+            if any(keyword in message.lower() for keyword in ['종합', '전체', 'rsi', 'macd', '거래량', '지표']):
+                # 종합 차트 (모든 지표 포함)
+                chart_base64 = chart_gen.generate_comprehensive_chart("KRW-BTC", days)
+                chart_type = "종합 기술 분석"
+            else:
+                # 간단 차트 (가격 + 이동평균)
+                chart_base64 = chart_gen.generate_simple_price_chart("KRW-BTC", days)
+                chart_type = "가격 & 이동평균"
+            
+            if chart_base64.startswith("data:image"):
+                # 시장 분석 데이터 추가
+                analysis = chart_gen.get_market_analysis("KRW-BTC", days)
+                
+                chart_response = f"""📊 비트코인 {chart_type} 차트
+
+차트 기간: 최근 {days}일  
+생성 시간: {datetime.now().strftime("%Y년 %m월 %d일 %H:%M")}  
+데이터 소스: Upbit API (실시간)
+
+{chart_base64}
+
+💰 현재 시장 상황
+
+"""
+                
+                # 분석 데이터가 있으면 추가
+                if analysis:
+                    current_price = analysis.get('current_price', 0)
+                    price_change = analysis.get('price_change_24h', 0)
+                    change_emoji = "📈" if price_change > 0 else "📉" if price_change < 0 else "➡️"
+                    
+                    chart_response += f"""- **현재가**: {current_price:,.0f}원
+- **24시간 변동**: {change_emoji} {price_change:+.2f}%
+- **24시간 거래량**: {analysis.get('volume_24h', 0):,.2f} BTC
+
+### 📊 **이동평균선 현황**
+- **5일선**: {analysis.get('ma5', 0):,.0f}원
+- **20일선**: {analysis.get('ma20', 0):,.0f}원  
+- **60일선**: {analysis.get('ma60', 0):,.0f}원
+- **120일선**: {analysis.get('ma120', 0):,.0f}원
+
+### 🎯 **기술적 지표**
+- **RSI(14)**: {analysis.get('rsi', 0):.1f} - {"과매수" if analysis.get('rsi', 50) > 70 else "과매도" if analysis.get('rsi', 50) < 30 else "중립"}
+- **MACD**: {analysis.get('macd', 0):.2f}
+- **Signal**: {analysis.get('macd_signal', 0):.2f}
+
+"""
+
+                chart_response += f"""## 📊 **차트 구성 요소**
+
+### 🕯️ **캔들스틱 차트**
+- 빨간색: 상승 (종가 > 시가)
+- 파란색: 하락 (종가 < 시가)
+
+### 📈 **이동평균선**
+- 🔴 **5일선**: 초단기 추세
+- 🟢 **20일선**: 단기 추세  
+- 🔵 **60일선**: 중기 추세
+- 🟡 **120일선**: 장기 추세
+
+### 📊 **기술적 지표** (종합 차트인 경우)
+- **거래량**: 시장 참여도 표시
+- **RSI**: 과매수(70↑)/과매도(30↓) 판단
+- **MACD**: 추세 전환 시점 포착
+
+## 💡 **차트 분석 가이드**
+
+### 🎯 **이동평균선 활용법**
+- 가격이 모든 이평선 위 → 강한 상승세
+- 가격이 모든 이평선 아래 → 강한 하락세
+- 단기선이 장기선 상향 돌파 → 골든크로스 (매수 신호)
+- 단기선이 장기선 하향 돌파 → 데드크로스 (매도 신호)
+
+### ⚡ **RSI 활용법**
+- 70 이상: 과매수 구간 (조정 가능성)
+- 30 이하: 과매도 구간 (반등 가능성)
+- 50 근처: 중립 구간
+
+### 🔄 **MACD 활용법**
+- MACD > Signal: 상승 모멘텀
+- MACD < Signal: 하락 모멘텀
+- 히스토그램이 0선 상향 돌파: 매수 신호
+
+---
+
+*🚀 Upbit API 실시간 데이터 기반 전문 차트 분석*"""
+                
+                return chart_response
+            else:
+                return f"차트 생성 실패: {chart_base64}"
+                
+        except Exception as e:
+            logger.error(f"❌ 차트 처리 실패: {e}")
+            return f"차트 생성 중 오류가 발생했습니다: {str(e)}"
 
     def _handle_price_query(self, message: str) -> str:
         """가격 관련 질문 처리"""
@@ -477,6 +598,75 @@ class CustomCryptoAgent:
         
         # 기본값
         return 'BTC'
+
+    def _create_integrated_analysis(self, news_data: str, price_data: str, user_query: str) -> str:
+        """통합 Claude 수준 분석 보고서 생성 (차트 포함)"""
+        try:
+            from datetime import datetime
+            current_date = datetime.now().strftime("%Y년 %m월 %d일")
+            current_time = datetime.now().strftime("%H:%M")
+            
+            # 차트 생성 여부 확인
+            chart_html = ""
+            if any(keyword in user_query.lower() for keyword in ['차트', 'chart', '그래프', '가격', '시세']):
+                try:
+                    from services.chart_generator import ChartGenerator
+                    chart_gen = ChartGenerator()
+                    chart_base64 = chart_gen.generate_simple_price_chart("BTC", 7)
+                    if chart_base64.startswith("data:image"):
+                        chart_html = f'<img src="{chart_base64}" alt="비트코인 가격 차트" style="max-width:100%; height:auto;">'
+                except Exception as chart_error:
+                    logger.warning(f"차트 생성 실패: {chart_error}")
+                    chart_html = "📊 차트 생성 중 오류가 발생했습니다."
+            
+            # 통합 분석 보고서
+            integrated_report = f"""# 🔍 비트코인 종합 분석 보고서
+
+**분석 기준**: {current_date} {current_time} | **AI 분석**: Claude 수준 엔진
+
+---
+
+## 📰 **최신 뉴스 분석**
+
+{news_data}
+
+---
+
+## 💰 **실시간 가격 정보**
+
+{price_data}
+
+---
+
+## 📊 **가격 차트**
+
+{chart_html}
+
+---
+
+## 📈 **시장 종합 평가**
+
+### 🎯 **핵심 포인트**
+• 최신 뉴스 동향을 반영한 시장 분석
+• 실시간 가격 데이터와 뉴스의 상관관계 파악
+• 기술적 분석을 통한 차트 패턴 확인
+• 투자자 관점에서의 시사점 도출
+
+### 💡 **투자 인사이트**
+현재 수집된 뉴스와 가격 데이터를 종합하면, 시장 참여자들은 다양한 요인들을 고려한 신중한 접근이 필요한 상황입니다.
+
+### ⚠️ **주의사항**
+이 분석은 AI가 수집된 데이터를 기반으로 생성한 것으로, 투자 결정 시 추가적인 정보 확인과 전문가 상담이 필요합니다.
+
+---
+
+*🤖 Claude 수준 AI 분석 엔진으로 생성된 종합 보고서*"""
+
+            return integrated_report
+            
+        except Exception as e:
+            logger.error(f"통합 분석 생성 실패: {e}")
+            return news_data  # 실패 시 기본 뉴스 데이터 반환
 
     def _enhance_news_response(self, raw_news_data: str, user_query: str) -> str:
         """뉴스 데이터를 ChatGPT 스타일로 고급화"""
