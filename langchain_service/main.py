@@ -60,6 +60,8 @@ class ChatResponse(BaseModel):
     session_id: str
     data_sources: Optional[List[str]] = None
     confidence_score: Optional[float] = None
+    intent: Optional[str] = None
+    processing_method: Optional[str] = None
     error: Optional[str] = None
 
 class PipelineRequest(BaseModel):
@@ -102,12 +104,12 @@ async def startup_event():
         await vector_db.initialize()
         logger.info("✅ 벡터 서비스 초기화 완료")
         
-        # 챗봇 에이전트 초기화
-        logger.info("🤖 챗봇 에이전트 초기화 중...")
-        from langchain_service.services.chatbot_agent import CryptoChatbotAgent
-        chatbot_agent = CryptoChatbotAgent(vector_db)
+        # Custom 챗봇 에이전트 초기화
+        logger.info("🔥 Custom 챗봇 에이전트 초기화 중...")
+        from langchain_service.services.custom_crypto_agent import CustomCryptoAgent
+        chatbot_agent = CustomCryptoAgent(vector_db)
         await chatbot_agent.initialize()
-        logger.info("✅ 챗봇 에이전트 초기화 완료")
+        logger.info("✅ Custom 챗봇 에이전트 초기화 완료")
         
         # 뉴스 파이프라인 초기화
         try:
@@ -209,6 +211,8 @@ async def chat_endpoint(request: ChatRequest):
                 session_id=response_data.get('session_id', request.session_id),
                 data_sources=response_data.get('data_sources'),
                 confidence_score=response_data.get('confidence_score'),
+                intent=response_data.get('intent'),
+                processing_method=response_data.get('processing_method'),
                 error=response_data.get('error')
             )
         else:
@@ -270,8 +274,9 @@ async def get_stats():
         # 챗봇 에이전트 정보
         if chatbot_agent:
             stats["agent"] = {
-                "tools_count": len(chatbot_agent.tools) if chatbot_agent.tools else 0,
-                "active_sessions": len(chatbot_agent.session_memories),
+                "tools_count": 6,  # Custom Agent는 6개 도구 사용
+                "active_sessions": len(chatbot_agent.session_histories),
+                "agent_type": "CustomCryptoAgent",
                 "status": "operational"
             }
         else:
@@ -289,22 +294,44 @@ async def get_stats():
 async def get_available_tools():
     """사용 가능한 도구 목록"""
     try:
-        if not chatbot_agent or not chatbot_agent.tools:
+        if not chatbot_agent:
             return {
                 "status": "no_tools_available",
-                "message": "챗봇 에이전트가 초기화되지 않았거나 도구가 없습니다."
+                "message": "챗봇 에이전트가 초기화되지 않았습니다."
             }
         
-        tools_info = []
-        for tool in chatbot_agent.tools:
-            tools_info.append({
-                "name": tool.name,
-                "description": tool.description.strip()[:200] + "..." if len(tool.description) > 200 else tool.description.strip()
-            })
+        # Custom Agent의 도구 목록
+        tools_info = [
+            {
+                "name": "crypto_news_search",
+                "description": "암호화폐 관련 뉴스를 벡터 유사도 기반으로 검색합니다."
+            },
+            {
+                "name": "latest_news_lookup", 
+                "description": "최신 암호화폐 뉴스를 시간순으로 조회합니다."
+            },
+            {
+                "name": "crypto_price_checker",
+                "description": "개별 암호화폐의 실시간 가격을 조회합니다."
+            },
+            {
+                "name": "multi_coin_price_checker",
+                "description": "여러 암호화폐의 가격을 한번에 조회합니다."
+            },
+            {
+                "name": "coinmarketcap_info",
+                "description": "CoinMarketCap에서 시가총액 및 시장 정보를 조회합니다."
+            },
+            {
+                "name": "database_stats",
+                "description": "데이터베이스 통계 및 상태 정보를 조회합니다."
+            }
+        ]
         
         return {
             "tools_count": len(tools_info),
             "tools": tools_info,
+            "agent_type": "CustomCryptoAgent",
             "timestamp": datetime.now().isoformat()
         }
         
