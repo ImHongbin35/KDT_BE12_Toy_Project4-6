@@ -2,14 +2,18 @@ package com.crypto.chatbot.controller;
 
 import com.crypto.chatbot.dto.ChatRequest;
 import com.crypto.chatbot.dto.ChatResponse;
+import com.crypto.chatbot.entity.ChatHistory;
+import com.crypto.chatbot.repository.ChatHistoryRepository;
 import com.crypto.chatbot.service.ChatService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -19,6 +23,9 @@ public class ChatController {
     private static final Logger logger = LoggerFactory.getLogger(ChatController.class);
     
     private final ChatService chatService;
+    
+    @Autowired
+    private ChatHistoryRepository chatHistoryRepository;
     
     public ChatController(ChatService chatService) {
         this.chatService = chatService;
@@ -98,5 +105,62 @@ public class ChatController {
         info.put("timestamp", LocalDateTime.now());
         
         return ResponseEntity.ok(info);
+    }
+    
+    /**
+     * 최근 채팅 기록 조회
+     */
+    @GetMapping("/chat/history")
+    public ResponseEntity<Map<String, Object>> getChatHistory(
+            @RequestParam(defaultValue = "50") int limit) {
+        try {
+            List<ChatHistory> history = chatHistoryRepository.findTop50ByOrderByCreatedAtDesc();
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("count", history.size());
+            response.put("history", history);
+            response.put("timestamp", LocalDateTime.now());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            logger.error("❌ 채팅 기록 조회 실패: ", e);
+            
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("error", "채팅 기록을 조회할 수 없습니다: " + e.getMessage());
+            return ResponseEntity.ok(error);
+        }
+    }
+    
+    /**
+     * 세션별 채팅 기록 조회
+     */
+    @GetMapping("/chat/history/{sessionId}")
+    public ResponseEntity<Map<String, Object>> getChatHistoryBySession(
+            @PathVariable String sessionId) {
+        try {
+            List<ChatHistory> history = chatHistoryRepository.findBySessionIdOrderByCreatedAtDesc(sessionId);
+            Long count = chatHistoryRepository.countBySessionId(sessionId);
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("sessionId", sessionId);
+            response.put("count", count);
+            response.put("history", history);
+            response.put("timestamp", LocalDateTime.now());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            logger.error("❌ 세션별 채팅 기록 조회 실패: ", e);
+            
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("sessionId", sessionId);
+            error.put("error", "세션별 채팅 기록을 조회할 수 없습니다: " + e.getMessage());
+            return ResponseEntity.ok(error);
+        }
     }
 }

@@ -2,6 +2,8 @@ package com.crypto.chatbot.service;
 
 import com.crypto.chatbot.dto.ChatRequest;
 import com.crypto.chatbot.dto.ChatResponse;
+import com.crypto.chatbot.entity.ChatHistory;
+import com.crypto.chatbot.repository.ChatHistoryRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +29,9 @@ public class ChatService {
     
     @Autowired
     private LoggingService loggingService;
+    
+    @Autowired
+    private ChatHistoryRepository chatHistoryRepository;
     
     @Value("${langchain.service.url:http://localhost:8001}")
     private String langchainServiceUrl;
@@ -94,6 +99,9 @@ public class ChatService {
                 responseMetadata.put("sessionId", response.getSessionId());
                 
                 loggingService.logLLMResponse("LangChain 응답 수신 완료", responseMetadata);
+                
+                // 채팅 기록 데이터베이스에 저장
+                saveChatHistory(request, response);
                 
                 return response;
             } else {
@@ -190,6 +198,27 @@ public class ChatService {
             return "📰 뉴스 검색 서비스가 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해주세요.";
         } else {
             return "죄송합니다. 현재 AI 서비스가 일시적으로 사용할 수 없습니다.";
+        }
+    }
+    
+    /**
+     * 채팅 기록을 데이터베이스에 저장
+     */
+    private void saveChatHistory(ChatRequest request, ChatResponse response) {
+        try {
+            ChatHistory chatHistory = new ChatHistory(
+                request.getMessage(),
+                response.getMessage(),
+                response.getSessionId(),
+                null  // userId는 현재 null, 향후 사용자 인증 시 추가 가능
+            );
+            
+            chatHistoryRepository.save(chatHistory);
+            logger.info("💾 채팅 기록 저장 완료: 세션 {}", response.getSessionId());
+            
+        } catch (Exception e) {
+            logger.error("❌ 채팅 기록 저장 실패: ", e);
+            // 채팅 기록 저장 실패가 전체 서비스에 영향을 주지 않도록 예외를 잡음
         }
     }
 }
