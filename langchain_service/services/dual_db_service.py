@@ -14,26 +14,43 @@ import json
 from datetime import datetime
 import numpy as np
 from openai import OpenAI
+from dotenv import load_dotenv
 
 # Windows 콘솔 UTF-8 설정
 if sys.platform == "win32":
     os.environ['PYTHONIOENCODING'] = 'utf-8'
 
+# 환경변수 로드 (상위 디렉토리로 2단계 올라가야 함)
+load_dotenv('../../.env')
+
 class DualDatabaseService:
     def __init__(self, 
                  # PgVector (요약 저장용)
-                 pgvector_host: str = "localhost",
-                 pgvector_port: int = 5435,
-                 pgvector_database: str = "mydb",
-                 pgvector_user: str = "myuser", 
-                 pgvector_password: str = "mypassword",
+                 pgvector_host: str = None,
+                 pgvector_port: int = None,
+                 pgvector_database: str = None,
+                 pgvector_user: str = None, 
+                 pgvector_password: str = None,
                  # PostgreSQL (본문 저장용) - localhost 5432 포트
-                 postgres_host: str = "localhost",
-                 postgres_port: int = 5432,
-                 postgres_database: str = "postgres",
-                 postgres_user: str = "leewooyong",
-                 postgres_password: str = ""):
+                 postgres_host: str = None,
+                 postgres_port: int = None,
+                 postgres_database: str = None,
+                 postgres_user: str = None,
+                 postgres_password: str = None):
         """이중 데이터베이스 서비스 초기화"""
+        
+        # 환경변수에서 값 읽기 (None인 경우에만)
+        pgvector_host = pgvector_host or os.getenv("DB_HOST", "localhost")
+        pgvector_port = pgvector_port or int(os.getenv("DB_PORT", "5435"))
+        pgvector_database = pgvector_database or os.getenv("DB_NAME", "mydb")
+        pgvector_user = pgvector_user or os.getenv("DB_USER", "myuser")
+        pgvector_password = pgvector_password or os.getenv("DB_PASSWORD", "mypassword")
+        
+        postgres_host = postgres_host or os.getenv("POSTGRES_HOST", "localhost")
+        postgres_port = postgres_port or int(os.getenv("POSTGRES_PORT", "5432"))
+        postgres_database = postgres_database or os.getenv("POSTGRES_DB", "postgres")
+        postgres_user = postgres_user or os.getenv("POSTGRES_USER", "postgres")
+        postgres_password = postgres_password or os.getenv("POSTGRES_PASSWORD", "")
         
         # PgVector 연결 설정 (요약용)
         self.pgvector_params = {
@@ -67,6 +84,10 @@ class DualDatabaseService:
         # OpenAI 임베딩 모델 초기화
         self.openai_client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
         self.embedding_dimension = 1536
+        
+        # 디버그: 환경변수 값 확인
+        self.logger.info(f"DEBUG - POSTGRES_PASSWORD 환경변수: '{os.getenv('POSTGRES_PASSWORD', 'NOT_FOUND')}'")
+        self.logger.info(f"DEBUG - postgres_password 실제값: '{postgres_password}'")
         
         # 데이터베이스 초기화
         self.init_databases()
